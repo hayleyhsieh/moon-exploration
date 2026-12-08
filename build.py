@@ -208,7 +208,7 @@ def header(lang, slug):
 {g_tools}
 {g_more}
 <div class="nav-top"><div class="langs" role="group" aria-label="{ea(c['footer']['langs'])}">{langs}</div>
-<button class="search-btn" type="button" data-search aria-label="{ea(n['search'])}" title="{ea(n['search'])}">{ICONS['Search']}</button></div>
+<button class="search-btn" type="button" data-search aria-label="{ea(n['search'])}" title="{ea(n['search'])}">{ICONS['Search']}<span class="search-label">{e(n['search'])}</span></button></div>
 </nav>
 <a class="btn btn-small btn-book hdr-book" href="{SITE['booking']}" target="_blank" rel="noopener" title="{ea(n['book'])}">{e(n.get('bookShort', n['book']))}</a>
 </header>

@@ -30,8 +30,12 @@
   var bb = document.querySelector('.book-bar');
   if (bb) {
     var bbl = bb.querySelector('a'), hide = 0;
+    var lastY = window.scrollY, up = false;
     var upd = function () {
-      var on = window.scrollY > 600 && !hide;
+      var y = window.scrollY;
+      if (y < lastY - 4) up = true; else if (y > lastY + 4) up = false;
+      lastY = y;
+      var on = y > 600 && !hide && up;
       bb.classList.toggle('on', on); bb.setAttribute('aria-hidden', on ? 'false' : 'true'); bbl.tabIndex = on ? 0 : -1;
     };
     if ('IntersectionObserver' in window) {
