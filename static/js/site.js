@@ -26,6 +26,24 @@
     size(); addEventListener('resize', size); requestAnimationFrame(draw);
   }
 
+  /* ---- mobile sticky book bar ---- */
+  var bb = document.querySelector('.book-bar');
+  if (bb) {
+    var bbl = bb.querySelector('a'), hide = 0;
+    var upd = function () {
+      var on = window.scrollY > 600 && !hide;
+      bb.classList.toggle('on', on); bb.setAttribute('aria-hidden', on ? 'false' : 'true'); bbl.tabIndex = on ? 0 : -1;
+    };
+    if ('IntersectionObserver' in window) {
+      var seen = new Set();
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+        hide = seen.size; upd();
+      });
+      document.querySelectorAll('.cta-band, .site-footer').forEach(function (el) { io.observe(el); });
+    }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  }
   /* ---- mobile language globe ---- */
   var lb = document.querySelector('.lang-btn'), lp = document.querySelector('.lang-pop');
   if (lb && lp) {
