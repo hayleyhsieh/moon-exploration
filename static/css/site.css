@@ -1016,3 +1016,4 @@ body.page-dj main{--void:#dbe9fb}
 /* round 22: hero CTAs stacked + centred; header Book brick has exactly 4 studs */
 .hero-copy .cta-row,.hero.landed .hero-copy .cta-row{flex-direction:column;align-items:center;justify-content:center}
 .btn.hdr-book::before{-webkit-mask-size:25% var(--sh) !important;mask-size:25% var(--sh) !important;-webkit-mask-repeat:repeat-x !important;mask-repeat:repeat-x !important;left:6px !important;right:6px !important}
+.btn.hdr-book::before{-webkit-mask-position:left bottom !important;mask-position:left bottom !important}
