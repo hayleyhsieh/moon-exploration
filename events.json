@@ -1,0 +1,90 @@
+{
+ "_how_to_edit": "Add a new event by copying one block below. Dates are YYYY-MM-DD. Past events move to 'Past' automatically. Fill title/place/time in all three languages (en, zh-hant, ja). Leave 'link' empty if there is no registration page. 'city' is used on the home page What's new strip (events in the same city are grouped).",
+ "events": [
+  {
+   "date": "2026-12-16",
+   "time": "16:30–17:30",
+   "link": "https://luma.com/n6y680iw",
+   "map": "",
+   "status": {
+    "en": "Free. Register on Luma in advance, or just walk in on the day (minimum one drink).",
+    "zh-hant": "免費參加。可先在 Luma 報名，當天直接來也可以（需負擔低消一杯飲料）。",
+    "ja": "参加無料。Lumaで事前登録いただくか、当日の飛び入りもOKです（ワンドリンク以上のご注文をお願いします）。"
+   },
+   "title": {
+    "en": "LEGO® Coaching workshop with Hayley: “Build the life you want with your hands”",
+    "zh-hant": "Hayley 的 LEGO Coaching（樂高教練對話）體驗分享會：用手打造你要的人生",
+    "ja": "ヘイリーのLEGO®コーチング・ワークショップ：「手でつくる、望む人生」"
+   },
+   "place": {
+    "en": "CollaPlay, Ximending, Taipei",
+    "zh-hant": "CollaPlay，台北西門町",
+    "ja": "CollaPlay（台北・西門町）"
+   },
+   "desc": {
+    "en": "AI can help you think about almost anything, but only you know what kind of life you want. Put down your phone or laptop (no AI allowed 😂) and play with LEGO® in person to build “the life I want”. No LEGO experience needed, just bring your curiosity. Free, with a minimum of one drink or a full-day entry ticket. A teaser for the January 3 workshop.",
+    "zh-hant": "AI 什麼都能幫你想，但你想要什麼樣的人生，只有你自己知道。放下手機或電腦（謝絕 AI 參加😂），我們線下動手玩樂高，拼出「我想要的人生」。不需要任何樂高經驗，帶著好奇心來就好。活動免費，低消一杯飲料或購買全日入園票。這也是 1/3 新年工作坊的預告體驗。",
+    "ja": "AIはなんでも考えてくれますが、どんな人生を望むかを知っているのはあなただけです。スマホやパソコンを置いて（AIはご遠慮ください😂）、レゴ®を手に「私の望む人生」をつくります。レゴの経験は不要、好奇心だけ持ってきてください。参加無料、ワンドリンク以上のご注文、または1日入場券のご購入をお願いします。1月3日のワークショップのティーザー体験です。"
+   },
+   "city": {
+    "en": "Taipei",
+    "zh-hant": "台北",
+    "ja": "台北"
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "time": "13:30–16:30",
+   "link": "https://luma.com/mlo7chyq",
+   "map": "",
+   "status": null,
+   "title": {
+    "en": "“Meet the New You in 2027” new-year workshop",
+    "zh-hant": "《2027年，遇見新的你》新年工作坊",
+    "ja": "「Meet the New You in 2027」新年ワークショップ"
+   },
+   "place": {
+    "en": "CollaPlay, Ximending, Taipei",
+    "zh-hant": "CollaPlay，台北西門町",
+    "ja": "CollaPlay（台北・西門町）"
+   },
+   "desc": {
+    "en": "The new year is coming. This time, no plans and no goals. We use LEGO® bricks, improv, breathwork and a little singing-bowl sound to slow the busy mind, then feel and build the 2027 you with your body and hands. Early bird NT$688 (extended to 12/19), then NT$888.",
+    "zh-hant": "新年要到了，這一次，我們不寫計畫、不列目標。我們用 LEGO 樂高積木、即興、呼吸練習，再加一點頌缽的聲音，讓忙碌的頭腦慢下來，用身體和雙手去感受、打造 2027 年的你。早鳥優惠 NT$688（延長到 12/19），之後 NT$888（新年發發發）。",
+    "ja": "新年がやってきます。今回は計画も目標も立てません。レゴ®、インプロ、呼吸法、そしてシンギングボウルの音を少し加えて、忙しい頭をゆるめ、体と手で2027年のあなたを感じ、つくります。早割 NT$688（12/19まで延長）、その後 NT$888。"
+   },
+   "city": {
+    "en": "Taipei",
+    "zh-hant": "台北",
+    "ja": "台北"
+   }
+  },
+  {
+   "date": "2027-01-16",
+   "time": "10:00–13:00",
+   "link": "https://luma.com/xl13lzy4",
+   "map": "https://share.google/XyMajKqw1hnXhjeME",
+   "status": null,
+   "title": {
+    "en": "“Meet the New You in 2027” new-year workshop, Singapore",
+    "zh-hant": "《2027年，遇見新的你》新年工作坊：新加坡場",
+    "ja": "「Meet the New You in 2027」新年ワークショップ（シンガポール）"
+   },
+   "place": {
+    "en": "Cafe Ripples, Singapore",
+    "zh-hant": "Cafe Ripples，新加坡",
+    "ja": "Cafe Ripples（シンガポール）"
+   },
+   "desc": {
+    "en": "The Singapore edition of the new-year workshop, with LEGO®, improv, breathwork and sound.",
+    "zh-hant": "新年工作坊的新加坡場，結合樂高、即興、呼吸練習與聲音。",
+    "ja": "新年ワークショップのシンガポール開催。レゴ®、インプロ、呼吸法、サウンドを組み合わせます。"
+   },
+   "city": {
+    "en": "Singapore",
+    "zh-hant": "新加坡",
+    "ja": "シンガポール"
+   }
+  }
+ ]
+}

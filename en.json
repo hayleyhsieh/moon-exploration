@@ -1,0 +1,1268 @@
+{
+ "lang": "en",
+ "htmlLang": "en",
+ "label": "EN",
+ "locale": "en_SG",
+ "site": {
+  "name": "Moon Exploration",
+  "person": "Hayley Hsieh",
+  "tagline": "Strategy + play, for people and businesses ready for their next move"
+ },
+ "nav": {
+  "story": "My story",
+  "services": "Work with me",
+  "coaching": "Coaching",
+  "workshops": "Teams & Workshops",
+  "consulting": "Consulting",
+  "events": "Events & News",
+  "faq": "FAQ",
+  "book": "Free Exploration Call",
+  "menu": "Menu",
+  "skip": "Skip to content",
+  "dj": "DJ Ice Bath",
+  "strengths": "CliftonStrengths",
+  "enneagram": "Enneagram",
+  "unstuck": "Get Unstuck",
+  "more": "Learn more",
+  "coachingK": "Coaching (1:1 or 1:2)",
+  "tools": "LEGO® · CliftonStrengths · Enneagram · Improv · Breathwork & Sound",
+  "speaking": "Speaking",
+  "lego": "LEGO® Serious Play®",
+  "testimonials": "Client stories",
+  "search": "Search",
+  "searchH": "Search this site",
+  "searchPh": "Try “team workshop”, “ADHD”, “couples”…",
+  "searchNone": "No match yet. Try another word, or ask me directly:",
+  "searchBook": "Book a free call",
+  "searchHint": "Popular:",
+  "close": "Close",
+  "kicker_home": "Moon Exploration",
+  "breathwork": "Breathwork & Sound",
+  "improv": "Improv",
+  "storyWho": "About me"
+ },
+ "pages": {
+  "home": {
+   "title": "Hayley Hsieh | Executive Coach & Business Consultant | Moon Exploration",
+   "desc": "Ex-Google, BCG and Sony strategist turned executive coach, facilitator and business consultant. English, 中文 and 日本語. Coaching, team workshops and global-growth consulting from Singapore."
+  },
+  "story": {
+   "title": "My Story: The Five Moons | Hayley Hsieh, Moon Exploration",
+   "desc": "From a Taiwanese anime kid to Sony Osaka, BCG and Google: the story behind Hayley Hsieh, founder of Moon Exploration."
+  },
+  "coaching": {
+   "title": "Executive & Personal Growth Coaching | Hayley Hsieh, ICF ACC Coach",
+   "desc": "1:1 coaching for high performers navigating career, leadership and life transitions. ICF ACC coach using CliftonStrengths, Enneagram, LEGO, improv and breathwork. English, 中文, 日本語."
+  },
+  "workshops": {
+   "title": "Team Workshops & Team Coaching | LEGO® Boss, Get Unstuck | Moon Exploration",
+   "desc": "Hands-on team workshops and team coaching: LEGO® Boss, LEGO® Serious Play®, CliftonStrengths, Enneagram, communication bootcamps. In person or virtual, in English, Japanese and Mandarin."
+  },
+  "consulting": {
+   "title": "Business & People Strategy Consulting | Global Growth from Asia | Moon Exploration",
+   "desc": "Strategy consulting from an ex-BCG, Google and Sony operator: go-to-market, partnerships, change management and overseas expansion for ambitious SMEs and teams."
+  },
+  "events": {
+   "title": "Events & News | Moon Exploration",
+   "desc": "Upcoming workshops, talks and news from Hayley Hsieh in Taipei, Singapore and online."
+  },
+  "faq": {
+   "title": "FAQ | Hayley Hsieh, Moon Exploration",
+   "desc": "Answers about coaching, consulting, LEGO® Serious Play®, languages, formats and how to get started with Moon Exploration."
+  },
+  "dj": {
+   "title": "DJ Ice Bath | Music by Hayley Hsieh, Moon Exploration",
+   "desc": "DJ Ice Bath is the music project and reset button of Hayley Hsieh, founder of Moon Exploration. Listen to the singles on Spotify, Apple Music and YouTube Music."
+  },
+  "strengths": {
+   "title": "CliftonStrengths Coaching & Debrief | Hayley Hsieh, Gallup-certified coach",
+   "desc": "Gallup CliftonStrengths assessment plus a coaching debrief with Hayley Hsieh: Top 5 or Full 34, 1:1 or team workshops, in English, 中文 and 日本語."
+  },
+  "enneagram": {
+   "title": "Enneagram Coaching & Team Workshops | Hayley Hsieh",
+   "desc": "Enneagram discovery sessions, an Enneagram + CliftonStrengths combo and team workshops with certified coach Hayley Hsieh."
+  },
+  "unstuck": {
+   "title": "Get Unstuck: Coaching & Workshop | Hayley Hsieh, Moon Exploration",
+   "desc": "Feeling stuck? A neurodivergent-friendly coaching approach and the Get Unstuck workshop (60 or 90 minutes), loved by 1,000+ attendees."
+  },
+  "speaking": {
+   "title": "Keynote Speaker & Conference Talks | Hayley Hsieh, Moon Exploration",
+   "desc": "Keynotes and talks on leadership, change, human skills in the age of AI, and getting unstuck. In English, Mandarin or Japanese, in person or online, from Singapore."
+  },
+  "lego": {
+   "title": "LEGO® Serious Play® & LEGO Coaching | Hayley Hsieh, Moon Exploration",
+   "desc": "What LEGO® Serious Play® is, why play works better than PowerPoint, and how LEGO coaching and team workshops work with certified facilitator Hayley Hsieh."
+  },
+  "testimonials": {
+   "title": "Client Stories & Testimonials | Hayley Hsieh, Moon Exploration",
+   "desc": "What coaching clients and workshop attendees say about working with Hayley Hsieh: coaches, leaders and teams from Google, YouTube, Uber and more."
+  },
+  "wechat": {
+   "title": "WeChat | Moon Exploration",
+   "desc": "WeChat"
+  },
+  "breathwork": {
+   "title": "Breathwork & Sound Healing | Hayley Hsieh, Moon Exploration",
+   "desc": "Science-backed breathwork (pranayama) and sound healing with singing bowls, to regulate the nervous system. Hayley Hsieh, certified teacher, and “The Unthink Lab”. Plus DJ mixing and music production."
+  },
+  "improv": {
+   "title": "Improv Coaching: Pause, Feel, Play | Hayley Hsieh, Moon Exploration",
+   "desc": "Not acting, not stand-up. Improv-based coaching to pause, notice what your body is telling you, and try on new perspectives through playful role-play. By Hayley Hsieh, ICF ACC coach."
+  }
+ },
+ "hero": {
+  "kicker": "Moon Exploration",
+  "quote": "Life is like a Moon Exploration. <br>Every small step is a giant leap.",
+  "hintScroll": "Scroll, or tap the moon, to take a step",
+  "hintDone": "Keep exploring",
+  "skip": "Skip intro",
+  "step": "Take a step",
+  "h1": "Your Moon. <em>Your Next Move.</em>",
+  "sub": "I’m Hayley, a former Google, BCG and Sony strategist turned executive coach and business consultant. I use strategy and play to help ambitious people, teams and businesses find the move that really matters.",
+  "cta1": "Book a free Exploration Call",
+  "cta2": "See what I do",
+  "moons": "steps taken",
+  "start": "Start exploring",
+  "skipTo": "Skip intro",
+  "win": "🎉 Congrats, you’re on the Moon! The first step is the hardest one, and you just took it.",
+  "go": "Here we go…",
+  "more": "and more!",
+  "cont": "Continue →",
+  "stepN": "Step {n}",
+  "by": "~ Hayley Hsieh ~"
+ },
+ "intro": {
+  "h2": "[[Strategy]], with a little [[Play]].",
+  "p": "After 18+ years in some of the world’s highest-pressure corporate environments, I know the “unknown” can be uncomfortable, and that it is also where the biggest growth begins.\n\nAs your Moon Exploration Navigator, I combine strategic thinking, coaching, facilitation and creative methods like LEGO®, improv and breathwork to turn complex challenges into clear next moves.",
+  "creds": [
+   "Ex-Google · BCG · Sony",
+   "ICF ACC Certified Coach",
+   "Gallup-Certified Strengths Coach",
+   "Certified Enneagram Coach",
+   "English · 中文 · 日本語",
+   "Singapore · Taipei · Tokyo"
+  ]
+ },
+ "quest": {
+  "h2": "Who are you exploring for?",
+  "sub": "Pick the door that fits. You can always open another.",
+  "cards": [
+   {
+    "k": "coaching",
+    "icon": "🌝",
+    "t": "Myself",
+    "d": "Career pivot, leadership step-up, a stuck feeling or “what do I really want?”",
+    "cta": "Explore coaching (1:1 or 1:2)"
+   },
+   {
+    "k": "workshops",
+    "icon": "🧱",
+    "t": "My team",
+    "d": "Hands-on workshops and team coaching that create lasting change, not a one-off pep talk.",
+    "cta": "Explore team work"
+   },
+   {
+    "k": "consulting",
+    "icon": "🚀",
+    "t": "My business",
+    "d": "Go-to-market, partnerships, change and global growth. Strategy with a “No BS” policy.",
+    "cta": "Explore consulting"
+   }
+  ]
+ },
+ "stats": [
+  {
+   "n": "18+",
+   "l": "years across Google, BCG & Sony"
+  },
+  {
+   "n": "1,000+",
+   "l": "people coached & trained"
+  },
+  {
+   "n": "120+",
+   "l": "1:1 coaching clients at Google"
+  },
+  {
+   "n": "4.9/5",
+   "l": "average satisfaction"
+  }
+ ],
+ "toolkit": {
+  "h2": "My toolkit",
+  "sub": "Unconventional on purpose, backed by research. Think of me as a coach with a magic pocket, like Doraemon’s: I’ll pull out the tool that fits how you think.",
+  "items": [
+   {
+    "e": "💪",
+    "t": "Gallup® CliftonStrengths",
+    "d": "Find your superpowers and manage your blind spots.",
+    "k": "strengths",
+    "g": "self"
+   },
+   {
+    "e": "🔮",
+    "t": "Enneagram",
+    "d": "See the motivations running underneath your behavior.",
+    "k": "enneagram",
+    "g": "self"
+   },
+   {
+    "e": "🧱",
+    "t": "LEGO® Serious Play®",
+    "d": "Think with your hands. Make the invisible visible.",
+    "k": "lego",
+    "g": "play"
+   },
+   {
+    "e": "🎭",
+    "t": "Improv",
+    "d": "Pause, feel, then play with a new perspective. No acting needed.",
+    "g": "play",
+    "k": "improv"
+   },
+   {
+    "e": "🧘",
+    "t": "Breathwork & Sound",
+    "d": "Reset your nervous system with your own breath and sound.",
+    "k": "breathwork",
+    "g": "body"
+   },
+   {
+    "e": "🎤",
+    "t": "Public Speaking",
+    "d": "Find your voice, then use it with intention.",
+    "g": "play"
+   },
+   {
+    "e": "👥",
+    "t": "ORSC®",
+    "d": "Organization & Relationship Systems Coaching for teams.",
+    "g": "tog"
+   },
+   {
+    "e": "💍",
+    "t": "PREPARE/ENRICH",
+    "d": "A research-based assessment for couples.",
+    "g": "tog"
+   }
+  ],
+  "legend": [
+   "Know yourself",
+   "Play & create",
+   "Body & breath",
+   "Together"
+  ]
+ },
+ "meet": {
+  "h2": "A coach who has actually been in the room.",
+  "p": "Taiwan to Japan to Singapore. The first non-Japanese woman in sales at Sony in Osaka, a consultant at BCG, 12+ years at Google where I became an award-winning internal coach. Trilingual. Vegetarian, YouTuber, hiker, diver, and a music producer who goes by DJ Ice Bath. Curious how it all fits together?",
+  "chips": [
+   "Ex-Google · BCG · Sony",
+   "Trilingual: EN · 中 · 日",
+   "LEGO® · improv · breathwork · singing bowls",
+   "DJ & music producer: DJ Ice Bath"
+  ],
+  "cta": "Read Hayley’s Five Moons story",
+  "alt": "Hayley Hsieh, executive coach and business consultant"
+ },
+ "next": {
+  "h2": "Next up",
+  "all": "All events & news",
+  "none": "New dates are coming soon. Follow along on social media.",
+  "register": "Details & registration",
+  "new": "✨ What’s new"
+ },
+ "testi": {
+  "h2": "What my clients say",
+  "items": [
+   {
+    "q": "I found Hayley during a time of great anxiety and hesitation. Months later, I have become confident and achieved my goals. I loved how Hayley used CliftonStrengths and LEGO® to help me think outside the box.",
+    "n": "Carol",
+    "r": "Program Specialist, Uber"
+   },
+   {
+    "q": "The most exceptional part of her work is her LEGO® coaching. It allowed me to visualize my thoughts and professional challenges in a way I never could have through just talking.",
+    "n": "Nupur",
+    "r": "Trust & Safety Analyst, YouTube"
+   },
+   {
+    "q": "It has been a transformative journey since choosing Hayley as my life/career coach. She creates a warm and psychologically safe environment. Really grateful and highly recommend her.",
+    "n": "A.T.",
+    "r": "Account Executive, Google Cloud"
+   },
+   {
+    "q": "Hayley brings great, positive energy, asks critical questions to challenge me in a friendly way, and utilizes a great toolkit for making coaching most effective. 10/10.",
+    "n": "Matthias",
+    "r": "UX Researcher, Google"
+   }
+  ],
+  "sub": "Hear what my clients say.",
+  "more": "Read more client stories",
+  "trust": "I've worked with people from:",
+  "trustList": [
+   "Google",
+   "YouTube",
+   "Founders",
+   "Tech",
+   "Finance",
+   "Management consulting",
+   "Law firms",
+   "MBA students",
+   "Couples",
+   "Homemakers",
+   "People in transition",
+   "People seeking a more fulfilling life"
+  ]
+ },
+ "how": {
+  "h2": "Your Moon Exploration, step by step",
+  "steps": [
+   {
+    "i": "🧭",
+    "t": "Free Exploration Call",
+    "d": "A complimentary 30-minute chat. No pitch. We find out if we’re a good fit and what you actually need."
+   },
+   {
+    "i": "🧱",
+    "t": "Find your toolkit",
+    "d": "We choose the right mix of coaching, strategy, LEGO®, CliftonStrengths, Enneagram and more, for how you actually think."
+   },
+   {
+    "i": "🚀",
+    "t": "Navigate & build momentum",
+    "d": "Regular sessions, real accountability and a path that’s uniquely yours, with you in the lead."
+   }
+  ],
+  "cta": "Start your exploration"
+ },
+ "footer": {
+  "tag": "[[Strategy]] + [[Play]] for people and businesses ready for their next move.",
+  "explore": "Explore",
+  "connect": "Connect",
+  "whatsapp": "WhatsApp Business",
+  "email": "Email",
+  "book": "Book a free Exploration Call",
+  "follow": "Follow the journey",
+  "legal": "© 2026 Moon Exploration Pte. Ltd. (UEN: 202643536H). All rights reserved.",
+  "lego": "LEGO® and LEGO® SERIOUS PLAY® are trademarks of the LEGO® Group, which does not sponsor, authorize or endorse this site.",
+  "langs": "Language",
+  "gA": "Work with me",
+  "gB": "Tools & methods",
+  "gC": "More"
+ },
+ "story": {
+  "h1": "My story",
+  "lead": "Who I am, why Moon Exploration exists, and how I got here, one moon at a time.",
+  "moons": [
+   {
+    "k": "First Moon",
+    "t": "A nerdy anime kid from Taiwan lands in Japan",
+    "p": "Growing up in a middle-class family in Taiwan, hard work was the key to opportunity. As a total anime nerd, I stubbornly taught myself Japanese by transcribing and singing anime songs from TV. That curiosity and a bit of stubbornness became my lifelong fuel. It led me to major in Japanese, win a national Japanese speech contest that took me to Japan, and earn a full scholarship for my Master’s there."
+   },
+   {
+    "k": "Second Moon",
+    "t": "A foreign saleswoman in Japan",
+    "p": "Landing a job at Sony was surreal, until I found out I was the first non-Japanese woman in sales, posted to Osaka for two years. I was the constant “special one”. My Tokyo Japanese didn’t cut it, so I learned the Osaka dialect. Prejudice was real, but stubbornness and positivity helped me turn the region’s worst camera sales into the top. That’s where I learned commitment, adaptability and delivering results in the unknown."
+   },
+   {
+    "k": "Third Moon",
+    "t": "Sleepless nights in management consulting",
+    "p": "Joining BCG felt like entering a high-gravity environment. The pressure to constantly prove myself as a “perfect Japanese consultant” made me lose sight of myself. “Chameleon syndrome” hit hard, and I felt my identity fading. It taught me to protect my well-being and hold healthy boundaries, a principle that now shapes my coaching."
+   },
+   {
+    "k": "Fourth Moon",
+    "t": "Unlimited “Google Search” in real life",
+    "p": "Joining Google led me from Tokyo to Singapore, my third home. Working there felt like having an unlimited Google Search in real life: you take the initiative, lead diverse projects and keep learning. Its culture of learning ignited my passion for empowering others. I ran LEGO® Communication Workshops, became a certified LEGO® Serious Play® facilitator, and became an internal coach, an award-winning one, with a 4.91/5 average rating."
+   },
+   {
+    "k": "Fifth Moon",
+    "t": "From Explorer to Navigator",
+    "p": "After 18+ years across Sony, BCG and Google, I’ve learned that growth rarely follows a straight line. In 2026 a wrist surgery left me one-handed for months, and in that forced pause I turned to sound and rhythm to process what words couldn’t hold. That’s how DJ Ice Bath, my music project and reset button, was born. Today I combine business strategy, coaching, facilitation and people development to help individuals and organizations find their next growth path. I don’t hand you a predetermined map. I help you explore, make sense of what you find, and create a path that is uniquely yours."
+   }
+  ],
+  "factsH": "Who is Hayley Hsieh?",
+  "facts": [
+   {
+    "h": "Background",
+    "l": [
+     "18+ years across Google, BCG and Sony: sales, business development, marketing, consulting, partnerships, operations, people development",
+     "Global citizen: Taiwan → Japan (12.5 years) → Singapore (8+ years)",
+     "Multilingual: native-level Chinese, Hokkien, English and Japanese, plus basic Korean, French and Bahasa",
+     "Vegetarian, YouTuber, hiker, diver, music producer (DJ Ice Bath)"
+    ]
+   },
+   {
+    "h": "Education",
+    "l": [
+     "Bachelor in Japanese and Business Management, National Taiwan University",
+     "Master in Global Marketing Management, Waseda University, Japan (graduated first in class)",
+     "First place, Taiwan National Japanese Speech Contest for University Students"
+    ]
+   },
+   {
+    "h": "Coaching & facilitation credentials",
+    "l": [
+     "Associate Certified Coach (ACC), ICF",
+     "Certified Gallup CliftonStrengths Coach",
+     "Certified Advanced LEGO® Serious Play® Facilitator",
+     "Co-Active® Trained Professional Coach",
+     "Certified Advanced Enneagram Coach",
+     "ORSC® (Organization & Relationship Systems Coaching) Foundation course",
+     "Positive Intelligence® trained coach",
+     "ADD Coach Academy (ADDCA) Foundation course completed",
+     "Certified Breathwork Facilitator and Sound Healing Facilitator",
+     "Certified PREPARE/ENRICH Facilitator for couples"
+    ]
+   },
+   {
+    "h": "Experience",
+    "l": [
+     "Award-winning g2g coach for Googlers (4.91/5 average rating)",
+     "Career & leadership coaching facilitator, LEGO® Communication and LEGO® Serious Play® workshop facilitator, CliftonStrengths workshop facilitator at Google",
+     "Manager training faculty and Learning Advisor at Google; trained internal Google coaches at the invitation of the People Development team",
+     "Coaching and facilitation for individuals from junior professionals to senior executives, couples and teams"
+    ]
+   }
+  ],
+  "cta": "Write your own chapter. Start with a free call.",
+  "factsK": "Meet Hayley Hsieh",
+  "endCap": "Hi, I’m Hayley. Nice to meet you.",
+  "illoAlt": "Cartoon illustration of little Hayley holding a flag on the moon",
+  "phaseL": "Moon {n} of 5",
+  "tabWhy": "Why Moon Exploration",
+  "moonsH": "My five moons",
+  "endCap2": "Let’s explore together :)"
+ },
+ "coaching": {
+  "h1": "Get unstuck. Move forward. Grow.",
+  "lead": "1:1 coaching for people navigating career, leadership, change and their next chapter. I specialize in helping high performers find clarity. You know yourself best.\n\nMy role is to help you declutter your thoughts, like Marie Kondo for your mind, so you can uncover the answers already inside you. I use creative tools backed by neuroscience, from LEGO® building and improv role-play to breathwork and sound, to help you navigate your internal map.",
+  "isH": "Is this you?",
+  "is": [
+   "I want something different, but I don’t know what that is.",
+   "I’ve achieved a lot, but somehow I’m feeling stuck.",
+   "I’m facing a career, life or leadership transition.",
+   "I’ve been trying to make change, but it’s not happening.",
+   "I want to know what my strengths and blind spots really are."
+  ],
+  "isClose": "You came to the right place. Not advice. Not a formula. A space to think differently and move.",
+  "tracksH": "Two ways to work together",
+  "tracks": [
+   {
+    "t": "Personal growth coaching",
+    "d": "For individuals ready to define their purpose, navigate a career or life transition or unlock their next level, including students and early-career professionals.",
+    "l": [
+     "Clarifying purpose and true passion",
+     "Navigating life or career transitions",
+     "Identifying what you are good at",
+     "Strengthening key relationships",
+     "Building resilience and confidence",
+     "Making your next strategic move"
+    ]
+   },
+   {
+    "t": "Executive & leadership coaching",
+    "d": "For seasoned professionals, people managers and leaders ready to lead with greater impact. Bespoke programs can combine 1:1 coaching with team coaching for team transformation.",
+    "l": [
+     "Your leadership style, strengths and blind spots",
+     "Navigating business and people challenges",
+     "Driving growth and transformation",
+     "Building a stronger, more inclusive team culture"
+    ]
+   }
+  ],
+  "hayH": "The Hayley Coaching",
+  "hayS": "Creative and unconventional programs, mixed to fit you.",
+  "hay": [
+   [
+    "LEGO® Coaching",
+    "Think with your hands, not just your head.",
+    "lego"
+   ],
+   [
+    "Get Unstuck Coaching",
+    "Go from stuck to a clear next step, at your own pace.",
+    "unstuck"
+   ],
+   [
+    "Strengths Coaching",
+    "Lean into your true talents and build the habits you want.",
+    "strengths"
+   ],
+   [
+    "Enneagram Coaching",
+    "Know the lens through which you see the world.",
+    "enneagram"
+   ],
+   [
+    "“Squid Game” Coaching",
+    "Build your winning strategy for the corporate maze.",
+    ""
+   ],
+   [
+    "“Inside-Out” Coaching",
+    "Turn your inner critic into an ally.",
+    ""
+   ],
+   [
+    "Improv Coaching",
+    "Fresh perspectives through unscripted role-play.",
+    ""
+   ],
+   [
+    "Purpose Coaching",
+    "Find your “why” and a path that fits it.",
+    ""
+   ],
+   [
+    "Boundary Coaching",
+    "Learn to say no, and mean it.",
+    ""
+   ],
+   [
+    "Motivation Coaching",
+    "Beat procrastination and step outside your comfort zone.",
+    ""
+   ],
+   [
+    "Communication Mastery",
+    "Connect and communicate with (almost) anyone.",
+    ""
+   ],
+   [
+    "Relationship Coaching",
+    "Stronger connections at work and beyond, including couples.",
+    ""
+   ]
+  ],
+  "whatH": "Coaching, not mentoring or counseling",
+  "what": [
+   [
+    "Coaching",
+    "A partnership between equals. I ask powerful questions to help you find your answers, share what I see and read, and challenge beliefs that hold you back. You stay in the driver’s seat."
+   ],
+   [
+    "Mentoring",
+    "Advice from someone more experienced. A mentor shares what worked for them; you decide what to use."
+   ],
+   [
+    "Counseling",
+    "Focused on healing, with a licensed professional. I’m not a therapist and I don’t treat trauma or mental health conditions. If that’s what you need, I’ll help you find the right professional."
+   ]
+  ],
+  "strH": "Find out your superpowers",
+  "strP": "Gallup CliftonStrengths is backed by decades of research and taken by over 30 million people. The assessment is only half the value. The real work is the debrief, turning insights into career strategy and self-awareness. I took it twice myself, and it was the certification that finally showed me the “so what?”.",
+  "strPk": [
+   "Top 5 + 60-min debrief & coaching",
+   "Top 5 + 90-min deeper debrief & coaching",
+   "Full 34 + 60-min debrief & coaching",
+   "Full 34 + 90-min deeper debrief & coaching",
+   "CliftonStrengths workshop for teams (3 hours to 2 days)"
+  ],
+  "enH": "Think you know your type?",
+  "enP": "The Enneagram maps the lens through which you see the world: the motivations, fears and coping patterns that drive behavior. I was sure I was a Type 3 Achiever. I’m a Type 9. Frameworks are mirrors, never boxes.",
+  "enPk": [
+   "Enneagram discovery session (individual)",
+   "Enneagram + CliftonStrengths combo",
+   "Team Enneagram workshop (3 hours to 2 days)"
+  ],
+  "ndH": "Neurodivergent-friendly",
+  "ndP": "Feeling stuck doesn’t always mean you aren’t trying hard enough. There’s no single “right” way to think, work or learn. We’ll explore what works for you, using tools you already know, trying something different or creating a new approach together.",
+  "cta": "Book a free Exploration Call",
+  "ctaP": "A free 30-minute call to see if we’re a fit.",
+  "coupleK": "Coaching (1:2)",
+  "coupleH": "Coaching for couples",
+  "coupleP": "I am also trained in PREPARE/ENRICH, a research-based couples assessment, and ORSC®, a coaching approach for relationship systems. Together we can name your shared goals, talk about what matters, and build a stronger relationship. This is coaching, not therapy.",
+  "couplePk": [
+   "Clarify what you both want from the relationship",
+   "See your strengths and growth areas as a pair",
+   "Practice talking about hard topics with care",
+   "Build habits that keep your connection strong"
+  ],
+  "coupleCta": "Book a free call to see if it fits",
+  "coupleAlt": "Hayley holding two LEGO® figures at LEGOLAND",
+  "adhdH": "Why I trained in ADHD and neurodivergence",
+  "adhd": [
+   "When I ran my “How to Get Unstuck” workshop at Google, a few ADHDers asked if it was even meant for them. I had no idea what ADHD was back then.",
+   "Since I started coaching, many clients, friends and fellow coaches have told me they have ADHD or think they might. I saw that generic tools are not enough. So I learned from ADHDers who shared what it is really like, from books like “ADHD 2.0” (Hallowell & Ratey) and “Unmasked” (Ellie Middleton), and now through “Simply ADHD” training with ADDCA.",
+   "What I took from it: attention is not one line from “fine” to “severe”. It is more like several dials, such as focus, impulse control, sense of time and emotional regulation. Everyone’s dials sit in different places.",
+   "ADHD is not a deficit. The wiring was never the problem. Not understanding it was. It is the same lesson CliftonStrengths taught me: once you know how you are built, you can make real changes with the right tools and support.",
+   "I am still far from calling myself a professional ADHD coach. I am just amazed by how uniquely every brain is wired, and glad to keep learning."
+  ],
+  "adhdCta": "Read my full story on LinkedIn",
+  "adhdUrl": "https://lnkd.in/p/g-SnCPXM",
+  "ugH": "Get Unstuck",
+  "ugP": "My signature session for feeling stuck, shared with 1,000+ people. Try it as 1:1 coaching or a workshop.",
+  "ugCta": "Learn more",
+  "coachingNote": "Coaching, not mentoring or counseling"
+ },
+ "workshops": {
+  "h1": "Workshops & team coaching",
+  "lead": "Highly hands-on, experiential sessions that drive innovation and lasting change. Using LEGO® Serious Play®, CliftonStrengths®, breathwork and sound, I help teams build dynamic capabilities and get past small talk. From a simple team-bonding session to a strategic offsite, every program is customized, in English, Japanese or Mandarin, in person, virtual or hybrid.",
+  "menuH": "Signature workshop menu",
+  "items": [
+   {
+    "e": "🧱",
+    "t": "LEGO® Boss",
+    "m": "90 min · In person / Virtual / Hybrid",
+    "d": "Build effective communication and collaborative teams, brick by brick. Participants take turns as the “boss”, guiding other builders to assemble a LEGO® set as a team.",
+    "l": [
+     "Practice clear verbal instruction and active listening",
+     "Improve collaborative problem-solving",
+     "Foster a more cohesive, trusting team culture"
+    ]
+   },
+   {
+    "e": "🧱",
+    "t": "LEGO® Serious Play®",
+    "m": "3 hrs – 2 days · In person",
+    "d": "Unlock creativity and solve complex problems with your hands. A methodology for strategic thinking and team alignment, with fully customizable themes from a 5-year team vision to trust and psychological safety.",
+    "l": [
+     "Uncover hidden insights within your team",
+     "Solve complex problems through hands-on modeling",
+     "Build shared understanding and commitment"
+    ]
+   },
+   {
+    "e": "💪",
+    "t": "Gallup CliftonStrengths®",
+    "m": "3 hrs – 2 days · In person / Virtual / Hybrid",
+    "d": "Discover and apply unique talents. More than a report: a journey that gives teams a shared language to collaborate with trust."
+   },
+   {
+    "e": "⤴️",
+    "t": "How to Get Unstuck",
+    "m": "60–90 min · In person / Virtual / Hybrid",
+    "d": "My signature session, loved by 1,000+ attendees. Overcome stagnation, identify blockers and build a clear path forward, combining reflection with practical strategies."
+   },
+   {
+    "e": "🧘",
+    "t": "The Un-Think Lab",
+    "m": "Custom · In person / Virtual",
+    "d": "A coaching and somatic lab to untangle mental noise and reset the nervous system. Combines tactile LEGO® modeling, breathwork and sound frequencies to “clear the RAM” of your brain, for high-stakes leadership moments."
+   },
+   {
+    "e": "🔮",
+    "t": "Enneagram",
+    "m": "3 hrs – 2 days · In person / Virtual / Hybrid",
+    "d": "A shared language for how your team thinks, feels and acts under pressure. Can be combined with CliftonStrengths."
+   },
+   {
+    "e": "🎤",
+    "t": "Communication Bootcamp",
+    "m": "60–90 min · In person / Virtual / Hybrid",
+    "d": "Find your voice, then use it with intention. For sales or other teams who want presence and impact. I combine coaching, improv and inner work to break through fear and self-judgment."
+   }
+  ],
+  "also": {
+   "t": "Executive communication & custom programs",
+   "d": "Practical masterclasses on storytelling, public speaking, stage presence and authentic delivery, plus fully customized corporate programs for your organization or offsite objectives. Available globally, in person and virtual, in English, Japanese and Mandarin."
+  },
+  "newH": "New: Meet the New You in 2027",
+  "newP": "A creative new-year workshop that blends LEGO®, improv, breathwork and visioning to build your 2027. Pilots in Taipei and Singapore.",
+  "newCta": "See dates",
+  "bespokeH": "Bespoke, not off the shelf",
+  "bespoke": "I focus on impactful team coaching and workshops that create change over time, not standard corporate training. Not sure what’s best for your team? Let’s chat. Just like LEGO®, everything is customizable.",
+  "cta": "Plan a team session",
+  "flagK": "Flagship workshop",
+  "flagH": "Get Unstuck",
+  "flagP": "My most-loved session: a neurodivergent-friendly approach to getting moving again, taught to 1,000+ people. 60 or 90 minutes, for teams and communities.",
+  "flagCta": "See Get Unstuck",
+  "toolsH": "The tools behind the work",
+  "toolsP": "Every session draws from my toolkit. Go deeper on any of them:"
+ },
+ "consulting": {
+  "h1": "Strategy for what’s next. With a “No BS” policy.",
+  "lead": "Business and people strategy, go-to-market, partnerships and change management, drawn from 18+ years at Sony, BCG and Google. I work with founders, leadership teams and ambitious SMEs, especially those growing beyond Taiwan and Asia into the world, and I’m here to deliver meaningful outcomes with you, not decks that sit on shelves.",
+  "areasH": "Where I can help",
+  "areas": [
+   {
+    "t": "Overseas expansion",
+    "d": "Entering new markets from Taiwan, Japan or Singapore: market priorities, go-to-market, partnerships and the first steps that matter."
+   },
+   {
+    "t": "Go-to-market & partnerships",
+    "d": "Sales and business development strategy, partner selection and structuring, built on experience in enterprise and consumer sales."
+   },
+   {
+    "t": "Business & people strategy",
+    "d": "Aligning organization, leadership and culture with where the business needs to go."
+   },
+   {
+    "t": "Change & transformation",
+    "d": "Navigating change with your people: team coaching, facilitation and strategic workshops that tackle real organizational challenges."
+   }
+  ],
+  "whyH": "Why a coach who consults",
+  "why": "Strategy fails where people get stuck. Because I’m both a strategist and a coach, I can tackle the business problem and the human dynamics behind it in the same engagement. And because I work across English, Japanese and Mandarin, I can bridge teams and markets that rarely talk to each other.",
+  "howH": "How we’ll work",
+  "how": [
+   {
+    "t": "Listen & diagnose",
+    "d": "A free exploration call, then a focused look at what’s really going on."
+   },
+   {
+    "t": "Design the path",
+    "d": "Clear priorities and a roadmap we build together, adapted to your people and market."
+   },
+   {
+    "t": "Build momentum",
+    "d": "Regular working sessions, accountability and practical support to get moves made."
+   }
+  ],
+  "cta": "Book a free Exploration Call"
+ },
+ "events": {
+  "h1": "Events & news",
+  "lead": "Where to find me next, in person and online.",
+  "upcoming": "Upcoming",
+  "past": "Past",
+  "none": "No upcoming events listed right now. Check back soon, or follow along on social media.",
+  "followH": "Follow the journey",
+  "followP": "New workshops, behind-the-scenes and Moon Exploration videos land here first.",
+  "reg": "Details & registration",
+  "online": "Online",
+  "note": "I’m in Taiwan until early January. Creators, universities and companies who’d like to work together are welcome to message me. Thank you for the podcast and school talk invitations 🥹",
+  "map": "Map"
+ },
+ "faq": {
+  "h1": "Frequently asked questions",
+  "items": [
+   {
+    "q": "Who is Hayley Hsieh?",
+    "a": "I’m Hayley Hsieh, founder of Moon Exploration Pte. Ltd. and an ICF ACC certified executive coach, facilitator and business consultant based in Singapore. I spent 18+ years at Sony, BCG and Google, including 12+ years at Google where I became an award-winning internal coach. I work in English, Mandarin Chinese and Japanese."
+   },
+   {
+    "q": "What does Moon Exploration do?",
+    "a": "Moon Exploration offers 1:1 executive and personal growth coaching, team workshops and team coaching, and business and people strategy consulting, including global-growth support for ambitious SMEs and teams."
+   },
+   {
+    "q": "What is the difference between coaching and consulting?",
+    "a": "Coaching helps you find your own answers through questions, reflection and practice. Consulting brings strategic expertise and recommendations to a business problem. I do both, and often combine them so the strategy and the people side move together."
+   },
+   {
+    "q": "Which languages do you work in?",
+    "a": "English, Mandarin Chinese (Traditional Chinese, Taiwan) and Japanese, for coaching, workshops and consulting."
+   },
+   {
+    "q": "Do you work with teams and companies, or only individuals?",
+    "a": "Both. I work with individuals 1:1, with couples, and with teams and organizations through workshops, team coaching and consulting, in person, virtually or hybrid."
+   },
+   {
+    "q": "What is LEGO® Serious Play® and how do you use it?",
+    "a": "LEGO® Serious Play® is a facilitated method where people build models with LEGO® bricks to think, communicate and align. I’m a certified advanced facilitator, and I also run my own LEGO® Boss communication workshop. In 1:1 coaching, building helps make complex thoughts visible."
+   },
+   {
+    "q": "Is coaching the same as therapy?",
+    "a": "No. Coaching is a forward-focused partnership. I’m not a therapist and I don’t treat trauma or mental health conditions. If that is what you need, I’ll help you find the right professional."
+   },
+   {
+    "q": "How do I find the right coach for me?",
+    "a": "Finding a coach is a lot like finding a partner: it takes chemistry. It took me a long time to find my own coach, so my advice is not to rush. Talk to a few people you’re curious about, and choose the one you feel safest with and most able to be yourself around.\n\nI offer a free 30-minute online chat to understand where you are and what you want to explore, and to let you feel whether my way of coaching suits you. There is no sales pressure. If it feels right afterwards, we take it from there.\n\nFees depend on what you need and how many sessions you want, with single sessions and multi-session packages. My clients are very diverse, from senior executives and career changers to students and homemakers, so I tailor my recommendation and quote to each person. If budget is a concern, just tell me and we’ll talk about it openly."
+   },
+   {
+    "q": "How do you charge?",
+    "a": "Coaching is priced by the number of sessions: a single session, or a package of several. If budget is a concern, tell me and we’ll talk about what works.\n\nWorkshops, team coaching and consulting projects are quoted individually, so please contact me directly. I don’t deliver off-the-shelf templates. I start with a deep conversation to understand your real needs, then use my coaching skills to design a program tailored to you, whether it’s for one person or a whole team."
+   },
+   {
+    "q": "How do I get started?",
+    "a": "Book a free 30-minute Exploration Call. There is no pitch. You’ll find out whether you’re a good fit and what you actually need."
+   },
+   {
+    "q": "Do you work in person or online?",
+    "a": "Both. I’m based in Singapore and work with clients in Taiwan, Japan, Singapore and globally, in person, virtually or hybrid."
+   },
+   {
+    "q": "What is LEGO coaching, and do I need bricks at home?",
+    "a": "In LEGO coaching we use bricks to look at a challenge, a decision or a goal. You do not need bricks at home. In an online session I guide you to build in your mind, or I build for you from your description. In person, we build together."
+   },
+   {
+    "q": "Do you coach couples?",
+    "a": "Yes. I’m trained in PREPARE/ENRICH and ORSC®. I coach couples on shared goals and a stronger relationship. This is coaching, not therapy."
+   },
+   {
+    "q": "Do you give talks and keynotes?",
+    "a": "Yes. I speak on leadership, change, human skills in the age of AI and getting unstuck, in English, Mandarin or Japanese, in person or online. See the Speaking page."
+   },
+   {
+    "q": "Are you trained in ADHD and neurodivergence?",
+    "a": "Yes, I’ve trained in ADHD coaching and I design my sessions to be neurodivergent-friendly. I’m not a clinician and I don’t diagnose. If you need medical or mental health care, I’ll help you find the right professional."
+   }
+  ]
+ },
+ "dj": {
+  "h1": "DJ Ice Bath",
+  "lead": "My music project, and my own reset button.",
+  "p1": "In 2026 a wrist surgery left me one-handed for months. In that forced pause I turned to sound and rhythm to process what words couldn’t hold. That’s how DJ Ice Bath was born.",
+  "p2": "It is the other side of Moon Exploration: music I write and produce myself, and part of why sound and breathwork sit in my coaching toolkit.",
+  "singlesH": "Singles",
+  "listen": "Listen 🎧",
+  "followH": "Follow DJ Ice Bath",
+  "followP": "New releases land on Spotify, Apple Music and YouTube Music.",
+  "yt": "YouTube playlist",
+  "tree": "All platforms (Linktree)",
+  "cross": "Curious about the sound and breathwork side of my work? See the Un-Think Lab →",
+  "cta": "Prefer to talk? Book a free Exploration Call",
+  "albumsH": "Albums",
+  "latest": "Latest",
+  "nocover": "Cover coming soon",
+  "photoAlt": "Hayley as DJ Ice Bath",
+  "meetH": "Who is DJ Ice Bath?",
+  "c": [
+   "DJ Ice Bath was actually a character I randomly doodled while taking a “hot bath” (the irony! 😂). I never imagined she’d become my musical avatar, let alone guide me through this recovery journey.",
+   "Every CD cover is a piece of my heart. Even now, navigating life with one hand after surgery, I’m still the lead designer! I’m borrowing a little help from AI to assist my non-dominant hand, but the vision and the final touches are all me. 🎨🤚",
+   "This process is such a huge part of my healing. It’s about taking action, making decisions without fear, and not letting a physical cast limit my creativity.",
+   "Do you like these quirky, cartoonish designs? If the Ice Bath fam grows, maybe we’ll see some real-life DJ Ice Bath products someday. 😉🐤"
+  ],
+  "sign": "Stay cool. Breathe. 🧊😎🤟🏻",
+  "vinylAlt": "A spinning vinyl record with the DJ Ice Bath doodle on its label",
+  "avatarAlt": "DJ Ice Bath: a hand-drawn cartoon of Hayley relaxing in an ice bath with a rubber duck"
+ },
+ "teaser": {
+  "h2": "And yes, there’s a soundtrack.",
+  "p": "Meet DJ Ice Bath, my music project and reset button. Born in a forced pause after wrist surgery, now part of the Moon Exploration universe.",
+  "cta": "Listen and read the story →"
+ },
+ "iam": {
+  "k": "Hayley Hsieh /謝宛蓉/シェ・ヘイリー",
+  "t": "Founder, Moon Exploration",
+  "more": "More about Hayley",
+  "alt1": "ICF ACC credential badge",
+  "alt2": "Gallup-Certified Strengths Coach badge"
+ },
+ "why": {
+  "k": "The story behind the name",
+  "h": "Why “Moon Exploration”?",
+  "p": [
+   "Two years ago, in my Co-Active Training Institute coaching course, the whole class took turns coaching me, one classmate after another. Then one of them froze. He had no questions left to ask.",
+   "Our trainer said just one thing:",
+   "I joked about finding aliens and doing the E.T. finger touch, then looked back at Earth from way up there, and the thing I’d been so stuck on suddenly looked small. “I don’t think it bothers me that much anymore.”",
+   "Sometimes you don’t need more analysis or answers. You just need a different viewpoint. I found my “moon” in my very first Moon Exploration, and it made me decide to help other people find theirs."
+  ],
+  "quote": "Take Hayley to the moon.",
+  "cta": "Read the full story on LinkedIn",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7529472631998447617",
+  "short": "Moon Exploration began with one sentence in a coaching class. From way up there, the thing I was stuck on suddenly looked small. That new viewpoint is what I help people find.",
+  "more": "Read the full story"
+ },
+ "strengths": {
+  "h1": "Everyone has superpowers. Do you know yours?",
+  "lead": "If you know your strengths, you can use them more intentionally, develop new capabilities, and navigate your blind spots.",
+  "whyH": "Why CliftonStrengths?",
+  "whyP": "Backed by decades of research and taken by over 30 million people worldwide, Gallup CliftonStrengths is a powerful framework to help you unlock your natural patterns of thinking, feeling and behaving.",
+  "why": [
+   [
+    "Global credibility",
+    "Used by millions of professionals and organizations globally to drive peak performance and engagement."
+   ],
+   [
+    "Uniquely you",
+    "The chance of anyone sharing your exact Top 5 profile order is roughly 1 in 33 million."
+   ],
+   [
+    "Manage blind spots",
+    "Superpowers left unmanaged or overused can easily become blind spots. Knowing your profile helps you balance them."
+   ]
+  ],
+  "bothH": "The assessment + the debrief: why you need both",
+  "bothP": "Taking the test alone is only half the battle. Just reading your report without the “so what?” is a massive missed opportunity. The real value is in the debrief: translating raw insights into real-world action, career strategy and self-awareness.",
+  "pkgH": "Choose your path: coaching & assessment packages",
+  "pkgP": "Whether you start with your Top 5 or unlock the Full 34, we will explore your natural talents, uncover hidden blind spots, and reveal aspects of you that you didn’t know.",
+  "pkgs": [
+   [
+    "Top 5 Assessment + 60-min Debrief & Coaching",
+    "Best for: a focused, powerful entry point to understand your core natural talents and immediate areas for leverage."
+   ],
+   [
+    "Top 5 Assessment + 90-min Deeper Debrief & Coaching",
+    "Best for: an expanded, immersive dive into your Top 5 themes, addressing specific career crossroads or blind spots."
+   ],
+   [
+    "Full 34 Assessment + 60-min Debrief & Coaching",
+    "Best for: comprehensive self-discovery for those who want the complete picture of their entire talent DNA."
+   ],
+   [
+    "Full 34 Assessment + 90-min Deeper Debrief & Coaching",
+    "Best for: the ultimate deep-dive intensive, mapping your full profile, blind spots and long-term strategy."
+   ],
+   [
+    "CliftonStrengths Workshop for Teams (3 hours / 1 day / 2 days)",
+    "Best for: high-performing teams looking for deeper collaboration, aligned operating models and better communication."
+   ]
+  ],
+  "store": "Review the assessment details on the Gallup Store",
+  "top5": "CliftonStrengths Top 5",
+  "full": "CliftonStrengths 34",
+  "journeyH": "My journey with CliftonStrengths",
+  "journeyP": "I took the CliftonStrengths assessment twice myself. But it wasn’t until I went through the rigorous certification training that I fully understood the “so what?” for my own life and career. Looking back, I wish I had worked with a coach earlier: someone to guide me through deeper reflection, help me embrace my superpowers (including hidden talents I didn’t know I had), navigate my blind spots, and channel those strengths when I needed them most. That is why I’m so passionate about this work. I don’t just hand you a report; I partner with you to make the insights practical, powerful and deeply personal.",
+  "quoteH": "Know yourself, know your environment, and you will thrive.",
+  "quoteBy": "Sun Tzu",
+  "quoteZh": "知己知彼，百戰百勝",
+  "ctaH": "Ready to find out your real “superpowers”?"
+ },
+ "enneagram": {
+  "h1": "Think you know your type? I was sure too.",
+  "lead": "If you know your blind spots, you can catch old patterns before they run the show, understand the people around you more deeply, and build connection that’s actually honest, with your team, your clients and your family.",
+  "whyH": "Why Enneagram?",
+  "whyP": "Not just another personality test. The Enneagram maps the deepest lens through which you see the world: the motivations, fears and coping patterns running underneath your behavior, often without you noticing.",
+  "why": [
+   [
+    "Beyond behavior",
+    "Other frameworks show what you do. The Enneagram reveals why: the core motivation and fear underneath it."
+   ],
+   [
+    "Catch your blind spots",
+    "The patterns that serve you well can just as easily run on autopilot against you, especially under pressure."
+   ],
+   [
+    "Know yourself, know others",
+    "Understanding your own lens makes it possible to see your team, clients and family more clearly, not through your own filters."
+   ]
+  ],
+  "pkgH": "Choose your path: Enneagram sessions",
+  "pkgs": [
+   [
+    "Enneagram Discovery Session (individual)",
+    "Best for: a guided first look at your type, and the patterns running beneath it."
+   ],
+   [
+    "Enneagram + CliftonStrengths Combo",
+    "Best for: the full picture, what you naturally do well and what you might be overusing or quietly avoiding underneath it."
+   ],
+   [
+    "Team Enneagram Workshop (3 hrs – 2 days · in-person / virtual / hybrid)",
+    "Best for: teams who want a shared language for how they think, feel and act under pressure, not just what they’re good at."
+   ]
+  ],
+  "journeyH": "My journey with the Enneagram",
+  "journeyP": "I was certain I was an Achiever. It’s my #1 CliftonStrengths theme, and my brain’s default setting for getting things done. So when I first met the Enneagram, I assumed I’d land on Type 3, the Achiever. I was wrong: I’m actually a Type 9, the Peacemaker.\n\nThe real aha came during my wrist surgery recovery. Unable to use my dominant hand, my Achiever mode went into overdrive, pushing myself to do more just to escape the stillness of medical leave.\n\nThat’s when it hit me: I wasn’t achieving, I was using busyness to avoid slowing down. Even as a certified coach, I had a blind spot about my own core motivation, which is exactly why frameworks are mirrors, never boxes. Used to clean your own lens first, they help you see everyone else more clearly too.",
+  "quote": "Frameworks are mirrors, never boxes.",
+  "quoteBy": "Hayley Hsieh",
+  "ctaH": "Curious what’s under your autopilot?"
+ },
+ "unstuck": {
+  "h1": "Get unstuck.",
+  "lead": "Find a way forward that works for you. Loved by 1000+ global attendees.",
+  "faceStuck": "I’m feeling stuck.",
+  "faceTry": "Try these with Coach Hayley.",
+  "opts": [
+   "LET’S GO",
+   "LET GO",
+   "LEGO®"
+  ],
+  "qa": [
+   [
+    "How to get unstuck for LEGO® bricks?",
+    "Not your teeth. Not your nails. Use a brick separator."
+   ],
+   [
+    "How to get unstuck for humans?",
+    "Talk to Coach Hayley 😉"
+   ]
+  ],
+  "src": "Source: LEGO",
+  "holdH": "What am I holding?",
+  "holdCap": "LEGO® Classic Brick Separator",
+  "p1": "As a coach, I provide various tools to help you get clarity from the “stuck” situation. It might work for you or not, and that’s ok. You can keep using the ways you prefer, or we can try a new tool and build something new together.",
+  "p2": "Feeling “stuck” doesn’t always mean you aren’t trying hard enough. Sometimes the way we’re approaching something simply isn’t working well for us. My practice is neurodivergent-friendly. I believe there’s no single “right” way to think, work, learn or move forward. We can explore what works for you, whether that means using tools you already know, trying something different, or creating a new approach together.",
+  "wsH": "The “Get Unstuck” workshop",
+  "wsOver": "Overview",
+  "wsP": "A powerful session designed to help individuals and teams overcome stagnation, identify blockers and build clear paths forward. It combines reflection with actionable strategies to create momentum.",
+  "objH": "Learning objectives",
+  "obj": [
+   "Identify the root causes and blockers contributing to feelings of stagnation.",
+   "Gain clarity on your goals and build a clear, actionable path forward.",
+   "Develop practical strategies to create momentum and overcome procrastination."
+  ],
+  "meta": "Duration: 60 / 90 mins · Format: In-person / Virtual / Hybrid",
+  "cta": "Time to get unstuck"
+ },
+ "tagline": "Strategy + Play, for people and businesses ready for their next move",
+ "glance": {
+  "k": "In 10 seconds",
+  "h": "What I do, at a glance",
+  "sub": "Short on time? Pick the line that sounds like you. Each one opens a clear page.",
+  "rows": [
+   {
+    "k": "coaching",
+    "e": "🌝",
+    "who": "For you",
+    "t": "Coaching (1:1 or 1:2)",
+    "d": "Think clearly about your career, leadership or relationship, and decide your next move.",
+    "f": "Online or in person · 60 to 90 min · 3 languages"
+   },
+   {
+    "k": "workshops",
+    "e": "🧱",
+    "who": "For your team",
+    "t": "Workshops & team coaching",
+    "d": "Hands-on sessions that improve communication, trust and teamwork. Not a pep talk.",
+    "f": "1.5 hours to 2 days · in person, virtual or hybrid"
+   },
+   {
+    "k": "consulting",
+    "e": "🚀",
+    "who": "For your business",
+    "t": "Strategy consulting",
+    "d": "Go-to-market, partnerships, change and global growth. A clear plan, with a “No BS” policy.",
+    "f": "Project or advisory · Taiwan, Japan, Singapore and beyond"
+   },
+   {
+    "k": "speaking",
+    "e": "🎤",
+    "who": "For your event",
+    "t": "Speaking",
+    "d": "Keynotes and talks on leadership, change, AI-era human skills and getting unstuck.",
+    "f": "30 to 90 min · English, 中文 or 日本語"
+   }
+  ],
+  "cred": "18+ years at Sony, BCG and Google · ICF ACC coach · 1,000+ people coached or trained",
+  "cta": "Book a free 30-min call",
+  "more": "Learn more"
+ },
+ "related": {
+  "h": "Keep exploring",
+  "sub": "Curious? Here are three good next stops.",
+  "blurb": {
+   "coaching": "1:1 or 1:2 coaching for your next chapter.",
+   "workshops": "Hands-on sessions for teams.",
+   "consulting": "Strategy for growth and change.",
+   "speaking": "Keynotes and talks for your event.",
+   "lego": "Why play beats PowerPoint.",
+   "strengths": "Find your superpowers.",
+   "enneagram": "See what drives your behavior.",
+   "unstuck": "Feeling stuck? Start here.",
+   "testimonials": "What clients say, in their words.",
+   "story": "The five moons behind my story.",
+   "dj": "Music by DJ Ice Bath.",
+   "events": "Upcoming workshops and talks.",
+   "faq": "Quick answers."
+  }
+ },
+ "a11y": {
+  "h": "Easy to use",
+  "p": "Made for keyboard, screen readers and one-handed use. If anything is hard, tell me and I will fix it.",
+  "calm": "Calm mode",
+  "calmOn": "Calm mode is on",
+  "big": "Larger text",
+  "bigOn": "Larger text is on"
+ },
+ "wechat": {
+  "h1": "Connect on WeChat",
+  "p": "Scan the QR code or search my WeChat ID. Say hi and tell me what you are exploring.",
+  "idl": "WeChat ID",
+  "none": "My WeChat details are coming soon. Please message me on WhatsApp or LINE for now.",
+  "pId": "Search my WeChat ID below, say hi and tell me what you are exploring.",
+  "copy": "Copy ID",
+  "copied": "Copied ✓",
+  "hint": "On a phone? Take a screenshot of the QR code, then in WeChat tap + → Scan → Album. Or just copy the ID and search for it."
+ },
+ "speaking": {
+  "h1": "Talks that spark real change",
+  "lead": "I help audiences get practical ideas on human potential, leadership and handling change at work. I draw on nearly two decades at Sony, BCG and Google. Every keynote or custom session is built to start real conversations, not just fill a slot.",
+  "topicsH": "Topics (examples)",
+  "topics": [
+   "How to be more human and grow in the AI world",
+   "Leadership in the Age of AI",
+   "Coaching culture",
+   "Human skills for the future",
+   "Career & growth",
+   "Life is like a Moon Exploration",
+   "How to Get Unstuck",
+   "Designing your life",
+   "Communication",
+   "High-impact storytelling",
+   "Cross-cultural leadership",
+   "Influence: make people want to work with you",
+   "Feedback & difficult conversations",
+   "Innovation",
+   "The power of “Play”",
+   "Creative problem solving",
+   "Find your “Moon” (vision and mission)"
+  ],
+  "perfectH": "Great for",
+  "perfect": [
+   "Team building and offsites",
+   "Leadership training",
+   "Executive retreats",
+   "Sales kickoffs",
+   "Innovation days",
+   "Learning & development programs",
+   "Manager development",
+   "Women’s leadership events",
+   "AI and future-of-work conferences"
+  ],
+  "formatH": "How it works",
+  "formatP": "In person or online, anywhere in the world. English, 中文 (Mandarin) or 日本語. A keynote can stand alone, or be paired with a workshop so the ideas turn into action.",
+  "ctaH": "Booking a conference, offsite or company event?",
+  "ctaP": "Tell me the audience, the date and what you want people to feel or do afterwards."
+ },
+ "lego": {
+  "h1": "LEGO® Serious Play® & LEGO coaching",
+  "lead": "Play works better than PowerPoint. I use LEGO® bricks to help people think with their hands, so ideas that are hard to say become something you can see, touch and talk about.",
+  "whatH": "What is LEGO® Serious Play®?",
+  "whatP": "LEGO® Serious Play® is a hands-on way to think and talk, designed with the LEGO® Group. You build a model with bricks, then tell its story. Everyone builds and everyone speaks, so quieter voices get heard too. I am a certified facilitator.",
+  "philH": "My LEGO® philosophy",
+  "philP": "After leading LEGO® workshops at Google for a few years, I saw something surprising: play actually works better than PowerPoint. Watching teams change through building made me want to become a certified facilitator. Now I bring this “thinking with your hands” energy into everything I do.",
+  "benH": "What bricks help you do",
+  "ben": [
+   [
+    "Make the invisible, visible",
+    "Feelings and ideas that are hard to say become a model you can point to."
+   ],
+   [
+    "Spot the “sneaky” stuff",
+    "Hidden worries and assumptions show up in what you build."
+   ],
+   [
+    "Fail fast, safely",
+    "Bricks come apart. Try an idea, change it, try again."
+   ],
+   [
+    "Build your vision",
+    "Turn “someday” into a clear picture and a first step."
+   ]
+  ],
+  "howH": "How does LEGO® coaching work?",
+  "how": [
+   [
+    "💻 Virtual session",
+    "No bricks at home? No problem. I guide you to build in your mind, or I build for you from what you describe."
+   ],
+   [
+    "👥 In-person session",
+    "In the same room we have more bricks and more space to build and explore together."
+   ]
+  ],
+  "galH": "Builds from my sessions",
+  "galAlt": [
+   "A build on a blue background: a figure, a lobster, a shark and a chicken",
+   "A build with a door, five figures and a table",
+   "A headless figure, a head and a heart on a table",
+   "A team build next to a yellow LEGO head",
+   "A landscape build on a large grey baseplate with figures, a ladder and a bridge"
+  ],
+  "moreH": "Where I use it",
+  "moreP": "LEGO® shows up in 1:1 coaching, team workshops such as LEGO® Boss and LEGO® Serious Play®, and strategy sessions.",
+  "moreCta": "See team workshops",
+  "cta2": "See coaching",
+  "ctaH": "Ready to build something?",
+  "ctaP": "Free 30-minute call. No pitch. We find out what you need.",
+  "philAlt": "Hayley leading a LEGO® Serious Play® workshop, with a team’s build on the table",
+  "galP": "Real builds from my sessions, with people’s faces left out.",
+  "madeH": "Built by Coach Hayley",
+  "madeP": "A few of my own small builds. I use them to explain coaching in one picture.",
+  "madeAlt": [
+   "Let go or let’s go? Two LEGO figures on a roller coaster, one scared and one cheering",
+   "Chicken or egg? Maybe what you really want is a banana",
+   "Two figures crossing a bridge together",
+   "Two LEGO figures hugging",
+   "Two LEGO figures sitting back to back",
+   "Two LEGO figures high-fiving"
+  ]
+ },
+ "testipage": {
+  "h1": "Real breakthroughs, in their own words",
+  "lead": "Coaching clients and workshop attendees, mostly from Google, YouTube and other global teams. Shared with permission.",
+  "coachH": "From coaching clients",
+  "workH": "From workshop attendees",
+  "ctaH": "Start your own Moon Exploration"
+ },
+ "breathwork": {
+  "h1": "Breathwork & Sound: the “Unthink Lab”",
+  "lead": "Sometimes the best next step does not come from thinking harder. It comes from calming the nervous system first, then thinking clearly.",
+  "whyH": "Why I learned breathwork and sound healing",
+  "whyP": "I am an analytical person. So when I finished a 65-hour teacher training in Pranayama, Breathwork and Sound Healing in Bali, my brain kept connecting ancient practice to modern science. Two ideas stuck.",
+  "cards": [
+   [
+    "Pranayama is nervous system regulation",
+    "What yogis called “controlling life force” for centuries, we now describe as nervous system regulation. These techniques help shift activity from the limbic system (reactive “fight or flight”) toward the prefrontal cortex (focus, judgment, calm). We are not just breathing. We are changing how we respond to stress."
+   ],
+   [
+    "Sound is physics and vibration",
+    "Singing bowls are not just nice music. Their frequencies and vibration can help the body release tension, and sound can guide the brain from a busy state (Beta waves) toward deeper focus and calm (Alpha and Theta). This is called brainwave entrainment."
+   ]
+  ],
+  "labH": "The Unthink Lab",
+  "labP": "“The Unthink Lab” is my name for a session where we stop over-thinking and let the body reset first. A short breathwork practice and sound bath, then a clear-headed conversation or a LEGO® build about what matters. Good for team offsites, leadership retreats and 1:1 coaching.",
+  "usesH": "Where I use it",
+  "uses": [
+   "Opening or closing a team workshop",
+   "Between heavy meetings at an offsite",
+   "1:1 coaching when someone feels stuck in their head",
+   "Stress reset for high-pressure teams"
+  ],
+  "note": "This is for stress and focus, not a medical treatment. Please check with your doctor if you have a health condition.",
+  "liH": "Read my full story on LinkedIn",
+  "liCta": "See the full story on LinkedIn",
+  "imgAlt": [
+   "Hayley with singing bowls",
+   "Hayley meditating in Bali",
+   "Hayley with her sound healing certificates"
+  ],
+  "cta": "Book a free Exploration Call",
+  "boxAlt": "Hayley holding a LEGO board that shows box breathing",
+  "djH": "Sound is my thing",
+  "djP": "Beyond singing bowls, I also trained in DJ sound mixing and digital music production. Sound is how I reset, create and play, and it’s how my music project DJ Ice Bath came to life.",
+  "djCta": "Listen to DJ Ice Bath",
+  "djAlt": [
+   "Hayley mixing on a DJ controller",
+   "Hayley smiling in headphones at a DJ controller"
+  ]
+ },
+ "liLinks": {
+  "bw": "https://lnkd.in/p/gKRfEEEe",
+  "en": "https://lnkd.in/p/g4ZYDHkE",
+  "dj": "https://lnkd.in/p/gcPykk3a"
+ },
+ "liStory": "Full story on LinkedIn",
+ "improv": {
+  "h1": "Improv, but not the kind you’re thinking of",
+  "lead": "No acting. No stand-up. No stage. Just room to pause, notice what your body is telling you, and play with a new point of view.",
+  "qH": "What would you do if you were on the moon?",
+  "qP": "It’s a real question I ask in sessions. It sounds silly, and that’s the point. When you stop trying to find the “right” answer, something else shows up.",
+  "img": "Hayley looking surprised on the moon",
+  "isH": "What it isn’t, and what it is",
+  "no": [
+   "It isn’t",
+   "Acting, performing or stand-up comedy. No script, no audience and no experience needed."
+  ],
+  "yes": [
+   "It is",
+   "Time to pause, reflect, and notice what your body, not your head, is telling you."
+  ],
+  "flowH": "How a session flows",
+  "steps": [
+   [
+    "Pause",
+    "We slow down and give you real time to stop and reflect."
+   ],
+   [
+    "Notice",
+    "We check in with your body and welcome every emotion and thought. Nothing to fix, nothing to judge."
+   ],
+   [
+    "Play a role",
+    "A little role play lets you change perspective: speak as your future self, a wise friend, or someone who sees your situation differently."
+   ],
+   [
+    "Travel",
+    "We take a mental trip: to the moon, in a time machine, anywhere that gives you some distance."
+   ]
+  ],
+  "amH": "Out of your head, into your creativity",
+  "amP": "Sometimes the answer you’ve been looking for shows up the moment you stop thinking so hard. You may be amazed by what you hear yourself say.",
+  "useH": "Where I use it",
+  "uses": [
+   "1:1 coaching, when you feel stuck",
+   "Team workshops, to loosen up and see each other differently",
+   "Together with LEGO® Serious Play®, breathwork and other tools"
+  ],
+  "cta": "Curious? Let’s explore it together.",
+  "rules": [
+   "No right or wrong answers",
+   "You do you",
+   "Let your body and your feelings guide how you move. It’s not acting"
+  ]
+ }
+}

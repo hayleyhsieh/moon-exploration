@@ -1,0 +1,44 @@
+{
+ "url": "https://hayleyhsieh.com",
+ "booking": "https://calendly.com/hayley-hsieh/",
+ "email": "support@hayleyhsieh.com",
+ "whatsapp": "6581371005",
+ "whatsappDisplay": "+65 8137 1005",
+ "founded": "2026",
+ "uen": "202643536H",
+ "socials": [
+  {
+   "name": "LinkedIn",
+   "url": "https://www.linkedin.com/company/moon-exploration/"
+  },
+  {
+   "name": "Instagram",
+   "url": "https://www.instagram.com/hayleyhsieh"
+  },
+  {
+   "name": "Threads",
+   "url": "https://www.threads.com/@hayleyhsieh"
+  },
+  {
+   "name": "YouTube",
+   "url": "https://www.youtube.com/@HayleyHsieh"
+  },
+  {
+   "name": "TikTok",
+   "url": "https://www.tiktok.com/@hayleyhsieh"
+  },
+  {
+   "name": "Linktree",
+   "url": "https://linktr.ee/hayleyhsieh"
+  },
+  {
+   "name": "DJ Ice Bath",
+   "url": "https://linktr.ee/DJIceBath"
+  }
+ ],
+ "line": "",
+ "wechat": "moon_exploration",
+ "_note": "Add a channel by pasting its link into 'url' (or your ID into line / wechat). Empty ones are hidden automatically.",
+ "line_url": "https://line.me/ti/p/JsQ2j5fFST",
+ "_note2": "LINE and WeChat icons always show. WeChat opens /wechat/ (hidden page). Put your WeChat ID in \"wechat\" and drop wechat-qr.png into static/assets/."
+}

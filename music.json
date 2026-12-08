@@ -1,0 +1,49 @@
+{
+ "_note": "Edit titles, links and cover file names. Covers live in static/assets/. Leave cover empty if none yet.",
+ "playlist": "https://www.youtube.com/playlist?list=PLSG7Wg8Sfc_US4brWF93L5OAP4TDsJ4Ux",
+ "singles": [
+  {
+   "title": "Time Machine 1960",
+   "url": "https://distrokid.com/hyperfollow/djicebath/time-machine-1960",
+   "cover": "cover-time.jpg"
+  },
+  {
+   "title": "One-handed Swing",
+   "url": "https://distrokid.com/hyperfollow/djicebath/one-handed-swing",
+   "cover": "cover-swing.jpg"
+  }
+ ],
+ "albums": [
+  {
+   "title": "Just Breathe",
+   "url": "https://distrokid.com/hyperfollow/djicebath/just-breathe",
+   "cover": "cover-breathe.jpg",
+   "latest": true
+  },
+  {
+   "title": "Moon Exploration",
+   "url": "https://distrokid.com/hyperfollow/djicebath/moon-exploration",
+   "cover": "cover-moon.jpg",
+   "latest": false
+  }
+ ],
+ "platforms": [
+  {
+   "name": "YouTube Music",
+   "url": "https://music.youtube.com/@DJIceBath"
+  },
+  {
+   "name": "Spotify",
+   "url": "https://open.spotify.com/artist/22ijV8jdChrYF3U8dIY4QE"
+  },
+  {
+   "name": "Apple Music",
+   "url": "https://music.apple.com/us/artist/dj-ice-bath/1893226831"
+  },
+  {
+   "name": "YouTube",
+   "url": "https://www.youtube.com/playlist?list=PLSG7Wg8Sfc_US4brWF93L5OAP4TDsJ4Ux"
+  }
+ ],
+ "_note2": "platforms: paste each streaming link. Empty ones fall back to the DJ Ice Bath Linktree."
+}
