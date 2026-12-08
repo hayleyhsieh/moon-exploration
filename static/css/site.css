@@ -714,3 +714,242 @@ body.page-dj .btn-ghost{background:rgba(255,255,255,.18);color:#0f1d38;border:1.
 /* events page follow icons on cream */
 .section .soc:not(.listen .soc) .ic-link{background:#1d2030;color:#fbf6ea;border:0}
 .section .soc:not(.listen .soc) .ic-link:hover{background:#2a2f47;color:#f0b347}
+
+/* v-review: crisper pixel button, bigger glance labels, no format column, clearer What's new */
+.btn.start,.btn.cont{font-size:1rem;letter-spacing:0;text-rendering:optimizeSpeed;-webkit-font-smoothing:none;padding:20px 30px}
+.glance-row{grid-template-columns:46px 150px 1fr auto}
+.g-who{font-size:1.02rem;letter-spacing:.06em}
+.g-main b{font-size:1.2rem}.g-main span{font-size:1rem}
+.g-go{font-size:1rem}
+@media(max-width:900px){.glance-row{grid-template-columns:40px 1fr}.g-who{font-size:1rem}}
+.glance-langs{margin:0 0 1.2em;font-size:1.02rem}
+.annc-k{display:inline-block;background:#1d2030;color:#fbf6ea;padding:7px 16px;border-radius:999px;font-size:1rem;margin:0 0 12px}
+.annc-l{list-style:disc;padding-left:1.4em;margin:0 0 10px}
+.annc-l li{margin:5px 0;font-size:1.02rem}
+
+/* ===== soft LEGO palette, Montserrat quote, cleaner cards ===== */
+:root{--k-gold:#f8dc95;--k-coral:#f6b998;--k-blue:#a9d3f4;--k-green:#aedfb4}
+.card,.quest-card,.brick{--b:var(--k-gold)}
+.card:nth-child(3n+2),.quest-card:nth-child(3n+2),.brick:nth-child(3n+2){--b:var(--k-coral)}
+.card:nth-child(3n),.quest-card:nth-child(3n),.brick:nth-child(3n){--b:var(--k-blue)}
+.quest-card:nth-child(1){--b:var(--k-gold)}.quest-card:nth-child(2){--b:var(--k-coral)}.quest-card:nth-child(3){--b:var(--k-blue)}
+.grid2>.card:nth-child(4n+1),.grid3>.card:nth-child(4n+1),.bricks>.brick:nth-child(4n+1){--b:var(--k-gold)}
+.grid2>.card:nth-child(4n+2),.grid3>.card:nth-child(4n+2),.bricks>.brick:nth-child(4n+2){--b:var(--k-coral)}
+.grid2>.card:nth-child(4n+3),.grid3>.card:nth-child(4n+3),.bricks>.brick:nth-child(4n+3){--b:var(--k-blue)}
+.grid2>.card:nth-child(4n),.grid3>.card:nth-child(4n){--b:var(--k-green)}
+.glance-row:nth-child(1){--b:var(--k-gold)}.glance-row:nth-child(2){--b:var(--k-coral)}.glance-row:nth-child(3){--b:var(--k-blue)}.glance-row:nth-child(4){--b:var(--k-green)}
+.bricks>.brick.tg-self,.tg-legend .tg-self{--b:var(--k-blue)}
+.bricks>.brick.tg-play,.tg-legend .tg-play{--b:var(--k-gold)}
+.bricks>.brick.tg-body,.tg-legend .tg-body{--b:var(--k-green)}
+.bricks>.brick.tg-tog,.tg-legend .tg-tog{--b:var(--k-coral)}
+.quest-card,.glance-row,.card,.brick{box-shadow:inset 0 -6px 0 rgba(60,40,10,.10),0 6px 14px rgba(60,40,10,.10)}
+.bricks .brick:nth-child(odd),.bricks .brick:nth-child(even){transform:none}
+.card p,.brick p,.quest-card p,.g-main span{font-weight:500;color:#2a261c}
+.btn-small{--sw:22px;--sh:9px}
+.event .more+.more,.event .status+.more{margin-left:16px}
+/* quote: Montserrat bold small caps, same on every device */
+.hero-quote,.moon-quote{font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-variant-caps:all-small-caps;letter-spacing:.12em}
+.hero-quote .by,.moon-quote small{font-variant-caps:normal;letter-spacing:.08em;font-weight:600}
+.stat b{color:#d4691a}
+.nav>a,.dd-btn{white-space:nowrap}
+@media(min-width:901px) and (max-width:1200px){.nav>a,.dd-btn{font-size:.85rem;padding:8px 7px}.nav .langs a,.nav .langs button{padding-left:8px;padding-right:8px}.nav-top{gap:6px}}
+.langs a,.langs button,.langs span{white-space:nowrap;word-break:keep-all;writing-mode:horizontal-tb}
+@media(min-width:901px) and (max-width:1200px){.langs a,.langs button{font-size:.78rem;padding:6px 8px}}
+
+
+/* ===== round 3: calmer text colour, dusty pastels, cleaner buttons, header, quote, What's new ===== */
+:root{--text:#4a4b5c;--soft:rgba(74,75,92,.92);--dim:rgba(74,75,92,.78);
+  --k-gold:#f6dd9f;--k-coral:#f3c7ad;--k-blue:#bcd8ee;--k-green:#c3dfc8;
+  --stud-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='10' viewBox='0 0 36 10'%3E%3Cpath d='M8 10V5C8 2.2 9.8 .5 12.5 .5h11C26.2 .5 28 2.2 28 5V10z'/%3E%3C/svg%3E")}
+.dark,.site-header,.site-footer,.hero,.page-hero,.moonrise{--text:#f5f3ee;--soft:rgba(245,243,238,.78);--dim:rgba(245,243,238,.6)}
+body.page-dj main{--text:#0f1d38}
+h1,h2,h3,h4,.card h3,.brick h3,.quest-card h3,.g-main b{color:#34364a}
+.dark h1,.dark h2,.dark h3,.hero h1,.page-hero h1,.page-hero h2,.site-footer h2,.site-footer h3,.cta-band h2{color:#f5f3ee}
+body.page-dj main h1,body.page-dj main h2,body.page-dj main h3{color:#0f1d38}
+.card p,.brick p,.quest-card p,.g-main span{color:#4a4b5c;font-weight:500}
+.annc-l li,.annc-l a,.annc-all{color:#4a4b5c}
+/* brick buttons: bigger, spaced studs; one soft apricot for every "book" action */
+.btn{--sw:36px;--sh:10px}
+.btn-small{--sw:30px;--sh:8px}
+.btn::before{-webkit-mask-image:var(--stud-b);mask-image:var(--stud-b);left:10px;right:10px}
+.btn.btn-book:not(.btn-ghost):not([aria-pressed]),.nav>a.btn.btn-book,.nav>a.btn.btn-book:hover,.btn.start,.btn.cont,.btn.start:not(.btn-ghost):not(.btn-coral),.btn.cont:not(.btn-ghost):not(.btn-coral){
+  --b:#f6ac70 !important;--bd:#dd8f52 !important;background:#f6ac70 !important;color:#2b2d3d !important;
+  box-shadow:inset 0 -3px 0 rgba(150,70,10,.14),0 3px 0 #dd8f52 !important;-webkit-text-stroke:0 !important;text-shadow:none !important}
+.btn.btn-book:hover,.btn.start:hover,.btn.cont:hover{filter:brightness(1.05);transform:translateY(1px);box-shadow:inset 0 -3px 0 rgba(150,70,10,.14),0 2px 0 #dd8f52 !important}
+.btn-book{font-weight:700;padding:13px 24px}
+.btn-big.btn-book{padding:15px 30px;font-size:1.05rem}
+.btn-small.btn-book{padding:9px 18px;font-size:.92rem;margin-top:0}
+/* Start exploring: smaller 8-bit button */
+.btn.start,.btn.cont{font-size:1rem !important;padding:15px 24px !important;margin-top:0;border-radius:10px}
+.btn.start .play-ic{width:12px;height:14px;margin-right:12px}
+@media(max-width:640px){.btn.start,.btn.cont{font-size:.875rem !important;padding:14px 20px !important}}
+:lang(zh-Hant) .btn.start,:lang(zh) .btn.start,:lang(ja) .btn.start,:lang(zh-Hant) .btn.cont,:lang(zh) .btn.cont,:lang(ja) .btn.cont{font-size:1.05rem !important;padding:13px 26px !important}
+/* header logo bigger */
+.brand-logo{height:58px}
+@media(min-width:901px) and (max-width:1200px){.brand-logo{height:50px}}
+@media(max-width:640px){.brand-logo{height:46px}}
+.site-footer .brand-logo{height:64px}
+/* hero quote: exactly two lines everywhere (English), never a third */
+.hero-quote{white-space:nowrap;max-width:none;font-size:clamp(.74rem,3.55vw,1.55rem);letter-spacing:.09em;line-height:1.75}
+:lang(zh-Hant) .hero-quote,:lang(zh) .hero-quote,:lang(ja) .hero-quote{letter-spacing:.06em;font-size:clamp(.95rem,4.4vw,1.5rem)}
+/* skip intro: higher and easier to notice */
+.skip-intro{bottom:max(96px,13svh) !important;font-size:.9rem;color:var(--gold-soft,#f5d9a0) !important;padding:8px 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.06);text-decoration:none}
+.skip-intro:hover{background:rgba(255,255,255,.14);color:#fff !important}
+/* What's new: plain bold heading, no black pill */
+.annc-k{display:block !important;background:none !important;color:#34364a !important;padding:0 !important;border-radius:0 !important;font-size:1.3rem !important;font-weight:800;margin:0 0 8px !important}
+.annc-l{list-style:disc}
+.annc-l li span{font-weight:500 !important}
+.annc-l a{font-weight:700}
+/* Our Story: jump links scroll away with the page on phones */
+@media(max-width:900px){.jump{position:static;padding:12px 16px}}
+@media(min-width:901px){.jump{padding:10px 20px;top:84px}}
+.skip-intro{width:max-content !important;left:50% !important;right:auto !important}
+.btn.start .play-ic{display:inline-block !important;flex:none;width:12px !important;height:14px !important;margin-right:12px !important}
+.bricks>.brick,.grid2>.card,.grid3>.card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){.bricks{grid-template-columns:1fr}}
+.grid2>.card:not(.glow) :is(p,li,.meta),.grid3>.card:not(.glow) :is(p,li,.meta),.bricks>.brick :is(p){color:#4a4b5c}
+.grid2>.card:not(.glow) :is(h2,h3),.grid3>.card:not(.glow) :is(h2,h3),.bricks>.brick h3{color:#2f3144}
+.grid2>.card:not(.glow) :is(a,.more),.grid3>.card:not(.glow) :is(a,.more),.bricks>.brick .more,.bricks a.brick .more,.card .more{color:#2f3144}
+@media(max-width:560px){.foot-explore{grid-template-columns:1fr 1fr !important;gap:22px 16px}.foot-explore a,.foot-explore h3{white-space:normal}}
+
+/* ===== round 4: real-brick proportions, bold colour only as accents, arcade START button ===== */
+:root{--k-gold:#f5b73c;--k-coral:#ef7d4b;--k-blue:#3f9ae0;--k-green:#4db36a;
+ --stud-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='22' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M20 22V5.5Q20 .5 25 .5h50Q80 .5 80 5.5V22z'/%3E%3C/svg%3E")}
+/* LEGO stud = 60% of pitch wide, ~21% of pitch tall (real proportions), with a lit top edge */
+.btn::before,.card::before,.quest-card::before,.brick::before{
+  --sw:var(--p,50px);--sh:calc(var(--p,50px) * .22);
+  left:8px;right:8px;
+  background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.38)) top/100% 22% no-repeat,var(--b,var(--gold));
+  -webkit-mask-image:var(--stud-r);mask-image:var(--stud-r);
+  -webkit-mask-size:var(--sw) var(--sh);mask-size:var(--sw) var(--sh)}
+.card,.quest-card,.glance-row,.brick{--p:54px}
+.btn{--p:44px}.btn-small{--p:36px}.btn-big{--p:50px}
+.btn-small{--sw:auto;--sh:auto}
+/* cards: clean white face, colour lives in studs + brick base + icon chip */
+.card:not(.glow),.quest-card,.glance-row,.bricks>.brick{background:#fffdf8 !important;color:#4a4b5c;border:0 !important;
+  box-shadow:inset 0 -7px 0 var(--b),0 8px 18px rgba(60,40,10,.10) !important}
+.glance-row .g-ic,.quest-card .ic,.brick .ic{filter:none}
+.glance-row .g-ic{display:inline-grid;place-items:center;background:var(--b);border-radius:12px;width:46px;height:46px;font-size:1.4rem}
+.tg-legend li{color:#1d2030}
+.glance-row .g-go{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;font-weight:700;color:#2f3144}
+/* header logo (new artwork, larger wordmark) */
+.brand-logo{height:46px}
+@media(min-width:901px) and (max-width:1200px){.brand-logo{height:42px}}
+@media(max-width:640px){.brand-logo{height:38px}}
+.site-footer .brand-logo{height:54px}
+/* studs on the "what I do" rows too */
+.glance-row{position:relative}
+.glance-row::before{content:"";position:absolute;left:8px;right:8px;top:calc(var(--p,54px) * -.2);height:calc(var(--p,54px) * .22);pointer-events:none;
+  --sw:var(--p,54px);--sh:calc(var(--p,54px) * .22);
+  background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.38)) top/100% 22% no-repeat,var(--b,var(--gold));
+  -webkit-mask-image:var(--stud-r);mask-image:var(--stud-r);-webkit-mask-size:var(--sw) var(--sh);mask-size:var(--sw) var(--sh);-webkit-mask-repeat:space;mask-repeat:space;-webkit-mask-position:center bottom;mask-position:center bottom}
+.glance-list{row-gap:30px}
+.brand-logo{height:54px}
+@media(min-width:901px) and (max-width:1200px){.brand-logo{height:46px}}
+@media(max-width:640px){.brand-logo{height:42px}}
+
+/* round 5: more studs on small buttons, brick START (no flashing), bigger quote, smaller signature */
+.btn{--p:30px}.btn-big{--p:36px}.btn-small{--p:26px}.btn.start,.btn.cont{--p:46px}
+.btn::before{left:4px;right:4px}
+.btn.start .play-ic{animation:none !important}
+.hero-quote{font-variant-caps:normal;text-transform:uppercase;font-size:clamp(1.05rem,2vw,1.55rem);letter-spacing:.07em}
+.hero-quote .by{display:block;text-transform:none;font-size:.85rem !important;letter-spacing:.1em;margin-top:1.1em;color:var(--gold)}
+.hero-quote .by .what{display:block;margin-top:.55em;font-size:.82rem;font-weight:600;letter-spacing:.04em;color:rgba(245,243,238,.8)}
+@media(max-width:700px){
+  .hero-quote{text-transform:none;font-size:4.3vw;letter-spacing:.01em;line-height:1.5;font-weight:700}
+  .hero-quote .by{font-size:.8rem !important}.hero-quote .by .what{font-size:.78rem}
+}
+:lang(zh-Hant) .hero-quote,:lang(zh) .hero-quote,:lang(ja) .hero-quote{text-transform:none;letter-spacing:.06em;font-size:clamp(1.05rem,4.6vw,1.6rem)}
+.hero-quote .by{white-space:normal;max-width:min(92vw,520px);margin-left:auto;margin-right:auto}
+
+/* round 6: back to the original bold LEGO colours, solid brick faces; text in deep blue-grey not black */
+:root{--k-gold:#f0b347;--k-coral:#ec7a3c;--k-blue:#58a9e8;--k-green:#5fbf6e}
+.card:not(.glow),.quest-card,.glance-row,.bricks>.brick{background:var(--b) !important;color:#2b2d3d;
+  box-shadow:inset 0 -8px 0 rgba(0,0,0,.16),0 8px 18px rgba(60,40,10,.16) !important}
+.grid2>.card:not(.glow) :is(p,li,.meta),.grid3>.card:not(.glow) :is(p,li,.meta),.bricks>.brick :is(p),.card p,.brick p,.quest-card p,.g-main span{color:#2b2d3d}
+.grid2>.card:not(.glow) :is(h2,h3),.grid3>.card:not(.glow) :is(h2,h3),.bricks>.brick h3,.glance-row .g-main b,.quest-card h3,.g-who{color:#1d2030}
+.glance-row .g-ic{background:rgba(255,255,255,.4);box-shadow:none}
+.glance-row .g-go,.glance-row .g-main{color:#1d2030}
+.tg-legend li{color:#1d2030}
+.hero-quote .by{margin-bottom:10px}@media(max-width:700px){.hero-quote .by .what{font-size:.76rem;letter-spacing:.02em}}
+
+/* round 7: flat minimal buttons (studs stay on cards), readable CTA band, no emoji chips, wider toolkit bricks */
+.btn::before{display:none !important}
+.btn{border-radius:10px}
+.btn.start,.btn.cont{font-size:.875rem !important;padding:12px 20px !important}
+.btn.start .play-ic{width:10px !important;height:12px !important;margin-right:10px !important}
+@media(max-width:640px){.btn.start,.btn.cont{font-size:.75rem !important;padding:11px 16px !important}}
+:lang(zh-Hant) .btn.start,:lang(zh) .btn.start,:lang(ja) .btn.start,:lang(zh-Hant) .cont,:lang(zh) .cont,:lang(ja) .cont{font-size:.95rem !important;padding:11px 22px !important}
+.cta-band h2{color:#34364a !important}
+.cta-band p{color:#4a4b5c}
+.glance-row .g-ic{background:none !important;width:auto;height:auto;font-size:1.6rem;border-radius:0}
+@media(min-width:561px){.bricks:not(.b4){grid-template-columns:repeat(2,1fr) !important;gap:26px 22px}}
+.bricks>.brick{--p:46px;padding:26px 28px}
+.bricks>.brick h3{overflow-wrap:normal;word-break:normal;hyphens:none}
+.bricks>.brick,.bricks>.brick *{overflow-wrap:normal}
+body.page-dj .cta-band h2{color:#fff !important}
+.bricks>.brick{--p:60px}
+
+/* round 8: one brick colour for navigation cards (calm, readable); colour only where it means something (toolkit categories) */
+:root{--k-gold:#f5d57e;--k-coral:#f4a676;--k-blue:#8ec5ee;--k-green:#93d3a0}
+.card:not(.glow),.quest-card,.glance-row,.bricks>.brick:not([class*="tg-"]){--b:#f5d57e !important}
+.bricks>.brick.tg-self,.tg-legend .tg-self{--b:#8ec5ee !important}
+.bricks>.brick.tg-play,.tg-legend .tg-play{--b:#f5d57e !important}
+.bricks>.brick.tg-body,.tg-legend .tg-body{--b:#93d3a0 !important}
+.bricks>.brick.tg-tog,.tg-legend .tg-tog{--b:#f4a676 !important}
+.card:not(.glow),.quest-card,.glance-row,.bricks>.brick{box-shadow:inset 0 -7px 0 rgba(110,70,0,.14),0 6px 16px rgba(60,40,10,.10) !important}
+/* Learn more: smaller, lighter */
+.more,.card .more,.brick .more,.bricks a.brick .more,.glance-row .g-go,.quest-card .more,.quest-card a,.grid2>.card:not(.glow) :is(a,.more),.grid3>.card:not(.glow) :is(a,.more){font-size:.8rem !important;font-weight:600 !important;color:rgba(29,32,48,.7) !important;text-decoration:underline;text-underline-offset:3px}
+
+/* round 9: START brick that invites a click, compact header booking button, lighter butter yellow, 3-colour "who" cards, emoji outline, larger signature */
+.btn.start::before,.btn.cont::before{display:block !important}
+.btn.start,.btn.cont{--p:40px;font-size:1rem !important;padding:14px 26px !important;animation:inviteBob 2.6s ease-in-out infinite}
+.btn.start .play-ic{width:11px !important;height:13px !important;margin-right:12px !important}
+@keyframes inviteBob{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 0 rgba(246,172,112,0))}50%{transform:translateY(-3px);filter:drop-shadow(0 6px 14px rgba(246,172,112,.55))}}
+.btn.start:hover,.btn.cont:hover{animation:none;transform:translateY(1px);filter:brightness(1.06)}
+@media (prefers-reduced-motion:reduce){.btn.start,.btn.cont{animation:none}}
+@media(max-width:640px){.btn.start,.btn.cont{font-size:.8125rem !important;padding:13px 20px !important;--p:34px}}
+:lang(zh-Hant) .btn.start,:lang(zh) .btn.start,:lang(ja) .btn.start,:lang(zh-Hant) .cont,:lang(zh) .cont,:lang(ja) .cont{font-size:1.05rem !important;padding:13px 28px !important}
+/* header booking button: short label, always top-right */
+.hdr-book{margin:0 !important;white-space:nowrap}
+.nav>a.btn.btn-book{display:none !important}
+@media(max-width:900px){.site-header{gap:10px}.hdr-book{order:2;margin-left:auto !important;padding:9px 14px !important;font-size:.88rem !important}.brand{order:1}.nav-toggle{order:3}}
+@media(min-width:901px){.hdr-book{order:5}}
+/* colours */
+.card:not(.glow),.quest-card,.glance-row,.bricks>.brick:not([class*="tg-"]){--b:#f8da8d !important}
+.quest-card:nth-child(1){--b:#b6daf5 !important}.quest-card:nth-child(2){--b:#f8da8d !important}.quest-card:nth-child(3){--b:#bfe4c7 !important}
+.bricks>.brick.tg-play,.tg-legend .tg-play{--b:#f8da8d !important}
+.card:not(.glow),.quest-card,.glance-row,.bricks>.brick{box-shadow:inset 0 -7px 0 rgba(120,85,10,.16),0 6px 16px rgba(60,40,10,.10) !important}
+.ic,.g-ic,.ic-t .ic{filter:drop-shadow(0 0 .5px rgba(60,40,0,.75)) drop-shadow(0 0 .5px rgba(60,40,0,.75))}
+/* signature */
+.hero-quote .by{font-size:1rem !important;font-weight:700;letter-spacing:.08em;margin-top:1em;background:none !important}
+@media(min-width:701px){.hero-quote .by{font-size:1.1rem !important}}
+
+/* round 10: cool grey page background (#edeced), matching her Canva site */
+:root{--void:#edeced}
+.dark,.site-header,.site-footer,.hero,.page-hero,.moonrise{--void:#0a0b10}
+body.page-dj main{--void:#dbe9fb}
+.jump{background:#edeced}
+.stats-band{background:#e4e3e4;border-block:0}
+.cta-band{background:radial-gradient(circle at 50% 0,rgba(246,172,112,.16),transparent 70%)}
+.annc{background:#f6e7c4}
+
+/* round 11: moon-gold bricks, 4 colours on "what I do", 2 colours on the 1:1 tracks, 1 more stud on toolkit */
+.glance-row:nth-child(1){--b:#b6daf5 !important}.glance-row:nth-child(2){--b:#f8da8d !important}.glance-row:nth-child(3){--b:#bfe4c7 !important}.glance-row:nth-child(4){--b:#f7cdb1 !important}
+.card.way:nth-child(1){--b:#b6daf5 !important}.card.way:nth-child(2){--b:#f8da8d !important}
+.bricks>.brick{--p:52px}
+
+/* round 12: coaching page order, 3-column programs, soft selection colour */
+::selection{background:#b6daf5;color:#1d2030}
+.bricks.b3{grid-template-columns:1fr !important}
+@media(min-width:620px){.bricks.b3{grid-template-columns:repeat(2,1fr) !important}}
+@media(min-width:1000px){.bricks.b3{grid-template-columns:repeat(3,1fr) !important}}
+.themes-h{margin:2.2em 0 .2em;font-size:1.05rem;letter-spacing:.04em;color:#4a4b5c}
+@media(min-width:901px) and (max-width:1320px){.foot-grid{grid-template-columns:minmax(200px,.8fr) max-content}.foot-grid>*:last-child{grid-column:1/-1}.foot-grid .soc{display:flex;flex-wrap:wrap;gap:10px}.foot-explore{gap:24px 30px}}
+
+/* round 13: pills brighter, emoji alignment, lighter Hayley Coaching cards, header/menu overlap */
+.pills li{background:#fff;border:1px solid rgba(40,30,10,.14);color:#34364a;font-weight:600}
+.ic-t .ic{display:inline-flex;align-items:center;line-height:1;font-size:1.15em;transform:none}
+.bricks.b3>.brick{--b:#fdf1d0 !important}
+@media(max-width:900px){.brand-logo{height:44px}.nav{inset:68px 0 auto 0 !important;max-height:calc(100vh - 68px) !important}}
+@media(max-width:640px){.brand-logo{height:42px}}
