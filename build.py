@@ -431,7 +431,7 @@ def build_coaching(lang):
         return f'<div class="brick reveal">{t}<p>{e(h[1])}</p></div>'
     _hs = [_hay(i, h) for i, h in enumerate(c["hay"])]
     hay = f'<div class="bricks b3">{"".join(_hs[:6])}</div><h3 class="themes-h reveal">{e(c["moreThemes"])}</h3><div class="bricks b3">{"".join(_hs[6:])}</div>'
-    what = "".join(f'<div class="card reveal{" first-card" if i == 0 else ""}"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(c["what"]))
+    what = "".join(f'<div class="card vs reveal{" first-card" if i == 0 else ""}"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(c["what"]))
     cpk = "".join(f"<li>{e(x)}</li>" for x in c["couplePk"])
     adhd = "".join(f'<p class="big reveal">{e(x)}</p>' for x in c["adhd"])
     lst = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
@@ -442,7 +442,7 @@ def build_coaching(lang):
 <section class="section"><div class="wrap"><p class="kicker reveal">{e(c['tracksK'])}</p><h2 class="reveal">{e(c['tracksH'])}</h2><p class="muted reveal">{e(c['tracksP'])}</p><div class="grid2">{tracks}</div></div></section>
 <section class="section" id="couples"><div class="wrap narrow"><div><p class="kicker reveal">{e(c['coupleK'])}</p><h2 class="reveal">{e(c['coupleH'])}</h2><p class="big reveal">{e(c['coupleP'])}</p><ul class="ticks reveal">{cpk}</ul><a class="btn btn-book reveal" href="{SITE['booking']}" target="_blank" rel="noopener">{e(c['coupleCta'])}</a></div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['hayH'])}</h2><p class="muted reveal">{e(c['hayS'])}</p>{hay}</div></section>
-<section class="section" id="neurodivergent"><div class="wrap narrow"><h2 class="reveal">{e(c['ndH'])}</h2><p class="big reveal">{e(c['ndP'])}</p><h3 class="reveal" style="margin-top:1.6em">{e(c['adhdH'])}</h3>{adhd}<p class="reveal"><a class="more" href="{ea(c['adhdUrl'])}" target="_blank" rel="noopener">{e(c['adhdCta'])} ↗</a></p></div></section>
+<section class="section" id="neurodivergent"><div class="wrap narrow"><h2 class="reveal">{e(c['ndH'])}</h2><p class="big reveal">{e(c['ndP'])}</p><h3 class="reveal" style="margin-top:1.6em">{e(c['adhdH'])}</h3>{adhd}<p class="reveal"><a class="btn btn-ghost" href="{ea(c['adhdUrl'])}" target="_blank" rel="noopener">{e(c['adhdCta'])} ↗</a></p></div></section>
 {cta(lang, c['cta'], c['ctaP'])}"""
     return body, None
 
