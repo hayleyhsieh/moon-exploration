@@ -1058,3 +1058,5 @@ body.page-dj main{--void:#dbe9fb}
 }
 @media(max-width:640px) and (prefers-reduced-motion:reduce){.book-bar{transition:none}}
 @media(max-width:640px){.book-bar{background:none !important;padding:0 16px calc(12px + env(safe-area-inset-bottom))}.book-bar .btn{box-shadow:inset 0 -3px 0 rgba(150,70,10,.16),0 3px 0 #d27a30,0 10px 24px rgba(0,0,0,.45) !important}}
+.meet-dj{margin-top:1.1em}
+.meet-dj .more{font-size:1rem !important;font-weight:700 !important;color:#2f3144 !important}
