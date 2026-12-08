@@ -200,6 +200,7 @@ def header(lang, slug):
 <div class="moonrise" aria-hidden="true"></div>
 <header class="site-header">
 <a class="brand" href="{p('')}" aria-label="Moon Exploration"><img class="brand-logo" src="/assets/logo-wide.png" alt="Moon Exploration" height="44"></a>
+<div class="lang-m"><button class="lang-btn" type="button" aria-expanded="false" aria-label="{ea(c['footer']['langs'])}" title="{ea(c['footer']['langs'])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.6 4.2 5.8 4.2 9.5s-1.4 6.9-4.2 9.5c-2.8-2.6-4.2-5.8-4.2-9.5S9.2 5.1 12 2.5z"/></svg></button><div class="lang-pop" role="group" aria-label="{ea(c['footer']['langs'])}" hidden>{langs}</div></div>
 <button class="nav-toggle" aria-expanded="false" aria-controls="nav"><span class="sr-only">{e(n['menu'])}</span><span class="bars"></span></button>
 <nav id="nav" class="nav" aria-label="Main">
 {g_story}

@@ -26,6 +26,14 @@
     size(); addEventListener('resize', size); requestAnimationFrame(draw);
   }
 
+  /* ---- mobile language globe ---- */
+  var lb = document.querySelector('.lang-btn'), lp = document.querySelector('.lang-pop');
+  if (lb && lp) {
+    var closeL = function () { lp.hidden = true; lb.setAttribute('aria-expanded', 'false'); };
+    lb.addEventListener('click', function (ev) { ev.stopPropagation(); var o = lp.hidden; lp.hidden = !o; lb.setAttribute('aria-expanded', o); });
+    document.addEventListener('click', function (ev) { if (!lp.contains(ev.target)) closeL(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeL(); });
+  }
   /* ---- mobile nav + dropdown ---- */
   var tg = document.querySelector('.nav-toggle'), nav = document.getElementById('nav');
   if (tg && nav) tg.addEventListener('click', function () {
