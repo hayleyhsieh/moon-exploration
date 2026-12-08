@@ -85,7 +85,7 @@
     },
     "unstuck": {
       "title": "Get Unstuck: Coaching & Workshop | Hayley Hsieh, Moon Exploration",
-      "desc": "Feeling stuck? A neurodivergent-friendly coaching approach and the Get Unstuck workshop (60 or 90 minutes), loved by 1,000+ attendees."
+      "desc": "Feeling stuck? 1:1 coaching and the Get Unstuck workshop (60 or 90 minutes), loved by 1,000+ attendees."
     },
     "speaking": {
       "title": "Keynote Speaker & Conference Talks | Hayley Hsieh, Moon Exploration",
@@ -636,18 +636,6 @@
         "d": "Discover and apply unique talents. More than a report: a journey that gives teams a shared language to collaborate with trust."
       },
       {
-        "e": "⤴️",
-        "t": "How to Get Unstuck",
-        "m": "60–90 min · In person / Virtual / Hybrid",
-        "d": "My signature session, loved by 1,000+ attendees. Overcome stagnation, identify blockers and build a clear path forward, combining reflection with practical strategies."
-      },
-      {
-        "e": "🧘",
-        "t": "The Un-Think Lab",
-        "m": "Custom · In person / Virtual",
-        "d": "A coaching and somatic lab to untangle mental noise and reset the nervous system. Combines tactile LEGO® modeling, breathwork and sound frequencies to “clear the RAM” of your brain, for high-stakes leadership moments."
-      },
-      {
         "e": "🔮",
         "t": "Enneagram",
         "m": "3 hrs – 2 days · In person / Virtual / Hybrid",
@@ -658,6 +646,12 @@
         "t": "Communication Bootcamp",
         "m": "60–90 min · In person / Virtual / Hybrid",
         "d": "Find your voice, then use it with intention. For sales or other teams who want presence and impact. I combine coaching, improv and inner work to break through fear and self-judgment."
+      },
+      {
+        "e": "🧘",
+        "t": "The Un-Think Lab",
+        "m": "Custom · In person / Virtual",
+        "d": "A coaching and somatic lab to untangle mental noise and reset the nervous system. Combines tactile LEGO® modeling, breathwork and sound frequencies to “clear the RAM” of your brain, for high-stakes leadership moments."
       }
     ],
     "also": {
@@ -668,15 +662,16 @@
     "newP": "A creative new-year workshop that blends LEGO®, improv, breathwork and visioning to build your 2027. Pilots in Taipei and Singapore.",
     "newCta": "See dates",
     "bespokeH": "Bespoke, not off the shelf",
-    "bespoke": "I focus on impactful team coaching and workshops that create change over time, not standard corporate training. Not sure what’s best for your team? Let’s chat. Just like LEGO®, everything is customizable.",
+    "bespoke": "I focus on impactful team coaching and workshops that create change over time, not standard corporate training.",
     "cta": "Plan a team session",
     "flagK": "Flagship workshop",
     "flagH": "Get Unstuck",
-    "flagP": "My most-loved session: a neurodivergent-friendly approach to getting moving again, taught to 1,000+ people. 60 or 90 minutes, for teams and communities.",
+    "flagP": "Getting stuck is common in work and life, and it is completely okay. In 60 or 90 minutes, we explore what is really blocking us and take one small step to move again. For teams and communities building resilience and a sustainable high-performing culture.",
     "flagCta": "See Get Unstuck",
     "toolsH": "The tools behind the work",
     "toolsP": "Every session draws from my toolkit. Go deeper on any of them:",
-    "newK": "New workshop"
+    "newK": "New workshop",
+    "bespoke2": "Not sure what’s best for your team? Let’s chat. Just like LEGO®, everything is customizable."
   },
   "consulting": {
     "h1": "Strategy for what’s next. With a “No BS” policy.",
