@@ -1012,3 +1012,7 @@ body.page-dj main{--void:#dbe9fb}
 /* round 21: hero walk messages wider, balanced, no orphan words */
 .hero-hint{max-width:min(94vw,46ch) !important}
 .hero-hint .msg{text-wrap:balance;font-size:clamp(.98rem,4.1vw,1.35rem)}
+
+/* round 22: hero CTAs stacked + centred; header Book brick has exactly 4 studs */
+.hero-copy .cta-row,.hero.landed .hero-copy .cta-row{flex-direction:column;align-items:center;justify-content:center}
+.btn.hdr-book::before{-webkit-mask-size:25% var(--sh) !important;mask-size:25% var(--sh) !important;-webkit-mask-repeat:repeat-x !important;mask-repeat:repeat-x !important;left:6px !important;right:6px !important}
