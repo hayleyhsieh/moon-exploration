@@ -141,9 +141,9 @@
       "Ex-Google · BCG · Sony",
       "ICF ACC Certified Coach",
       "Gallup-Certified Strengths Coach",
+      "LEGO® Serious Play® Facilitator",
       "Certified Enneagram Coach",
-      "English · 中文 · 日本語",
-      "Singapore · Taipei · Tokyo"
+      "English · 中文 · 日本語"
     ]
   },
   "quest": {
@@ -341,7 +341,7 @@
   "footer": {
     "tag": "[[Strategy]] + [[Play]] for people and businesses ready for their next move.",
     "explore": "Explore",
-    "connect": "Connect",
+    "connect": "Contact",
     "whatsapp": "WhatsApp Business",
     "email": "Email",
     "book": "Book a free Exploration Call",
@@ -599,7 +599,7 @@
     "tracksP": "I offer two kinds of 1:1 coaching.",
     "moreThemes": "More themes we can explore",
     "whatIsH": "What is coaching?",
-    "whatIsP": "Coaching is a thinking partnership. Together we turn what is already in your head into clear next steps.",
+    "whatIsP": "Coaching is a thinking partnership. Together we turn what is already in your head into clear next steps. You know yourself best. I ask powerful questions that work like a mirror, so you can notice your emotions and, sometimes, your blind spots.",
     "whatIsNot": "Not advice. Not a formula. A space to think differently and move."
   },
   "workshops": {
@@ -790,7 +790,8 @@
         "q": "Are you trained in ADHD and neurodivergence?",
         "a": "Yes, I’ve trained in ADHD coaching and I design my sessions to be neurodivergent-friendly. I’m not a clinician and I don’t diagnose. If you need medical or mental health care, I’ll help you find the right professional."
       }
-    ]
+    ],
+    "contactP": "Have other questions, suggestions or feedback? Please feel free to contact us."
   },
   "dj": {
     "h1": "DJ Ice Bath",
@@ -983,7 +984,7 @@
   "glance": {
     "k": "In 10 seconds",
     "h": "What I do, at a glance",
-    "sub": "Short on time? Pick the line that sounds like you. Each one opens a clear page.",
+    "sub": "Pick the line that sounds like you. Each one opens a clear page.",
     "rows": [
       {
         "k": "coaching",

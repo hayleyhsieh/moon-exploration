@@ -956,3 +956,55 @@ body.page-dj main{--void:#dbe9fb}
 
 /* round 14: three colours for coaching vs mentoring vs counseling */
 .card.vs:nth-child(1){--b:#f8da8d !important}.card.vs:nth-child(2){--b:#b6daf5 !important}.card.vs:nth-child(3){--b:#bfe4c7 !important}
+
+/* round 15: "light brick" = warm white face, colour in studs + base edge + hover; used for Keep exploring and The Hayley Coaching */
+.related .brick:nth-child(1){--b:#f8da8d !important}.related .brick:nth-child(2){--b:#f7cdb1 !important}.related .brick:nth-child(3){--b:#b6daf5 !important}
+.bricks.b3>.brick{--b:#f8da8d !important}
+.related .brick,.bricks.b3>.brick{background:#fffaf0 !important;border:0 !important;color:#4a4b5c;
+  box-shadow:inset 0 -8px 0 var(--b),0 6px 16px rgba(60,40,10,.10) !important;transition:transform .15s,box-shadow .15s}
+.related .brick:hover,.bricks.b3>.brick:hover,a.brick:hover{border:0 !important;transform:translateY(-3px);
+  box-shadow:inset 0 -8px 0 var(--b),0 14px 28px rgba(60,40,10,.18) !important}
+.related .brick h3,.related .brick p{color:#2f3144}
+
+/* round 16: card CTA links bigger */
+.quest-card .more,.glance-row .g-go{font-size:1.02rem !important;font-weight:700 !important;color:#1d2030 !important;text-underline-offset:4px;margin-top:.9em}
+.grid3>.card.quest-card:not(.glow) .more,.grid2>.card.quest-card:not(.glow) .more,.card.quest-card .more,.glance-list .glance-row .g-go{font-size:1.05rem !important;font-weight:700 !important;color:#1d2030 !important}
+
+/* round 17: glance rows without audience label; white real bricks */
+.glance-list .glance-row{grid-template-columns:1fr auto !important}
+.glance-list .glance-row .g-main{grid-column:1}
+.glance-list .glance-row .g-go{grid-column:2}
+.glance-row .g-ic{display:inline-block !important;margin-right:.3em;vertical-align:-.08em;font-size:1.35rem}
+@media(max-width:900px){.glance-list .glance-row{grid-template-columns:1fr !important}.glance-list .glance-row .g-go{grid-column:1}}
+.related .brick,.bricks.b3>.brick{--b:#fff !important;background:#fff !important;box-shadow:inset 0 -8px 0 #dfe0e6,0 8px 18px rgba(40,40,60,.12) !important}
+.related .brick::before,.bricks.b3>.brick::before{background:#fff !important;filter:drop-shadow(0 -1px 1px rgba(40,40,60,.14))}
+.related .brick:hover,.bricks.b3>.brick:hover,a.brick:hover{box-shadow:inset 0 -8px 0 #dfe0e6,0 16px 28px rgba(40,40,60,.20) !important}
+
+/* round 18: one palette everywhere (toolkit used an older, deeper set) */
+:root{--k-gold:#f8da8d;--k-coral:#f7cdb1;--k-blue:#b6daf5;--k-green:#bfe4c7}
+.bricks>.brick.tg-self,.tg-legend .tg-self{--b:#b6daf5 !important}
+.bricks>.brick.tg-play,.tg-legend .tg-play{--b:#f8da8d !important}
+.bricks>.brick.tg-body,.tg-legend .tg-body{--b:#bfe4c7 !important}
+.bricks>.brick.tg-tog,.tg-legend .tg-tog{--b:#f7cdb1 !important}
+.pkg:nth-child(3n) .pn{background:#b6daf5}.pkg:nth-child(3n+2) .pn{background:#f7cdb1}
+.chips li:nth-child(4n+1),.ss-r li a:hover,.ss-r li a:focus,.jump a:hover{background:#f8da8d}.chips li:nth-child(4n+2){background:#f7cdb1}.chips li:nth-child(4n+3){background:#b6daf5}.chips li:nth-child(4n){background:#bfe4c7}
+.faq-contact{margin-top:2.4em;padding-top:1.6em;border-top:1px solid rgba(60,60,80,.15);text-align:center}
+.faq-contact p{font-weight:600;color:#34364a;margin-bottom:1em}
+.faq-contact .soc{justify-content:center}
+
+/* round 19: every "Book" CTA is a LEGO brick with studs */
+.btn.btn-book::before{display:block !important;background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.38)) top/100% 22% no-repeat,#f6ac70 !important;filter:none}
+.btn.btn-book{--p:34px;margin-top:6px}
+.btn.btn-big.btn-book{--p:40px}
+.btn.btn-small.btn-book{--p:26px}
+.hdr-book{margin-top:0 !important;margin-top:6px !important}
+@media(max-width:640px){.btn.btn-book{--p:30px}.btn.btn-big.btn-book{--p:34px}.btn.btn-small.btn-book{--p:24px}}
+
+/* round 20: deeper orange for Book bricks; START = space-grey 8-bit brick */
+.btn.btn-book:not(.btn-ghost):not([aria-pressed]),.nav>a.btn.btn-book,.nav>a.btn.btn-book:hover{--b:#f29a4f !important;--bd:#d27a30 !important;background:#f29a4f !important;color:#2b2d3d !important;box-shadow:inset 0 -3px 0 rgba(150,70,10,.16),0 3px 0 #d27a30 !important}
+.btn.btn-book:hover{box-shadow:inset 0 -3px 0 rgba(150,70,10,.16),0 2px 0 #d27a30 !important}
+.btn.btn-book::before{background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.34)) top/100% 22% no-repeat,#f29a4f !important}
+.btn.start:not(.btn-ghost):not(.btn-coral),.btn.cont:not(.btn-ghost):not(.btn-coral),.hero .btn.start,.hero .btn.cont{--b:#4b5075 !important;--bd:#252842 !important;background:#4b5075 !important;color:#fff !important;text-shadow:2px 2px 0 #1b1e33 !important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.10),0 4px 0 #252842,0 10px 22px rgba(0,0,0,.4) !important}
+.btn.start:hover,.btn.cont:hover{box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.14),0 2px 0 #252842 !important}
+.btn.start::before,.btn.cont::before{background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)) top/100% 22% no-repeat,#4b5075 !important}
+:lang(zh-Hant) .btn.start,:lang(zh) .btn.start,:lang(ja) .btn.start,:lang(zh-Hant) .btn.cont,:lang(zh) .btn.cont,:lang(ja) .btn.cont{text-shadow:none !important}

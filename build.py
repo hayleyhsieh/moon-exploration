@@ -229,7 +229,7 @@ def footer(lang):
     return f"""</main>
 <footer class="site-footer">
 <div class="foot-grid">
-<div><a class="brand" href="{p('')}"><img class="brand-logo" src="/assets/logo-wide.png" alt="Moon Exploration" height="44"></a><p class="muted tagline">{e(f['tag'])}</p><a class="btn btn-book" href="{SITE['booking']}" target="_blank" rel="noopener">{e(f['book'])}</a></div>
+<div><a class="brand" href="{p('')}"><img class="brand-logo" src="/assets/logo-wide.png" alt="Moon Exploration" height="44"></a><p class="muted tagline">{e(f['tag'])}</p></div>
 <div class="foot-explore"><div><h3>{e(n['story'])}</h3><ul><li><a href="{p('story')}">{e(n['storyWho'])}</a></li><li><a href="{p('story')}#why">{e(c['story']['tabWhy'])}</a></li><li><a href="{p('story')}#moons">{e(c['story']['moonsH'])}</a></li></ul></div><div><h3>{e(f['gA'])}</h3><ul><li><a href="{p('coaching')}">{e(n['coaching'])}</a></li><li><a href="{p('workshops')}">{e(n['workshops'])}</a></li><li><a href="{p('consulting')}">{e(n['consulting'])}</a></li><li><a href="{p('speaking')}">{e(n['speaking'])}</a></li></ul></div><div><h3>{e(f['gB'])}</h3><ul><li><a href="{p('lego')}">{e(n['lego'])}</a></li><li><a href="{p('strengths')}">{e(n['strengths'])}</a></li><li><a href="{p('enneagram')}">{e(n['enneagram'])}</a></li><li><a href="{p('improv')}">{e(n['improv'])}</a></li><li><a href="{p('breathwork')}">{e(n['breathwork'])}</a></li><li><a href="{p('unstuck')}">{e(n['unstuck'])}</a></li></ul></div><div><h3>{e(f['gC'])}</h3><ul><li><a href="{p('testimonials')}">{e(n['testimonials'])}</a></li><li><a href="{p('dj-ice-bath')}">{e(n['dj'])}</a></li><li><a href="{p('events')}">{e(n['events'])}</a></li><li><a href="{p('faq')}">{e(n['faq'])}</a></li></ul></div></div>
 <div><h3>{e(f['connect'])}</h3><div class="soc">{con}</div><h3>{e(f['follow'])}</h3><div class="soc">{soc}</div></div>
 </div>
@@ -257,10 +257,10 @@ def related(lang):
     return f'<section class="section related"><div class="wrap"><h2 class="reveal">{e(r["h"])}</h2><p class="muted reveal">{e(r["sub"])}</p><div class="grid3">{items}</div></div></section>'
 
 
-def cta(lang, text=None, sub=None):
+def cta(lang, text=None, sub=None, rel=True):
     c = L[lang]
     t = text or c["nav"]["book"]
-    return related(lang) + f'<section class="cta-band reveal"><div class="wrap"><h2>{e(t)}</h2>{f"<p>{e(sub)}</p>" if sub else ""}<a class="btn btn-big btn-book" href="{SITE["booking"]}" target="_blank" rel="noopener">{e(c["nav"]["book"])}</a></div></section>'
+    return f'<section class="cta-band reveal"><div class="wrap"><h2>{e(t)}</h2>{f"<p>{e(sub)}</p>" if sub else ""}<a class="btn btn-big btn-book" href="{SITE["booking"]}" target="_blank" rel="noopener">{e(c["nav"]["book"])}</a></div></section>' 
 
 
 def page_hero(title, lead, kicker="Moon Exploration"):
@@ -314,7 +314,7 @@ def build_home(lang):
     testi = "".join(tcard(_C[i]) for i in _home)
     trust = "".join(f"<li>{e(x)}</li>" for x in c["testi"]["trustList"])
     g = c["glance"]
-    grows = "".join(f'<a class="glance-row reveal" href="{p(r["k"])}"><span class="g-ic" aria-hidden="true">{r["e"]}</span><span class="g-who">{e(r["who"])}</span><span class="g-main"><b>{e(r["t"])}</b><span>{e(r["d"])}</span></span><span class="g-go">{e(g["more"])} →</span></a>' for r in g["rows"])
+    grows = "".join(f'<a class="glance-row reveal" href="{p(r["k"])}"><span class="g-main"><b><span class="g-ic" aria-hidden="true">{r["e"]}</span> {e(r["t"])}</b><span>{e(r["d"])}</span></span><span class="g-go">{e(g["more"])} →</span></a>' for r in g["rows"])
     glance = f"""<section class="section glance" id="glance"><div class="wrap"><p class="kicker reveal">{e(g['k'])}</p><h2 class="reveal">{e(g['h'])}</h2><p class="muted reveal">{e(g['sub'])}</p><div class="glance-list">{grows}</div><p class="glance-cred reveal">{e(g['cred'])}</p><p class="glance-langs reveal">{e(g['langs'])}</p><a class="btn btn-book reveal" href="{SITE['booking']}" target="_blank" rel="noopener">{e(g['cta'])}</a></div></section>"""
     steps = "".join(f'<li class="step reveal"><span class="ic" aria-hidden="true">{s["i"]}</span><div><h3>{e(s["t"])}</h3><p>{e(s["d"])}</p></div></li>' for s in c["how"]["steps"])
     hero = f"""<section class="hero" id="top" data-steps="{N}"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-stage">
@@ -352,17 +352,17 @@ def build_home(lang):
         annc = f'<div class="annc"><div class="wrap"><p class="annc-k">{e(c["next"]["new"])}</p><ul class="annc-l">{rows}</ul><a class="annc-all" href="{path(lang, "events")}">{e(c["next"]["all"])} →</a></div></div>'
     body = f"""{hero}
 {annc}
-<section class="section iam" id="iam"><div class="wrap split"><figure class="snap r1 reveal"><img src="/assets/hayley.jpg" width="900" height="1125" alt="{ea(c['meet']['alt'])}"></figure><div><p class="kicker reveal name-k">{e(c['iam']['k'])}<span>{e(c['iam']['t'])}</span></p><h2 class="reveal">{e(c['intro']['h2'])}</h2>{''.join(f'<p class="big reveal">{e(x)}</p>' for x in c['intro']['p'].split(chr(10)*2))}<ul class="pills reveal">{creds}</ul><div class="badges reveal"><img src="/assets/badge-acc.png" width="100" height="100" alt="{ea(c['iam']['alt1'])}" loading="lazy"><img src="/assets/badge-gallup.png" width="100" height="100" alt="{ea(c['iam']['alt2'])}" loading="lazy"></div><p class="reveal"><a class="more" href="{p('story')}">{e(c['iam']['more'])} →</a></p></div></div></section>
+<section class="section iam" id="iam"><div class="wrap split"><figure class="snap r1 reveal"><img src="/assets/hayley.jpg" width="900" height="1125" alt="{ea(c['meet']['alt'])}"></figure><div><p class="kicker reveal name-k">{e(c['iam']['k'])}<span>{e(c['iam']['t'])}</span></p><h2 class="reveal">{e(c['intro']['h2'])}</h2>{''.join(f'<p class="big reveal">{e(x)}</p>' for x in c['intro']['p'].split(chr(10)*2))}<ul class="pills reveal">{creds}</ul><div class="badges reveal"><img src="/assets/badge-acc.png" width="100" height="100" alt="{ea(c['iam']['alt1'])}" loading="lazy"><img src="/assets/badge-gallup.png" width="100" height="100" alt="{ea(c['iam']['alt2'])}" loading="lazy"></div><p class="reveal"><a class="btn btn-ghost" href="{p('story')}">{e(c['iam']['more'])} →</a></p></div></div></section>
 {glance}
 <section class="section" id="quest"><div class="wrap"><h2 class="reveal">{e(c['quest']['h2'])}</h2><p class="muted reveal">{e(c['quest']['sub'])}</p><div class="grid3">{quest}</div></div></section>
 <section class="section stats-band"><div class="wrap stats">{stats}</div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['toolkit']['h2'])}</h2><p class="muted reveal">{e(c['toolkit']['sub'])}</p>{tlegend}<div class="bricks">{tools}</div></div></section>
 {why}
-<section class="section meet"><div class="wrap split"><figure class="snap r2 reveal"><img src="/assets/bowl-lego.jpg" width="700" height="1244" loading="lazy" alt="{ea(c['meet']['alt'])}"></figure><div><h2 class="reveal">{e(c['meet']['h2'])}</h2><p class="big reveal">{e(c['meet']['p'])}</p><ul class="pills reveal">{chips}</ul><a class="btn reveal" href="{p('story')}">{e(c['meet']['cta'])} →</a></div></div></section>
-<section class="section dj-teaser"><div class="wrap"><div class="card glow reveal dj-card"><div><p class="kicker">DJ Ice Bath</p><h2>{e(c['teaser']['h2'])}</h2><p class="big">{e(c['teaser']['p'])}</p><a class="btn" href="{p('dj-ice-bath')}">{e(c['teaser']['cta'])}</a></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></section>
+<section class="section meet"><div class="wrap split"><figure class="snap r2 reveal"><img src="/assets/bowl-lego.jpg" width="700" height="1244" loading="lazy" alt="{ea(c['meet']['alt'])}"></figure><div><h2 class="reveal">{e(c['meet']['h2'])}</h2><p class="big reveal">{e(c['meet']['p'])}</p><a class="btn btn-ghost reveal" href="{p('story')}#moons">{e(c['meet']['cta'])} →</a></div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['testi']['h2'])}</h2><p class="muted reveal">{e(c['testi']['sub'])}</p><div class="tgrid">{testi}</div><p class="trust reveal"><span>{e(c['testi']['trust'])}</span></p><ul class="trust-list reveal">{trust}</ul><p class="reveal"><a class="btn btn-ghost" href="{p('testimonials')}">{e(c['testi']['more'])} →</a></p></div></section>
+<section class="section dj-teaser"><div class="wrap"><div class="card glow reveal dj-card"><div><p class="kicker">DJ Ice Bath</p><h2>{e(c['teaser']['h2'])}</h2><p class="big">{e(c['teaser']['p'])}</p><a class="btn" href="{p('dj-ice-bath')}">{e(c['teaser']['cta'])}</a></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['how']['h2'])}</h2><ol class="steps">{steps}</ol></div></section>
-{cta(lang, c['how']['cta'])}"""
+{cta(lang, c['how']['cta'], rel=False)}"""
     return body, None
 
 
@@ -493,9 +493,13 @@ def build_events(lang):
 def build_faq(lang):
     c = L[lang]["faq"]
     items = "".join(f'<details class="fact reveal"><summary>{e(q["q"])}</summary>{"".join(f"<p>{e(x)}</p>" for x in q["a"].split(chr(10)*2))}</details>' for q in c["items"])
+    conic = icon_link("WhatsApp", f"https://wa.me/{SITE['whatsapp']}")
+    if SITE.get("line_url"):
+        conic += icon_link("LINE", SITE["line_url"])
+    conic += icon_link("WeChat", path(lang, "wechat"), False) + icon_link("Email", f"mailto:{SITE['email']}", False)
     ld = [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in c["items"]]}]
     body = f"""{page_hero(c['h1'], '', L[lang]['nav']['faq'])}
-<section class="section"><div class="wrap narrow">{items}</div></section>
+<section class="section"><div class="wrap narrow">{items}<div class="faq-contact reveal"><p>{e(c['contactP'])}</p><div class="soc">{conic}</div></div></div></section>
 {cta(lang)}"""
     return body, ld
 
