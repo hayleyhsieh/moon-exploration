@@ -10,7 +10,7 @@
   },
   "nav": {
     "story": "My story",
-    "services": "Work with me",
+    "services": "My services",
     "coaching": "Coaching",
     "workshops": "Teams & Workshops",
     "consulting": "Consulting",
@@ -27,7 +27,7 @@
     "coachingK": "Coaching (1:1 or 1:2)",
     "tools": "LEGO® · CliftonStrengths · Enneagram · Improv · Breathwork & Sound",
     "speaking": "Speaking",
-    "lego": "LEGO® Serious Play®",
+    "lego": "LEGO® Serious Play® & Coaching",
     "testimonials": "Client stories",
     "search": "Search",
     "searchH": "Search this site",
@@ -40,12 +40,21 @@
     "breathwork": "Breathwork & Sound",
     "improv": "Improv",
     "storyWho": "About me",
-    "bookShort": "Book a call"
+    "bookShort": "Book a call",
+    "ctaDefault": "Ready when you are 🌙",
+    "ctaFaq": "Still wondering? Ask me anything 💬",
+    "talk": "Let’s talk",
+    "textSize": "Text size",
+    "ts": [
+      "Standard",
+      "Large",
+      "Extra large"
+    ]
   },
   "pages": {
     "home": {
       "title": "Hayley Hsieh | Executive Coach & Business Consultant | Moon Exploration",
-      "desc": "Ex-Google, BCG and Sony strategist turned executive coach, facilitator and business consultant. English, 中文 and 日本語. Coaching, team workshops and global-growth consulting from Singapore."
+      "desc": "Ex-Google, BCG and Sony strategist turned executive coach and business consultant. Coaching, team workshops and consulting in English, 中文, 日本語."
     },
     "story": {
       "title": "My Story: The Five Moons | Hayley Hsieh, Moon Exploration",
@@ -53,14 +62,14 @@
     },
     "coaching": {
       "title": "Executive & Personal Growth Coaching | Hayley Hsieh, ICF ACC Coach",
-      "desc": "1:1 coaching for high performers navigating career, leadership and life transitions. ICF ACC coach using CliftonStrengths, Enneagram, LEGO, improv and breathwork. English, 中文, 日本語."
+      "desc": "1:1 coaching for high performers facing career, leadership and life transitions. ICF ACC coach using strengths, LEGO®, improv and breathwork. EN, 中文, 日本語."
     },
     "workshops": {
-      "title": "Team Workshops & Team Coaching | LEGO® Boss, Get Unstuck | Moon Exploration",
-      "desc": "Hands-on team workshops and team coaching: LEGO® Boss, LEGO® Serious Play®, CliftonStrengths, Enneagram, communication bootcamps. In person or virtual, in English, Japanese and Mandarin."
+      "title": "Team Workshops & Team Coaching | LEGO® Boss | Moon Exploration",
+      "desc": "Hands-on team workshops and coaching: LEGO® Boss, LEGO® Serious Play®, CliftonStrengths, Enneagram. In person or virtual, in English, Japanese, Mandarin."
     },
     "consulting": {
-      "title": "Business & People Strategy Consulting | Global Growth from Asia | Moon Exploration",
+      "title": "Business & People Strategy Consulting | Moon Exploration",
       "desc": "Strategy consulting from an ex-BCG, Google and Sony operator: go-to-market, partnerships, change management and overseas expansion for ambitious SMEs and teams."
     },
     "events": {
@@ -76,7 +85,7 @@
       "desc": "DJ Ice Bath is the music project and reset button of Hayley Hsieh, founder of Moon Exploration. Listen to the singles on Spotify, Apple Music and YouTube Music."
     },
     "strengths": {
-      "title": "CliftonStrengths Coaching & Debrief | Hayley Hsieh, Gallup-certified coach",
+      "title": "CliftonStrengths Coaching & Debrief | Hayley Hsieh",
       "desc": "Gallup CliftonStrengths assessment plus a coaching debrief with Hayley Hsieh: Top 5 or Full 34, 1:1 or team workshops, in English, 中文 and 日本語."
     },
     "enneagram": {
@@ -100,16 +109,16 @@
       "desc": "What coaching clients and workshop attendees say about working with Hayley Hsieh: coaches, leaders and teams from Google, YouTube, Uber and more."
     },
     "wechat": {
-      "title": "WeChat | Moon Exploration",
-      "desc": "WeChat"
+      "title": "Connect on WeChat | Hayley Hsieh, Moon Exploration",
+      "desc": "Scan the QR code to reach Hayley Hsieh of Moon Exploration on WeChat for coaching, workshop and consulting enquiries."
     },
     "breathwork": {
       "title": "Breathwork & Sound Healing | Hayley Hsieh, Moon Exploration",
-      "desc": "Science-backed breathwork (pranayama) and sound healing with singing bowls, to regulate the nervous system. Hayley Hsieh, certified teacher, and “The Unthink Lab”. Plus DJ mixing and music production."
+      "desc": "Science-backed breathwork and sound healing with singing bowls to regulate the nervous system, with Hayley Hsieh and “The Unthink Lab”. Plus DJ music."
     },
     "improv": {
       "title": "Improv Coaching: Pause, Feel, Play | Hayley Hsieh, Moon Exploration",
-      "desc": "Not acting, not stand-up. Improv-based coaching to pause, notice what your body is telling you, and try on new perspectives through playful role-play. By Hayley Hsieh, ICF ACC coach."
+      "desc": "Not acting, not stand-up. Improv-based coaching to pause, notice what your body says and try new perspectives through playful role-play. ICF ACC coach."
     }
   },
   "hero": {
@@ -122,7 +131,7 @@
     "h1": "Your Moon. <em>Your Next Move.</em>",
     "sub": "I’m Hayley, a former Google, BCG and Sony strategist turned executive coach and business consultant. I use strategy and play to help ambitious people, teams and businesses find the move that really matters.",
     "cta1": "Book a free Exploration Call",
-    "cta2": "See what I do",
+    "cta2": "See my services",
     "moons": "steps taken",
     "start": "Start exploring",
     "skipTo": "Skip intro",
@@ -267,14 +276,17 @@
     ],
     "cta": "Read Hayley’s Five Moons story",
     "alt": "Hayley Hsieh, executive coach and business consultant",
-    "dj": "Hear my music: DJ Ice Bath"
+    "dj": "Hear my music: DJ Ice Bath 🧊😎"
   },
   "next": {
     "h2": "Next up",
     "all": "All events & news",
     "none": "New dates are coming soon. Follow along on social media.",
     "register": "Details & registration",
-    "new": "🆕 What’s new"
+    "new": "NEWS",
+    "join": "Join Hayley’s workshops in {c}!",
+    "more": "More details",
+    "joinShort": "Workshops in {c}"
   },
   "testi": {
     "h2": "What my clients say",
@@ -337,10 +349,10 @@
         "d": "Regular sessions, real accountability and a path that’s uniquely yours, with you in the lead."
       }
     ],
-    "cta": "Start your exploration"
+    "cta": "Start your Moon Exploration 🚀"
   },
   "footer": {
-    "tag": "[[Strategy]] + [[Play]] for people and businesses ready for their next move.",
+    "tag": "[[Strategy]] + [[Play]] for your next move.",
     "explore": "Explore",
     "connect": "Contact",
     "whatsapp": "WhatsApp Business",
@@ -350,7 +362,7 @@
     "legal": "© 2026 Moon Exploration Pte. Ltd. (UEN: 202643536H). All rights reserved.",
     "lego": "LEGO® and LEGO® SERIOUS PLAY® are trademarks of the LEGO® Group, which does not sponsor, authorize or endorse this site.",
     "langs": "Language",
-    "gA": "Work with me",
+    "gA": "My services",
     "gB": "Tools & methods",
     "gC": "More",
     "barBook": "Book a free Exploration Call"
@@ -429,9 +441,9 @@
         ]
       }
     ],
-    "cta": "Write your own chapter. Start with a free call.",
+    "cta": "Time to write your own chapter 😉",
     "factsK": "Meet Hayley Hsieh",
-    "endCap": "Hi, I’m Hayley. Nice to meet you.",
+    "endCap": "I’m Hayley. Your Moon Exploration Navigator.",
     "illoAlt": "Cartoon illustration of little Hayley holding a flag on the moon",
     "phaseL": "Moon {n} of 5",
     "tabWhy": "Why Moon Exploration",
@@ -570,7 +582,7 @@
     ],
     "ndH": "Neurodivergent-friendly",
     "ndP": "Feeling stuck doesn’t always mean you aren’t trying hard enough. There’s no single “right” way to think, work or learn. We’ll explore what works for you, using tools you already know, trying something different or creating a new approach together.",
-    "cta": "Book a free Exploration Call",
+    "cta": "Let’s talk about what’s next ☕",
     "ctaP": "A free 30-minute call to see if we’re a fit.",
     "coupleK": "Coaching (1:2)",
     "coupleH": "Coaching for couples",
@@ -714,7 +726,7 @@
         "d": "Regular working sessions, accountability and practical support to get moves made."
       }
     ],
-    "cta": "Book a free Exploration Call"
+    "cta": "Got a big challenge? Let’s map it out 🗺️"
   },
   "events": {
     "h1": "Events & news",
@@ -727,7 +739,8 @@
     "reg": "Details & registration",
     "online": "Online",
     "note": "I’m in Taiwan until early January. Creators, universities and companies who’d like to work together are welcome to message me. Thank you for the podcast and school talk invitations 🥹",
-    "map": "Map"
+    "map": "Map",
+    "noteH": "From Hayley"
   },
   "faq": {
     "h1": "Frequently asked questions",
@@ -807,7 +820,7 @@
     "yt": "YouTube playlist",
     "tree": "All platforms (Linktree)",
     "cross": "Curious about the sound and breathwork side of my work? See the Un-Think Lab →",
-    "cta": "Prefer to talk? Book a free Exploration Call",
+    "cta": "Prefer to talk? Let’s chat 🎧",
     "albumsH": "Albums",
     "latest": "Latest",
     "nocover": "Cover coming soon",
@@ -829,7 +842,7 @@
     "cta": "Listen and read the story →"
   },
   "iam": {
-    "k": "Hayley Hsieh /謝宛蓉/シェ・ヘイリー",
+    "k": "Hayley Hsieh /謝 宛蓉 / シェ・ヘイリー",
     "t": "Founder, Moon Exploration",
     "more": "More about Hayley",
     "alt1": "ICF ACC credential badge",
@@ -985,7 +998,7 @@
   "tagline": "Strategy + Play, for people and businesses ready for their next move",
   "glance": {
     "k": "In 10 seconds",
-    "h": "What I do, at a glance",
+    "h": "My services",
     "sub": "Pick the line that sounds like you. Each one opens a clear page.",
     "rows": [
       {
@@ -1001,7 +1014,7 @@
         "e": "🧱",
         "who": "For your team",
         "t": "Workshops & team coaching",
-        "d": "Hands-on sessions that improve communication, trust and teamwork. Not a pep talk.",
+        "d": "Hands-on sessions that improve communication, trust and teamwork, and keep working after the event ends.",
         "f": "1.5 hours to 2 days · in person, virtual or hybrid"
       },
       {
@@ -1046,8 +1059,8 @@
     }
   },
   "a11y": {
-    "h": "Easy to use",
-    "p": "Made for keyboard, screen readers and one-handed use. If anything is hard, tell me and I will fix it.",
+    "h": "Easy to use for everyone",
+    "p": "This site works with keyboards, screen readers and one-handed use. If anything doesn't work well for you, please let us know and we'll fix it.",
     "calm": "Calm mode",
     "calmOn": "Calm mode is on",
     "big": "Larger text",
@@ -1140,13 +1153,18 @@
         "In the same room we have more bricks and more space to build and explore together."
       ]
     ],
+    "watchH": "Watch Hayley's LEGO Coaching",
+    "watchP": "Short videos where I use LEGO® bricks to help you stop overthinking, feel less stressed and get unstuck. Press play and stay right here.",
+    "watchPlay": "Play video playlist: Hayley's LEGO Coaching",
+    "watchBtn": "Press play",
+    "watchSub": "Short videos · plays on this page",
+    "watchOpen": "Open on YouTube",
     "galH": "Builds from my sessions",
     "galAlt": [
       "A build on a blue background: a figure, a lobster, a shark and a chicken",
       "A build with a door, five figures and a table",
       "A headless figure, a head and a heart on a table",
-      "A team build next to a yellow LEGO head",
-      "A landscape build on a large grey baseplate with figures, a ladder and a bridge"
+      "A team build next to a yellow LEGO head"
     ],
     "moreH": "Where I use it",
     "moreP": "LEGO® shows up in 1:1 coaching, team workshops such as LEGO® Boss and LEGO® Serious Play®, and strategy sessions.",
@@ -1157,14 +1175,11 @@
     "philAlt": "Hayley leading a LEGO® Serious Play® workshop, with a team’s build on the table",
     "galP": "Real builds from my sessions, with people’s faces left out.",
     "madeH": "Built by Coach Hayley",
-    "madeP": "A few of my own small builds. I use them to explain coaching in one picture.",
     "madeAlt": [
       "Let go or let’s go? Two LEGO figures on a roller coaster, one scared and one cheering",
       "Chicken or egg? Maybe what you really want is a banana",
       "Two figures crossing a bridge together",
-      "Two LEGO figures hugging",
-      "Two LEGO figures sitting back to back",
-      "Two LEGO figures high-fiving"
+      "A small LEGO landscape on a grey baseplate with figures, a ladder and a bridge, with a long white brick pointing at the scene"
     ]
   },
   "testipage": {
@@ -1206,7 +1221,9 @@
       "Hayley meditating in Bali",
       "Hayley with her sound healing certificates"
     ],
-    "cta": "Book a free Exploration Call",
+    "cta": "Ready to take a deep breath? 🌬️",
+    "vidCap": "Breathe with me (video)",
+    "vidPlay": "Play video: Breathe with me",
     "boxAlt": "Hayley holding a LEGO board that shows box breathing",
     "djH": "Sound is my thing",
     "djP": "Beyond singing bowls, I also trained in DJ sound mixing and digital music production. Sound is how I reset, create and play, and it’s how my music project DJ Ice Bath came to life.",

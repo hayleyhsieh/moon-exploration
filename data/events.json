@@ -6,11 +6,6 @@
    "time": "16:30–17:30",
    "link": "https://luma.com/n6y680iw",
    "map": "",
-   "status": {
-    "en": "Free. Register on Luma in advance, or just walk in on the day (minimum one drink).",
-    "zh-hant": "免費參加。可先在 Luma 報名，當天直接來也可以（需負擔低消一杯飲料）。",
-    "ja": "参加無料。Lumaで事前登録いただくか、当日の飛び入りもOKです（ワンドリンク以上のご注文をお願いします）。"
-   },
    "title": {
     "en": "LEGO® Coaching workshop with Hayley: “Build the life you want with your hands”",
     "zh-hant": "Hayley 的 LEGO Coaching（樂高教練對話）體驗分享會：用手打造你要的人生",
@@ -37,11 +32,10 @@
    "time": "13:30–16:30",
    "link": "https://luma.com/mlo7chyq",
    "map": "",
-   "status": null,
    "title": {
-    "en": "“Meet the New You in 2027” new-year workshop",
-    "zh-hant": "《2027年，遇見新的你》新年工作坊",
-    "ja": "「Meet the New You in 2027」新年ワークショップ"
+    "en": "“Meet the New You in 2027” new-year workshop, Taipei",
+    "zh-hant": "《2027年，遇見新的你》新年工作坊：台北場",
+    "ja": "「Meet the New You in 2027」新年ワークショップ（台北）"
    },
    "place": {
     "en": "CollaPlay, Ximending, Taipei",
@@ -63,8 +57,7 @@
    "date": "2027-01-16",
    "time": "10:00–13:00",
    "link": "https://luma.com/xl13lzy4",
-   "map": "https://share.google/XyMajKqw1hnXhjeME",
-   "status": null,
+   "map": "",
    "title": {
     "en": "“Meet the New You in 2027” new-year workshop, Singapore",
     "zh-hant": "《2027年，遇見新的你》新年工作坊：新加坡場",
@@ -76,9 +69,9 @@
     "ja": "Cafe Ripples（シンガポール）"
    },
    "desc": {
-    "en": "The Singapore edition of the new-year workshop, with LEGO®, improv, breathwork and sound.",
-    "zh-hant": "新年工作坊的新加坡場，結合樂高、即興、呼吸練習與聲音。",
-    "ja": "新年ワークショップのシンガポール開催。レゴ®、インプロ、呼吸法、サウンドを組み合わせます。"
+    "en": "The Singapore edition of the new-year workshop, with LEGO®, improv, breathwork and sound. Early bird S$68 (until 12/25), then S$88.",
+    "zh-hant": "新年工作坊的新加坡場，結合樂高、即興、呼吸練習與聲音。早鳥優惠 SGD $68（到 12/25），之後 SGD $88（新年發發）。",
+    "ja": "新年ワークショップのシンガポール開催。レゴ®、インプロ、呼吸法、サウンドを組み合わせます。早割 S$68（12/25まで）、その後 S$88。"
    },
    "city": {
     "en": "Singapore",

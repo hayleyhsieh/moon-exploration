@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Moon Exploration site builder.
 
@@ -9,6 +10,8 @@ import json, html, shutil, math, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 DIST = ROOT / "dist"
+import hashlib as _hl
+ASSET_V = _hl.md5(b"".join((ROOT / p).read_bytes() for p in ("static/css/site.css", "static/js/site.js"))).hexdigest()[:8]
 SITE = json.loads((ROOT / "data/site.json").read_text("utf-8"))
 EVENTS = json.loads((ROOT / "data/events.json").read_text("utf-8"))["events"]
 LANGS = ["en", "zh-hant", "ja"]
@@ -139,6 +142,25 @@ FONTS = {
     "zh-hant": "family=Montserrat:wght@400;500;600;700&family=Allerta+Stencil&family=MuseoModerno:wght@500;600&family=Cinzel:wght@600;700&family=Quicksand:wght@500;700&family=Noto+Sans+TC:wght@400;500;700",
     "ja": "family=Montserrat:wght@400;500;600;700&family=Allerta+Stencil&family=MuseoModerno:wght@500;600&family=Cinzel:wght@600;700&family=Quicksand:wght@500;700&family=Noto+Sans+JP:wght@400;500;700",
 }
+
+def lead_html(sub):
+    """Split the hero intro before its last sentence so it reads as two short lines."""
+    t = sub.strip()
+    if '。' in t[:-1]:
+        i = t.rfind('。', 0, len(t) - 1) + 1
+    else:
+        i = t.rfind('. ', 0, len(t) - 1)
+        i = i + 1 if i != -1 else -1
+    if i <= 0:
+        return e(t)
+    a, b = t[:i].strip(), t[i:].strip()
+    def keep(x):
+        x = e(x)
+        for w in ('ビジネスコンサルタント', 'コンサルタント', 'チーム', 'お手伝い', '團隊', '公司', '教練', '顧問'):
+            x = x.replace(w, f'<span class="nw">{w}</span>')
+        return x
+    return f'<span class="lead-a">{keep(a)}</span> <span class="lead-b">{keep(b)}</span>'
+
 FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6c566'/%3E%3Cg fill='%233b2d1c'%3E%3Cellipse cx='24' cy='40' rx='4' ry='6' transform='rotate(40 24 40)'/%3E%3Cellipse cx='40' cy='24' rx='4' ry='6' transform='rotate(40 40 24)'/%3E%3C/g%3E%3C/svg%3E"
 
 
@@ -173,7 +195,7 @@ def head(lang, slug, extra_ld=None):
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[lang]}&display=swap">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v={ASSET_V}">
 <script>document.documentElement.className='js'</script>
 <script type="application/ld+json">{ld}</script>
 </head>"""
@@ -191,25 +213,34 @@ def header(lang, slug):
     g_story = dd(n["story"], [(p("story"), n["storyWho"], "story", False), (p("story") + "#why", c["story"]["tabWhy"], None, False), (p("story") + "#moons", c["story"]["moonsH"], None, False)])
     g_work = dd(n["services"], [(p(x), n[x], x, False) for x in ("coaching", "workshops", "consulting", "speaking")])
     g_tools = dd(f_["gB"], [(p(x), n[x], x, False) for x in ("lego", "strengths", "enneagram", "improv", "breathwork", "unstuck")])
-    g_more = dd(f_["gC"], [(p("testimonials"), n["testimonials"], "testimonials", False), (p("dj-ice-bath"), n["dj"], "dj-ice-bath", True), (p("events"), n["events"], "events", False), (p("faq"), n["faq"], "faq", False)])
+    g_more = dd(f_["gC"], [(p("testimonials"), n["testimonials"], "testimonials", False), (p("dj-ice-bath"), n["dj"], "dj-ice-bath", True), (p("events"), n["events"], "events", False), (p("faq"), n["faq"], "faq", False), ("#contact", f_["connect"], None, False)])
     langs = "".join(
         f'<a href="{path(x, slug)}" hreflang="{ea(L[x]["htmlLang"])}" lang="{ea(L[x]["htmlLang"])}"{" aria-current=\"true\"" if x == lang else ""}>{e(L[x]["label"])}</a>'
+        for x in LANGS)
+    _full = {"en": "English", "zh-hant": "繁體中文", "ja": "日本語"}
+    langs_full = "".join(
+        f'<a href="{path(x, slug)}" hreflang="{ea(L[x]["htmlLang"])}" lang="{ea(L[x]["htmlLang"])}"{" aria-current=\"true\"" if x == lang else ""}>{e(_full[x])}</a>'
         for x in LANGS)
     return f"""<body class="page-{pkey(slug)}">
 <a class="skip-link" href="#main">{e(n['skip'])}</a>
 <div class="moonrise" aria-hidden="true"></div>
 <header class="site-header">
 <a class="brand" href="{p('')}" aria-label="Moon Exploration"><img class="brand-logo" src="/assets/logo-wide.png" alt="Moon Exploration" height="44"></a>
-<div class="lang-m"><button class="lang-btn" type="button" aria-expanded="false" aria-label="{ea(c['footer']['langs'])}" title="{ea(c['footer']['langs'])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.6 4.2 5.8 4.2 9.5s-1.4 6.9-4.2 9.5c-2.8-2.6-4.2-5.8-4.2-9.5S9.2 5.1 12 2.5z"/></svg></button><div class="lang-pop" role="group" aria-label="{ea(c['footer']['langs'])}" hidden>{langs}</div></div>
+<div class="lang-m"><button class="lang-btn" type="button" aria-expanded="false" aria-label="{ea(c['footer']['langs'])}" title="{ea(c['footer']['langs'])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.6 4.2 5.8 4.2 9.5s-1.4 6.9-4.2 9.5c-2.8-2.6-4.2-5.8-4.2-9.5S9.2 5.1 12 2.5z"/></svg></button><div class="lang-pop" role="group" aria-label="{ea(c['footer']['langs'])}" hidden>{langs_full}</div></div>
 <button class="nav-toggle" aria-expanded="false" aria-controls="nav"><span class="sr-only">{e(n['menu'])}</span><span class="bars"></span></button>
 <nav id="nav" class="nav" aria-label="Main">
+<div class="nav-head"><img class="nav-logo" src="/assets/logo-wide.png" alt="" height="34"><a class="nav-talk" href="{SITE['booking']}" target="_blank" rel="noopener" aria-label="{ea(n['book'])}">{e(n.get('bookShort', n['book']))}</a><button type="button" class="nav-close" aria-label="{ea(n['close'])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 {g_story}
 {g_work}
 {g_tools}
 {g_more}
 <div class="nav-top"><div class="langs" role="group" aria-label="{ea(c['footer']['langs'])}">{langs}</div>
+<a class="btn btn-big btn-book nav-book" href="{SITE['booking']}" target="_blank" rel="noopener">{e(n['book'])}</a>
+<div class="ts-ctl" role="group" aria-label="{ea(n['textSize'])}">{''.join(f'<button type="button" data-size="{i}" aria-pressed="false" aria-label="{ea(n["textSize"])}: {ea(n["ts"][i])}">A</button>' for i in range(3))}</div>
+<button class="ts-cycle" type="button" data-size-cycle aria-label="{ea(n['textSize'])}" title="{ea(n['textSize'])}">Aa</button>
 <button class="search-btn" type="button" data-search aria-label="{ea(n['search'])}" title="{ea(n['search'])}">{ICONS['Search']}<span class="search-label">{e(n['search'])}</span></button></div>
 </nav>
+<div class="nav-scrim" aria-hidden="true"></div>
 <a class="btn btn-small btn-book hdr-book" href="{SITE['booking']}" target="_blank" rel="noopener" title="{ea(n['book'])}">{e(n.get('bookShort', n['book']))}</a>
 </header>
 <main id="main">"""
@@ -232,15 +263,14 @@ def footer(lang):
 <div class="foot-grid">
 <div><a class="brand" href="{p('')}"><img class="brand-logo" src="/assets/logo-wide.png" alt="Moon Exploration" height="44"></a><p class="muted tagline">{e(f['tag'])}</p></div>
 <div class="foot-explore"><div><h3>{e(n['story'])}</h3><ul><li><a href="{p('story')}">{e(n['storyWho'])}</a></li><li><a href="{p('story')}#why">{e(c['story']['tabWhy'])}</a></li><li><a href="{p('story')}#moons">{e(c['story']['moonsH'])}</a></li></ul></div><div><h3>{e(f['gA'])}</h3><ul><li><a href="{p('coaching')}">{e(n['coaching'])}</a></li><li><a href="{p('workshops')}">{e(n['workshops'])}</a></li><li><a href="{p('consulting')}">{e(n['consulting'])}</a></li><li><a href="{p('speaking')}">{e(n['speaking'])}</a></li></ul></div><div><h3>{e(f['gB'])}</h3><ul><li><a href="{p('lego')}">{e(n['lego'])}</a></li><li><a href="{p('strengths')}">{e(n['strengths'])}</a></li><li><a href="{p('enneagram')}">{e(n['enneagram'])}</a></li><li><a href="{p('improv')}">{e(n['improv'])}</a></li><li><a href="{p('breathwork')}">{e(n['breathwork'])}</a></li><li><a href="{p('unstuck')}">{e(n['unstuck'])}</a></li></ul></div><div><h3>{e(f['gC'])}</h3><ul><li><a href="{p('testimonials')}">{e(n['testimonials'])}</a></li><li><a href="{p('dj-ice-bath')}">{e(n['dj'])}</a></li><li><a href="{p('events')}">{e(n['events'])}</a></li><li><a href="{p('faq')}">{e(n['faq'])}</a></li></ul></div></div>
-<div><h3>{e(f['connect'])}</h3><div class="soc">{con}</div><h3>{e(f['follow'])}</h3><div class="soc">{soc}</div></div>
+<div id="contact"><h3>{e(f['connect'])}</h3><div class="soc">{con}</div><h3>{e(f['follow'])}</h3><div class="soc">{soc}</div></div>
 </div>
 <div class="a11y"><p><b>{e(c['a11y']['h'])}.</b> {e(c['a11y']['p'])}</p><div class="a11y-btns"><button type="button" class="btn btn-ghost btn-small" data-toggle="calm" aria-pressed="false" data-on="{ea(c['a11y']['calmOn'])}" data-off="{ea(c['a11y']['calm'])}">{e(c['a11y']['calm'])}</button><button type="button" class="btn btn-ghost btn-small" data-toggle="bigtext" aria-pressed="false" data-on="{ea(c['a11y']['bigOn'])}" data-off="{ea(c['a11y']['big'])}">{e(c['a11y']['big'])}</button></div></div>
 <p class="legal">{e(f['legal'])}<br>{e(f['lego'])}</p>
 </footer>
-<div class="book-bar" aria-hidden="true"><a class="btn btn-big btn-book" href="{SITE['booking']}" target="_blank" rel="noopener" tabindex="-1">{e(f['barBook'])}</a></div>
 <dialog id="sitesearch" aria-labelledby="ss-h"><form method="dialog" class="ss-top"><h2 id="ss-h">{e(c['nav']['searchH'])}</h2><button class="ss-close" aria-label="{ea(c['nav']['close'])}">✕</button></form><input id="ss-q" type="search" placeholder="{ea(c['nav']['searchPh'])}" aria-label="{ea(c['nav']['searchH'])}" autocomplete="off"><p class="ss-hint">{e(c['nav']['searchHint'])} <button type="button" data-q="{ea(c['nav']['coaching'])}">{e(c['nav']['coaching'])}</button> <button type="button" data-q="{ea(c['nav']['speaking'])}">{e(c['nav']['speaking'])}</button> <button type="button" data-q="LEGO">LEGO®</button> <button type="button" data-q="ADHD">ADHD</button></p><ul id="ss-r" class="ss-r" aria-live="polite"></ul><p id="ss-none" class="ss-none" hidden>{e(c['nav']['searchNone'])} <a class="btn btn-small btn-book" href="{SITE['booking']}" target="_blank" rel="noopener">{e(c['nav']['searchBook'])}</a> <a class="btn btn-ghost btn-small" href="https://wa.me/{SITE['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a></p></dialog>
 <script>window.SEARCH_URL="/search-{lang}.json";</script>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v={ASSET_V}" defer></script>
 </body></html>"""
 
 
@@ -261,8 +291,12 @@ def related(lang):
 
 def cta(lang, text=None, sub=None, rel=True):
     c = L[lang]
-    t = text or c["nav"]["book"]
-    return f'<section class="cta-band reveal"><div class="wrap"><h2>{e(t)}</h2>{f"<p>{e(sub)}</p>" if sub else ""}<a class="btn btn-big btn-book" href="{SITE["booking"]}" target="_blank" rel="noopener">{e(c["nav"]["book"])}</a></div></section>' 
+    t = text or c["nav"]["ctaDefault"]
+    _h = e(t)
+    _p = t.rsplit(" ", 1)
+    if len(_p) == 2 and _p[1] and not _p[1].isalnum() and ord(_p[1][0]) > 0x2190:
+        _h = f'{e(_p[0])} <span aria-hidden="true">{_p[1]}</span>'
+    return f'<section class="cta-band reveal"><div class="wrap"><h2>{_h}</h2>{f"<p>{e(sub)}</p>" if sub else ""}<a class="btn btn-big btn-book" href="{SITE["booking"]}" target="_blank" rel="noopener">{e(c["nav"]["book"])}</a></div></section>' 
 
 
 def page_hero(title, lead, kicker="Moon Exploration"):
@@ -286,9 +320,10 @@ def event_card(ev, lang, c):
     full, mon, day = fmt_date(ev["date"], lang)
     link = f'<a class="more" href="{ea(ev["link"])}" target="_blank" rel="noopener">{e(c["next"]["register"])} →</a>' if ev.get("link") else ""
     if ev.get("status"):
-        link += f'<span class="muted status">{e(ev["status"][lang])}</span>'
+        link += f'<span class="status">{e(ev["status"][lang])}</span>'
     if ev.get("map"):
-        link += f' <a class="more" href="{ea(ev["map"])}" target="_blank" rel="noopener">{e(c["events"]["map"])} →</a>'
+        link += f'<a class="more" href="{ea(ev["map"])}" target="_blank" rel="noopener">{e(c["events"]["map"])} →</a>'
+    link = f'<div class="ev-actions">{link}</div>'
     return f"""<article class="event" data-date="{ev['date']}"><div class="date" aria-hidden="true"><span>{mon}</span><b>{day}</b></div><div><h3>{e(ev['title'][lang])}</h3><p class="meta"><time datetime="{ev['date']}">{e(full)}</time> · {e(ev['time'])} · {e(ev['place'][lang])}</p><p>{e(ev['desc'][lang])}</p>{link}</div></article>"""
 
 
@@ -317,7 +352,7 @@ def build_home(lang):
     trust = "".join(f"<li>{e(x)}</li>" for x in c["testi"]["trustList"])
     g = c["glance"]
     grows = "".join(f'<a class="glance-row reveal" href="{p(r["k"])}"><span class="g-main"><b><span class="g-ic" aria-hidden="true">{r["e"]}</span> {e(r["t"])}</b><span>{e(r["d"])}</span></span><span class="g-go">{e(g["more"])} →</span></a>' for r in g["rows"])
-    glance = f"""<section class="section glance" id="glance"><div class="wrap"><p class="kicker reveal">{e(g['k'])}</p><h2 class="reveal">{e(g['h'])}</h2><p class="muted reveal">{e(g['sub'])}</p><div class="glance-list">{grows}</div><p class="glance-cred reveal">{e(g['cred'])}</p><p class="glance-langs reveal">{e(g['langs'])}</p><a class="btn btn-book reveal" href="{SITE['booking']}" target="_blank" rel="noopener">{e(g['cta'])}</a></div></section>"""
+    glance = f"""<section class="section glance" id="glance"><div class="wrap"><p class="kicker reveal">{e(g['k'])}</p><h2 class="reveal">{e(g['h'])}</h2><div class="glance-list">{grows}</div><p class="glance-cred reveal">{e(g['cred'])}</p><p class="glance-langs reveal">{e(g['langs'])}</p><a class="btn btn-book reveal" href="{SITE['booking']}" target="_blank" rel="noopener">{e(g['cta'])}</a></div></section>"""
     steps = "".join(f'<li class="step reveal"><span class="ic" aria-hidden="true">{s["i"]}</span><div><h3>{e(s["t"])}</h3><p>{e(s["d"])}</p></div></li>' for s in c["how"]["steps"])
     hero = f"""<section class="hero" id="top" data-steps="{N}"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-stage">
 <div class="moon" aria-hidden="true">{moon_art()}</div>
@@ -326,7 +361,7 @@ def build_home(lang):
 <button class="btn btn-big start" type="button"><span class="play-ic" aria-hidden="true">▶</span> {e(h['start'])}</button>
 <p class="hero-hint" aria-live="polite" data-win="{ea(h['win'])}" data-go="{ea(h['go'])}" data-more="{ea(h['more'])}" data-step="{ea(h['stepN'])}"><span class="msg"></span><span class="steps"></span><button type="button" class="btn cont" hidden>{e(h['cont'])}</button></p>
 </div>
-<div class="hero-copy"><p class="kicker">{e(h['kicker'])}</p><h1>{h['h1']}</h1><p class="lead">{e(h['sub'])}</p>
+<div class="hero-copy"><p class="kicker">{e(h['kicker'])}</p><h1>{h['h1']}</h1><p class="lead">{lead_html(h['sub'])}</p>
 <div class="cta-row"><a class="btn btn-book" href="{SITE['booking']}" target="_blank" rel="noopener">{e(h['cta1'])}</a><a class="btn btn-ghost" href="#glance">{e(h['cta2'])}</a></div></div>
 <a class="skip-intro" href="#iam">{e(h['skipTo'])} ↓</a>
 </div></section>"""
@@ -338,30 +373,20 @@ def build_home(lang):
         def _sd(dstr):
             dt = datetime.date.fromisoformat(dstr)
             return {"en": dt.strftime("%b %-d, %Y"), "zh-hant": f"{dt.year}/{dt.month}/{dt.day}", "ja": f"{dt.year}年{dt.month}月{dt.day}日"}[lang]
-        groups = {}
-        for _ev in _up:
-            groups.setdefault(_ev["city"][lang], []).append(_ev)
-        rows = ""
-        for city, evs in groups.items():
-            links = [f'<a href="{ea(x.get("link") or path(lang, "events"))}"{" target=_blank rel=noopener" if x.get("link") else ""}>{e(_sd(x["date"]))}</a>' for x in evs]
-            if lang == "en":
-                lab = f"{city} workshop{'s' if len(evs) > 1 else ''}"
-                sep = " and ".join(links) if len(links) == 2 else ", ".join(links[:-1]) + ", and " + links[-1] if len(links) > 2 else links[0]
-                rows += f'<li><span>{e(lab)}:</span> {sep}</li>'
-            else:
-                lab = f"{city}工作坊" if lang == "zh-hant" else f"{city}ワークショップ"
-                rows += f'<li><span>{e(lab)}：</span>{"、".join(links)}</li>'
-        annc = f'<div class="annc"><div class="wrap"><p class="annc-k">{e(c["next"]["new"])}</p><ul class="annc-l">{rows}</ul><a class="annc-all" href="{path(lang, "events")}">{e(c["next"]["all"])} →</a></div></div>'
-    body = f"""{hero}
-{annc}
-<section class="section iam" id="iam"><div class="wrap split"><figure class="snap r1 reveal"><img src="/assets/hayley.jpg" width="900" height="1125" alt="{ea(c['meet']['alt'])}"></figure><div><p class="kicker reveal name-k">{e(c['iam']['k'])}<span>{e(c['iam']['t'])}</span></p><h2 class="reveal">{e(c['intro']['h2'])}</h2>{''.join(f'<p class="big reveal">{e(x)}</p>' for x in c['intro']['p'].split(chr(10)*2))}<ul class="pills reveal">{creds}</ul><div class="badges reveal"><img src="/assets/badge-acc.png" width="100" height="100" alt="{ea(c['iam']['alt1'])}" loading="lazy"><img src="/assets/badge-gallup.png" width="100" height="100" alt="{ea(c['iam']['alt2'])}" loading="lazy"></div><p class="reveal"><a class="btn btn-ghost" href="{p('story')}">{e(c['iam']['more'])} →</a></p></div></div></section>
+        _cities = list(dict.fromkeys(x["city"][lang] for x in _up))
+        _sep = {"en": " and ", "zh-hant": "與", "ja": "と"}[lang]
+        _cl = (", ".join(_cities[:-1]) + _sep + _cities[-1]) if len(_cities) > 1 else _cities[0]
+        annc = f'<div class="annc"><div class="wrap"><a class="annc-one" href="{path(lang, "events")}"><span class="ao-k">{e(c["next"]["new"])}</span><span class="ao-t"><span class="ao-l">{e(c["next"]["join"].format(c=_cl))}</span><span class="ao-s">{e(c["next"]["joinShort"].format(c=_cl.replace(" and ", " & ")))}</span></span><span class="ao-go"><span class="ao-more">{e(c["next"]["more"])} </span>→</span></a></div></div>'
+    body = f"""{annc}
+{hero}
+<section class="section iam" id="iam"><div class="wrap split"><div class="iam-left"><figure class="snap r1 reveal"><img src="/assets/hayley.jpg" width="900" height="1125" alt="{ea(c['meet']['alt'])}"></figure><div class="namecard reveal"><p class="nc-name">{e(c['iam']['k'].split(' /')[0])}</p><p class="nc-native">{e(c['iam']['k'].split(' /',1)[1].strip() if ' /' in c['iam']['k'] else '')}</p><p class="nc-title">{'<span class="nc-sep"> · </span>'.join(f'<span class="nc-t">{e(x)}</span>' for x in c['iam']['t'].split(' · '))}</p></div></div><div><h2 class="reveal">{e(c['intro']['h2'])}</h2>{''.join(f'<p class="big reveal">{e(x)}</p>' for x in c['intro']['p'].split(chr(10)*2))}<ul class="pills reveal">{creds}</ul><div class="badges reveal"><img src="/assets/badge-acc.png" width="100" height="100" alt="{ea(c['iam']['alt1'])}" loading="lazy"><img src="/assets/badge-gallup.png" width="100" height="100" alt="{ea(c['iam']['alt2'])}" loading="lazy"></div><p class="reveal"><a class="btn btn-ghost" href="{p('story')}">{e(c['iam']['more'])} →</a></p></div></div></section>
 {glance}
-<section class="section" id="quest"><div class="wrap"><h2 class="reveal">{e(c['quest']['h2'])}</h2><p class="muted reveal">{e(c['quest']['sub'])}</p><div class="grid3">{quest}</div></div></section>
+<section class="section" id="quest"><div class="wrap"><h2 class="reveal">{e(c['quest']['h2'])}</h2><div class="grid3">{quest}</div></div></section>
 <section class="section stats-band"><div class="wrap stats">{stats}</div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['toolkit']['h2'])}</h2><p class="muted reveal">{e(c['toolkit']['sub'])}</p>{tlegend}<div class="bricks">{tools}</div></div></section>
 {why}
-<section class="section meet"><div class="wrap split"><figure class="snap r2 reveal"><img src="/assets/bowl-lego.jpg" width="700" height="1244" loading="lazy" alt="{ea(c['meet']['alt'])}"></figure><div><h2 class="reveal">{e(c['meet']['h2'])}</h2><p class="big reveal">{e(c['meet']['p'])}</p><a class="btn btn-ghost reveal" href="{p('story')}#moons">{e(c['meet']['cta'])} →</a><p class="meet-dj reveal"><a class="more" href="{p('dj-ice-bath')}">🎧 {e(c['meet']['dj'])} →</a></p></div></div></section>
-<section class="section"><div class="wrap"><h2 class="reveal">{e(c['testi']['h2'])}</h2><p class="muted reveal">{e(c['testi']['sub'])}</p><div class="tgrid">{testi}</div><p class="trust reveal"><span>{e(c['testi']['trust'])}</span></p><ul class="trust-list reveal">{trust}</ul><p class="reveal"><a class="btn btn-ghost" href="{p('testimonials')}">{e(c['testi']['more'])} →</a></p></div></section>
+<section class="section meet"><div class="wrap split"><figure class="snap r2 reveal"><img src="/assets/bowl-lego.jpg" width="675" height="844" loading="lazy" alt="{ea(c['meet']['alt'])}"></figure><div><h2 class="reveal">{e(c['meet']['h2'])}</h2><p class="big reveal">{e(c['meet']['p'])}</p><a class="btn btn-ghost reveal" href="{p('story')}#moons">{e(c['meet']['cta'])} →</a><p class="meet-dj reveal"><a class="more" href="{p('dj-ice-bath')}">{e(c['meet']['dj'])} →</a></p></div></div></section>
+<section class="section"><div class="wrap"><h2 class="reveal">{e(c['testi']['h2'])}</h2><div class="tgrid">{testi}</div><p class="trust reveal"><span>{e(c['testi']['trust'])}</span></p><ul class="trust-list reveal">{trust}</ul><p class="reveal"><a class="btn btn-ghost" href="{p('testimonials')}">{e(c['testi']['more'])} →</a></p></div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['how']['h2'])}</h2><ol class="steps">{steps}</ol></div></section>
 {cta(lang, c['how']['cta'], rel=False)}"""
     return body, None
@@ -484,7 +509,7 @@ def build_events(lang):
     pasthtml = f'<h2>{e(ev["past"])}</h2><div class="events past">{"".join(event_card(x, lang, c) for x in past)}</div>' if past else ""
     soc = "".join(icon_link(s["name"], s["url"]) for n_ in ["LinkedIn", "Instagram", "Threads", "YouTube", "TikTok", "DJ Ice Bath"] for s in SITE["socials"] if s["name"] == n_ and s["url"])
     body = f"""{page_hero(ev['h1'], ev['lead'], L[lang]['nav']['events'])}
-<section class="section"><div class="wrap narrow"><h2>{e(ev['upcoming'])}</h2><div class="events">{uphtml}</div><p class="big reveal">{e(ev['note'])}</p>{pasthtml}</div></section>
+<section class="section"><div class="wrap narrow"><h2>{e(ev['upcoming'])}</h2><div class="events">{uphtml}</div><aside class="hay-note reveal"><p class="hn-h"><span aria-hidden="true">💌</span> {e(ev['noteH'])}</p><p class="hn-b">{e(ev['note'])}</p></aside>{pasthtml}</div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(ev['followH'])}</h2><p class="muted reveal">{e(ev['followP'])}</p><div class="soc">{soc}</div></div></section>
 {cta(lang)}"""
     ld = [event_ld(x, lang) for x in up]
@@ -501,7 +526,7 @@ def build_faq(lang):
     ld = [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in c["items"]]}]
     body = f"""{page_hero(c['h1'], '', L[lang]['nav']['faq'])}
 <section class="section"><div class="wrap narrow">{items}<div class="faq-contact reveal"><p>{e(c['contactP'])}</p><div class="soc">{conic}</div></div></div></section>
-{cta(lang)}"""
+{cta(lang, L[lang]["nav"]["ctaFaq"])}"""
     return body, ld
 
 
@@ -544,7 +569,7 @@ def build_dj(lang):
 
 
 _CHART={"en":("The Enneagram, at a glance","Nine types, nine core needs. The type is the doorway; the work is understanding what sits underneath.","My own CliftonStrengths, as an example","My top 5 are Achiever, Positivity, Learner, Strategic and Woo. Every report is different, and that is the point.","CliftonStrengths 34 report for Hayley Hsieh: all 34 themes in four domains, top five highlighted"),
-"zh-hant":("九型人格一覽","九種類型，九種核心需求。類型只是入口，真正的功課是看見底下的動機。","範例：我自己的 CliftonStrengths","我的前五大天賦是成就、正向、學習、戰略與社交。每個人的報告都不一樣，這正是重點。","Hayley Hsieh 的 CliftonStrengths 34 項報告：四大領域，前五大天賦以深色標示"),
+"zh-hant":("九型人格一覽","九種類型，九種核心需求。類型只是入口，真正的功課是看見底下的動機。","範例：我自己的 CliftonStrengths","我的前五大優勢是成就、正向、學習、戰略與社交。每個人的報告都不一樣，這正是重點。","Hayley Hsieh 的 CliftonStrengths 34 項報告：四大領域，前五大優勢以深色標示"),
 "ja":("エニアグラム全体図","9つのタイプと、9つの根本的な欲求。タイプは入口であり、本当の学びはその奥にある動機を知ることです。","例：私自身のCliftonStrengths","私の上位5つは、達成欲、ポジティブ、学習欲、戦略性、社交性です。レポートは人それぞれ違います。","Hayley HsiehのCliftonStrengths 34レポート：4つの領域と上位5つの資質")}
 
 
@@ -622,9 +647,9 @@ def build_lego(lang):
     c = L[lang]["lego"]
     ben = "".join(f'<div class="card reveal"><h3>{e(a)}</h3><p>{e(d)}</p></div>' for a, d in c["ben"])
     how = "".join(f'<div class="card reveal"><h3>{e(a)}</h3><p>{e(d)}</p></div>' for a, d in c["how"])
-    imgs = [("cb1.jpg", 1200, 1594), ("cb2.jpg", 1200, 1594), ("cb3.jpg", 1200, 1594), ("cb5.jpg", 1200, 1225), ("cb6.jpg", 1242, 1649)]
+    imgs = [("cb1.jpg", 1200, 1594), ("cb2.jpg", 1200, 1594), ("cb3.jpg", 1200, 1594), ("cb5.jpg", 1200, 1225)]
     gal = "".join(f'<figure class="snap r{i%3} reveal"><img src="/assets/{f}" width="{w}" height="{h}" loading="lazy" alt="{ea(c["galAlt"][i])}"></figure>' for i, (f, w, h) in enumerate(imgs))
-    made = [("made-letgo.jpg", 1080, 1350), ("made-banana.jpg", 1080, 1350), ("made-bridge.jpg", 1200, 1594), ("made-hug.jpg", 800, 765), ("made-back.jpg", 480, 478), ("made-five.jpg", 640, 596)]
+    made = [("made-letgo.jpg", 1080, 1350), ("made-banana.jpg", 1080, 1350), ("made-bridge.jpg", 1200, 1594), ("cb6.jpg", 1242, 1649)]
     madeg = "".join(f'<figure class="snap r{(i+1)%3} reveal"><img src="/assets/{f}" width="{w}" height="{h}" loading="lazy" alt="{ea(c["madeAlt"][i])}"></figure>' for i, (f, w, h) in enumerate(made))
     body = f"""{page_hero(c['h1'], c['lead'], L[lang]['nav']['lego'])}
 <section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['whatH'])}</h2><p class="big reveal">{e(c['whatP'])}</p></div><figure class="snap r2 reveal"><img src="/assets/lego-coaching.jpg" width="800" height="1066" loading="lazy" alt="Hayley coaching with LEGO bricks"></figure></div></section>
@@ -632,7 +657,8 @@ def build_lego(lang):
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['benH'])}</h2><div class="grid2">{ben}</div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['howH'])}</h2><div class="grid2">{how}</div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['galH'])}</h2><div class="gallery">{gal}</div></div></section>
-<section class="section"><div class="wrap"><h2 class="reveal">{e(c['madeH'])}</h2><p class="muted reveal">{e(c['madeP'])}</p><div class="gallery">{madeg}</div></div></section>
+<section class="section"><div class="wrap"><h2 class="reveal">{e(c['madeH'])}</h2><div class="gallery">{madeg}</div></div></section>
+<section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['watchH'])}</h2><p class="big reveal">{e(c['watchP'])}</p><a class="vid vid-wide reveal" href="https://www.youtube.com/playlist?list=PLbOM0XrhG_Gg" target="_blank" rel="noopener" data-yt-list="PLbOM0XrhG_Gg" aria-label="{ea(c['watchPlay'])}"><span class="vw-in"><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="vw-t">{e(c['watchBtn'])}</span><span class="vw-s">{e(c['watchSub'])}</span></span></a><p class="muted reveal"><a href="https://www.youtube.com/playlist?list=PLbOM0XrhG_Gg" target="_blank" rel="noopener">{e(c['watchOpen'])} →</a></p></div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['moreH'])}</h2><p class="big reveal">{e(c['moreP'])}</p><div class="cta-row"><a class="btn" href="{path(lang,'workshops')}">{e(c['moreCta'])}</a><a class="btn btn-ghost" href="{path(lang,'coaching')}">{e(c['cta2'])}</a></div></div></section>
 {cta(lang, c['ctaH'], c['ctaP'])}"""
     return body, None
@@ -661,10 +687,10 @@ def build_breathwork(lang):
     gal = f'<figure class="snap r1 reveal"><img src="/assets/breath-palm.jpg" width="787" height="1400" loading="lazy" alt="{ea(c["imgAlt"][1])}"></figure>'
     li = L[lang]["liLinks"]["bw"]
     body = f"""{page_hero(c['h1'], c['lead'], L[lang]['nav']['breathwork'])}
-<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['whyH'])}</h2><p class="big reveal">{e(c['whyP'])}</p><a class="btn btn-ghost reveal" href="{ea(li)}" target="_blank" rel="noopener">{e(c['liCta'])} →</a></div><div class="stack"><figure class="snap r0 reveal"><img src="/assets/breath-lego-box.jpg" width="430" height="767" loading="lazy" alt="{ea(c['boxAlt'])}"></figure><figure class="snap r1 reveal"><img src="/assets/breath-cert.jpg" width="1000" height="1332" loading="lazy" alt="{ea(c['imgAlt'][2])}"></figure></div></div></section>
-<section class="section"><div class="wrap"><div class="grid2">{cards}</div></div></section>
+<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['whyH'])}</h2><p class="big reveal">{e(c['whyP'])}</p></div><div class="stack"><figure class="snap r0 reveal vidfig"><a class="vid" href="https://www.youtube.com/shorts/fmLfFq90Rv8" target="_blank" rel="noopener" data-yt="fmLfFq90Rv8" aria-label="{ea(c['vidPlay'])}"><img src="/assets/breath-lego-box.jpg" width="430" height="767" loading="lazy" alt="{ea(c['boxAlt'])}"><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a><figcaption class="vid-cap">▶&nbsp;{e(c['vidCap'])}</figcaption></figure><figure class="snap r1 reveal"><img src="/assets/breath-cert.jpg" width="1000" height="1332" loading="lazy" alt="{ea(c['imgAlt'][2])}"></figure></div></div></section>
+<section class="section"><div class="wrap"><div class="grid2">{cards}</div><p class="after-cards reveal"><a class="btn btn-ghost" href="{ea(li)}" target="_blank" rel="noopener">{e(c['liCta'])} →</a></p></div></section>
 <section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['labH'])}</h2><p class="big reveal">{e(c['labP'])}</p><h3 class="reveal">{e(c['usesH'])}</h3><ul class="ticks reveal">{uses}</ul><p class="muted reveal">{e(c['note'])}</p></div><div class="gallery">{gal}</div></div></section>
-<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['djH'])}</h2><p class="big reveal">{e(c['djP'])}</p><a class="btn reveal" href="{path(lang, 'dj-ice-bath')}">{e(c['djCta'])} →</a></div><div class="stack"><figure class="snap r2 reveal"><img src="/assets/dj-perform.jpg" width="900" height="1551" loading="lazy" alt="{ea(c['djAlt'][0])}"></figure><figure class="snap r0 reveal"><img src="/assets/dj-smile.jpg" width="900" height="1600" loading="lazy" alt="{ea(c['djAlt'][1])}"></figure></div></div></section>
+<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['djH'])}</h2><p class="big reveal">{e(c['djP'])}</p></div><div><div class="stack"><figure class="snap r2 reveal"><img src="/assets/dj-perform.jpg" width="900" height="1551" loading="lazy" alt="{ea(c['djAlt'][0])}"></figure><figure class="snap r0 reveal"><img src="/assets/dj-smile.jpg" width="900" height="1600" loading="lazy" alt="{ea(c['djAlt'][1])}"></figure></div><p class="after-stack reveal"><a class="btn" href="{path(lang, 'dj-ice-bath')}">{e(c['djCta'])} →</a></p></div></div></section>
 {cta(lang, c['cta'])}"""
     return body, None
 
@@ -702,8 +728,11 @@ def build_wechat(lang="en"):
     import re as _re
     page = _re.sub(r'<link rel="(canonical|alternate)"[^>]*>', "", page)
     page = page.replace("</head>", '<meta name="robots" content="noindex, nofollow"></head>', 1)
-    page = page.replace(e(L[lang]["pages"]["home"]["title"]), "WeChat | Moon Exploration", 1)
-    body = f'<section class="page-hero"><canvas id="stars" aria-hidden="true"></canvas><div class="wrap"><p class="kicker">WeChat</p><h1>{e(c["h1"])}</h1><p class="lead">{e(c["p"] if qr else c["pId"])}</p></div></section><section class="section"><div class="wrap narrow">{inner}<p><a class="btn" href="https://wa.me/{SITE["whatsapp"]}">WhatsApp</a> <a class="btn btn-ghost" href="{path(lang, "")}">← {e(L[lang]["nav"]["story"] if False else "Home")}</a></p></div></section>'
+    wp = L[lang]["pages"]["wechat"]
+    page = page.replace(e(L[lang]["pages"]["home"]["title"]), e(wp["title"]), 1)
+    page = _re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"', lambda m: m.group(1) + ea(wp["desc"]) + '"', page)
+    page = _re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"', lambda m: m.group(1) + ea(wp["title"]) + '"', page)
+    body = f'<section class="page-hero"><canvas id="stars" aria-hidden="true"></canvas><div class="wrap"><p class="kicker">WeChat</p><h1>{e(c["h1"])}</h1><p class="lead">{e(c["p"] if qr else c["pId"])}</p></div></section><section class="section"><div class="wrap narrow">{inner}</div></section>'
     return page + header(lang, "wechat") + body + footer(lang)
 
 
@@ -714,9 +743,82 @@ def path_abs(lang):
 BUILDERS = {"improv": lambda lang: build_improv(lang), "breathwork": lambda lang: build_breathwork(lang), "speaking": build_speaking, "lego": build_lego, "testimonials": build_testimonials, "strengths": build_strengths, "enneagram": build_enneagram, "unstuck": build_unstuck, "dj-ice-bath": build_dj, "": build_home, "story": build_story, "coaching": build_coaching, "workshops": build_workshops, "consulting": build_consulting, "events": build_events, "faq": build_faq}
 
 
+# ---- typesetting: keep line endings natural (no one/two-word or 1-3 character last lines) ----
+_BLK = re.compile(r"<(p|li|h1|h2|h3|h4|figcaption|dd|summary|blockquote)(\s[^>]*)?>(.*?)</\1>", re.S)
+_CJK = re.compile(r"[\u3000-\u9fff\uff00-\uffef]")
+_TOK = re.compile(r"&#?\w+;|.", re.S)
+_SENT_EN = re.compile(r"(?<=[.!?])\s+")
+_SENT_CJK = re.compile(r"(?<=[，、。！？；：])")
+
+
+def _tail_fix(tail, heading=False):
+    t = tail.rstrip()
+    trail = tail[len(t):]
+    core = re.sub(r"[\s.,;:!?。！？」』）)”\"']+$", "", t)
+    if not core:
+        return tail
+    if len(_CJK.findall(core)) * 3 > len(core) or _CJK.search(core[-1:]):
+        toks = _TOK.findall(t)
+        if len(toks) <= 6:
+            return tail
+        idx = len(toks) - 5
+        while idx > 0 and re.fullmatch(r"[A-Za-z0-9®™&;#]", toks[idx - 1]) and re.fullmatch(r"[A-Za-z0-9®™&;#]", toks[idx]):
+            idx -= 1
+        return "".join(toks[:idx]) + '<span class="nw">' + "".join(toks[idx:]) + "</span>" + trail
+    parts = t.split(" ")
+    if len(parts) < (3 if heading else 4):
+        return tail
+    n = 2
+    if len(parts[-1]) <= 4 and len(parts) >= 5:
+        n = 3
+    head = " ".join(parts[:-n])
+    return head + " " + "&nbsp;".join(parts[-n:]) + trail
+
+
+def _blk(m):
+    tag, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
+    if re.search(r"<(p|ul|ol|div|section|li|h\d|table)\b", inner):
+        return f"<{tag}{attrs}>{_BLK.sub(_blk, inner)}</{tag}>"
+    if tag in ("h1", "h2") and "<" not in inner and "&" not in inner:
+        segs = [x for x in (_SENT_CJK.split(inner) if _CJK.search(inner) else _SENT_EN.split(inner)) if x.strip()]
+        merged = []
+        for x in segs:
+            if merged and len(x.strip()) < 5:
+                merged[-1] += x
+            else:
+                merged.append(x)
+        segs = merged
+        if len(segs) >= 2:
+            sep = "" if _CJK.search(inner) else " "
+            inner = sep.join(f'<span class="ph">{x.strip()}</span>' for x in segs)
+            return f"<{tag}{attrs}>{inner}</{tag}>"
+    k = inner.rfind(">")
+    tail = inner[k + 1:] if k >= 0 else inner
+    hd = tag in ("h1", "h2", "h3", "h4")
+    if len(tail.strip()) < (8 if hd else 12):
+        return m.group(0)
+    fixed = _tail_fix(tail, hd)
+    new = inner[:k + 1] + fixed if k >= 0 else fixed
+    return f"<{tag}{attrs}>{new}</{tag}>"
+
+
+def typeset(html):
+    i = html.find("<body")
+    if i < 0:
+        return html
+    head_, body_ = html[:i], html[i:]
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|<dialog\b.*?</dialog>)", body_, flags=re.S)
+    for n, part in enumerate(parts):
+        if n % 2 == 0:
+            parts[n] = _BLK.sub(_blk, part)
+    return head_ + "".join(parts)
+
+
 def write(rel, text):
     f = DIST / rel.lstrip("/")
     f.parent.mkdir(parents=True, exist_ok=True)
+    if rel.endswith(".html"):
+        text = typeset(text)
     f.write_text(text, "utf-8")
 
 

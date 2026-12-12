@@ -26,41 +26,44 @@
     size(); addEventListener('resize', size); requestAnimationFrame(draw);
   }
 
-  /* ---- mobile sticky book bar ---- */
-  var bb = document.querySelector('.book-bar');
-  if (bb) {
-    var bbl = bb.querySelector('a'), hide = 0;
-    var lastY = window.scrollY, up = false;
+
+  /* ---- header "Book a call" appears only once the visitor starts scrolling (the first screen stays about the moon) ---- */
+  (function () {
+    var heroEl = document.querySelector('.hero');
     var upd = function () {
-      var y = window.scrollY;
-      if (y < lastY - 4) up = true; else if (y > lastY + 4) up = false;
-      lastY = y;
-      var on = y > 600 && !hide && up;
-      bb.classList.toggle('on', on); bb.setAttribute('aria-hidden', on ? 'false' : 'true'); bbl.tabIndex = on ? 0 : -1;
+      var on = window.scrollY > 220 && (!heroEl || heroEl.classList.contains('landed'));
+      document.body.classList.toggle('show-hdr-book', on);
     };
-    if ('IntersectionObserver' in window) {
-      var seen = new Set();
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
-        hide = seen.size; upd();
-      });
-      document.querySelectorAll('.cta-band, .site-footer').forEach(function (el) { io.observe(el); });
-    }
     window.addEventListener('scroll', upd, { passive: true }); upd();
-  }
+  })();
   /* ---- mobile language globe ---- */
   var lb = document.querySelector('.lang-btn'), lp = document.querySelector('.lang-pop');
   if (lb && lp) {
     var closeL = function () { lp.hidden = true; lb.setAttribute('aria-expanded', 'false'); };
-    lb.addEventListener('click', function (ev) { ev.stopPropagation(); var o = lp.hidden; lp.hidden = !o; lb.setAttribute('aria-expanded', o); });
+    lb.addEventListener('click', function (ev) { ev.stopPropagation(); var nt = document.querySelector('.nav-toggle'); if (nt && nt.getAttribute('aria-expanded') === 'true') nt.click(); var o = lp.hidden; lp.hidden = !o; lb.setAttribute('aria-expanded', o); });
     document.addEventListener('click', function (ev) { if (!lp.contains(ev.target)) closeL(); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeL(); });
   }
   /* ---- mobile nav + dropdown ---- */
   var tg = document.querySelector('.nav-toggle'), nav = document.getElementById('nav');
-  if (tg && nav) tg.addEventListener('click', function () {
-    var o = nav.classList.toggle('open'); tg.setAttribute('aria-expanded', o);
-  });
+  if (tg && nav) {
+    var scrim = document.querySelector('.nav-scrim'), ncl = nav.querySelector('.nav-close');
+    var setNav = function (o, back) {
+      nav.classList.toggle('open', o); tg.setAttribute('aria-expanded', o); document.body.classList.toggle('nav-open', o);
+      if (o && ncl) setTimeout(function () { ncl.focus({ preventScroll: true }); }, 60);
+      if (!o && back) tg.focus({ preventScroll: true });
+    };
+    tg.addEventListener('click', function () { setNav(!nav.classList.contains('open')); });
+    if (scrim) scrim.addEventListener('click', function () { setNav(false); });
+    if (ncl) ncl.addEventListener('click', function () { setNav(false, true); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && nav.classList.contains('open')) setNav(false, true); });
+    nav.addEventListener('click', function (ev) { var a = ev.target.closest('a[href], .search-btn'); if (a) setNav(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900 && nav.classList.contains('open')) setNav(false); });
+    /* swipe the drawer to the right to close it */
+    var tx = 0, ty = 0;
+    nav.addEventListener('touchstart', function (ev) { tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; }, { passive: true });
+    nav.addEventListener('touchend', function (ev) { var t = ev.changedTouches[0]; if (t.clientX - tx > 70 && Math.abs(t.clientY - ty) < 60) setNav(false, true); }, { passive: true });
+  }
   var dds = document.querySelectorAll('.dropdown');
   dds.forEach(function (dd) {
     var ddb = dd.querySelector('.dd-btn');
@@ -81,9 +84,9 @@
     var count = hero.querySelector('.count'), startBtn = hero.querySelector('.start');
     var land = function () {
       hero.classList.add('fading');
-      setTimeout(function () { hero.classList.add('landed'); hero.classList.remove('fading', 'walking'); }, 520);
+      setTimeout(function () { hero.classList.add('landed'); document.body.classList.add('hero-landed'); hero.classList.remove('fading', 'walking'); }, 520);
     };
-    var showAll = function () { prints.forEach(function (p) { p.classList.add('on'); }); hero.classList.add('landed'); };
+    var showAll = function () { prints.forEach(function (p) { p.classList.add('on'); }); hero.classList.add('landed'); document.body.classList.add('hero-landed'); };
     var hint = hero.querySelector('.hero-hint'), msg = hint.querySelector('.msg'), stepsEl = hint.querySelector('.steps'), contBtn = hint.querySelector('.cont');
     var go = function () {
       if (hero.classList.contains('walking')) return;
@@ -93,8 +96,17 @@
       stepsEl.textContent = '';
       /* a short beat: let the first footprint land before the celebration appears */
       setTimeout(function () {
-        msg.textContent = hint.getAttribute('data-win');
-        contBtn.hidden = false; contBtn.focus({ preventScroll: true });
+        var win = hint.getAttribute('data-win'), m = win.match(/^([\s\S]*?[!\uFF01])\s*([\s\S]+)$/);
+        if (!m) { msg.textContent = win; setTimeout(function () { contBtn.hidden = false; contBtn.focus({ preventScroll: true }); }, 2600); return; }
+        msg.textContent = '';
+        var a = document.createElement('span'); a.className = 'win-a'; a.textContent = m[1];
+        var b = document.createElement('span'); b.className = 'win-b'; b.textContent = m[2];
+        msg.appendChild(a);
+        /* a small pause after the cheer, then the second sentence fades in, then the button */
+        setTimeout(function () {
+          msg.appendChild(b);
+          setTimeout(function () { contBtn.hidden = false; contBtn.focus({ preventScroll: true }); }, 2600);
+        }, 1700);
       }, 1300);
       contBtn.addEventListener('click', function () {
         contBtn.hidden = true; msg.textContent = '';
@@ -121,6 +133,8 @@
       q.setAttribute('aria-label', full.replace(/\n/g, ' '));
       q.textContent = ''; q.appendChild(caret); hero.classList.add('typing');
       var pos = 0;
+      /* same total typing time in every language: Chinese/Japanese characters carry more meaning each, so they type slower per character */
+      var perChar = Math.max(45, Math.round(3200 / full.replace(/\n/g, '').length));
       function tick() {
         if (hero.classList.contains('landed')) return;
         pos++;
@@ -128,13 +142,13 @@
         q.textContent = '';
         for (var li = 0; li < lines.length; li++) { q.appendChild(document.createTextNode(lines[li])); if (li < lines.length - 1) q.appendChild(document.createElement('br')); }
         q.appendChild(caret);
-        if (pos < full.length) setTimeout(tick, full.charAt(pos - 1) === '\n' ? 450 : 45);
+        if (pos < full.length) setTimeout(tick, full.charAt(pos - 1) === '\n' ? 450 : perChar);
         else {
           hero.classList.remove('typing');
           /* a beat after "a giant leap", the signature fades in, then the button follows */
           hero.classList.add('start-wait');
           if (by) setTimeout(function () { by.classList.add('by-in'); q.appendChild(by); }, 800);
-          setTimeout(function () { hero.classList.remove('start-wait'); hero.classList.add('start-pop'); }, 1200);
+          setTimeout(function () { hero.classList.remove('start-wait'); hero.classList.add('start-pop'); }, 1900);
         }
       }
       setTimeout(tick, 600);
@@ -180,10 +194,27 @@
     addEventListener('pageshow', function () { mr.classList.remove('in'); });
   }
 
+  /* ---- text size: standard / large / extra large, remembered across pages ---- */
+  var tsStore = {}; try { tsStore = window.localStorage || {}; } catch (e) {}
+  var tsRoot = document.documentElement, tsLevel = 0;
+  var tsNames = []; document.querySelectorAll('.ts-ctl button').forEach(function (b) { tsNames[+b.getAttribute('data-size')] = (b.getAttribute('aria-label') || '').split(': ').pop(); });
+  var tsFoot = document.querySelector('[data-toggle="bigtext"]');
+  var setSize = function (n) {
+    tsLevel = n; tsRoot.classList.remove('ts-1', 'ts-2', 'bigtext'); if (n) tsRoot.classList.add('ts-' + n);
+    document.querySelectorAll('[data-size]').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-size') === n ? 'true' : 'false'); });
+    var cy = document.querySelector('[data-size-cycle]'); if (cy) cy.setAttribute('data-level', n);
+    if (tsFoot) { tsFoot.setAttribute('aria-pressed', n ? 'true' : 'false'); tsFoot.textContent = n ? tsFoot.dataset.on : tsFoot.dataset.off; }
+    try { tsStore.me_size = String(n); } catch (e) {}
+  };
+  var tsSaved = parseInt(tsStore.me_size, 10); if (isNaN(tsSaved)) tsSaved = tsStore.me_bigtext === '1' ? 1 : 0;
+  setSize(tsSaved);
+  document.querySelectorAll('[data-size]').forEach(function (b) { b.addEventListener('click', function () { setSize(+b.getAttribute('data-size')); }); });
+  var tsCycle = document.querySelector('[data-size-cycle]'); if (tsCycle) tsCycle.addEventListener('click', function () { setSize((tsLevel + 1) % 3); });
+  if (tsFoot) tsFoot.addEventListener('click', function () { setSize(tsLevel ? 0 : 1); });
   /* ---- accessibility toggles (calm mode, larger text) ---- */
   var root = document.documentElement, store = {};
   try { store = window.localStorage || {}; } catch (e) {}
-  [['calm', 'calm'], ['bigtext', 'bigtext']].forEach(function (pair) {
+  [['calm', 'calm']].forEach(function (pair) {
     var key = pair[0], btn = document.querySelector('[data-toggle="' + key + '"]');
     var set = function (on) {
       root.classList.toggle(pair[1], on);
@@ -242,3 +273,6 @@ document.addEventListener('click', function (ev) {
   if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, function () {}); }
   else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (er) {} document.body.removeChild(ta); }
 });
+
+/* video facade: load YouTube only when asked */
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a.vid[data-yt],a.vid[data-yt-list]');if(!a)return;ev.preventDefault();var f=document.createElement('iframe');var lst=a.getAttribute('data-yt-list');f.src=lst?'https://www.youtube-nocookie.com/embed/videoseries?list='+lst+'&autoplay=1&rel=0&playsinline=1':'https://www.youtube-nocookie.com/embed/'+a.getAttribute('data-yt')+'?autoplay=1&rel=0&playsinline=1';if(lst)f.className='wide';f.title=a.getAttribute('aria-label')||'Video';f.allow='autoplay; encrypted-media; picture-in-picture';f.setAttribute('allowfullscreen','');a.replaceWith(f);f.focus();});

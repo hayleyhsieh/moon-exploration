@@ -1074,3 +1074,337 @@ body.page-dj main{--void:#dbe9fb}
   .book-bar .btn{width:auto !important;max-width:none !important;display:inline-flex;--p:30px;padding:11px 22px !important;font-size:.9rem !important}
   .book-bar{padding-bottom:calc(14px + env(safe-area-inset-bottom)) !important}
 }
+
+/* round 27: START EXPLORING brick about 15% smaller (stud pitch scaled with it so it keeps 7 studs) */
+.btn.start{--p:34px !important;font-size:.875rem !important;padding:12px 22px !important}
+.btn.start .play-ic{width:9px !important;height:11px !important;margin-right:10px !important}
+@media(max-width:640px){.btn.start{--p:29px !important;font-size:.7rem !important;padding:11px 17px !important}.btn.start .play-ic{width:8px !important;height:10px !important;margin-right:9px !important}}
+:lang(zh-Hant) .btn.start,:lang(zh) .btn.start,:lang(ja) .btn.start{font-size:.95rem !important;padding:11px 22px !important}
+@media(max-width:640px){:lang(zh-Hant) .btn.start,:lang(zh) .btn.start,:lang(ja) .btn.start{font-size:.88rem !important;padding:10px 18px !important}}
+
+/* round 28: name card, What's new rows, and a slower, dreamier entrance for the START brick */
+.iam .namecard{margin:0 0 30px;padding:0}
+.iam .nc-name{margin:0;font-size:clamp(2rem,4.2vw,2.9rem);line-height:1.1;font-weight:800;letter-spacing:-.01em;color:#2a2c40}
+.iam .nc-native{margin:6px 0 0;font-size:clamp(1.05rem,1.8vw,1.25rem);font-weight:600;color:#6b6a78;letter-spacing:.02em}
+.iam .nc-title{margin:12px 0 0;font-size:clamp(1.1rem,2vw,1.35rem);font-weight:800;color:#b8470f;letter-spacing:.01em}
+.iam .namecard::after{content:"";display:block;width:12px;height:12px;margin-top:20px;border-radius:50%;background:#f8da8d;box-shadow:20px 0 #b6daf5,40px 0 #bfe4c7}
+.iam .namecard + h2{margin-top:0}
+@media(max-width:640px){.iam .namecard{margin-bottom:26px}.iam .nc-name{font-size:2.1rem}}
+/* START brick fades in out of the dark, like a star coming into focus */
+.hero.start-pop .start{animation:startIn 1.7s cubic-bezier(.16,.6,.3,1) both,startFloat 6s ease-in-out 1.7s infinite !important}
+@keyframes startIn{0%{opacity:0;filter:blur(12px) brightness(1.6);transform:scale(.9)}40%{opacity:.55;filter:blur(5px) brightness(1.25)}100%{opacity:1;filter:blur(0) brightness(1);transform:none}}
+@media (prefers-reduced-motion:reduce){.hero.start-pop .start{animation:none !important}}
+.iam .nc-title{text-wrap:balance}
+.iam .nc-t{white-space:nowrap}
+@media(max-width:640px){.iam .nc-t{display:block}.iam .nc-sep{display:none}}
+
+/* round 29: slim What's new banner; in-page booking buttons share the START brick's gentle float */
+.annc .wrap{padding-top:10px !important;padding-bottom:10px !important}
+.annc-one{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;color:#2a2c40;text-decoration:none}
+.annc-one .ao-k{font-weight:800;color:#b8470f;white-space:nowrap}
+.annc-one .ao-t{font-weight:600;flex:1 1 auto}
+.annc-one .ao-go{font-weight:800;font-size:.88rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.annc-one:hover .ao-go{color:#b8470f}
+@media(max-width:640px){.annc-one{display:block;line-height:1.5}.annc-one .ao-k{margin-right:8px}.annc-one .ao-go{margin-left:4px}}
+.book-bar{display:none !important}
+.btn.btn-book:not(.hdr-book):not(.nav-book){animation:inviteBob 2.6s ease-in-out infinite}
+.btn.btn-book:not(.hdr-book):not(.nav-book):hover{animation:none}
+@media (prefers-reduced-motion:reduce){.btn.btn-book{animation:none !important}}
+
+/* round 30: phone menu gets a Book brick instead of the search row (desktop keeps the small search icon) */
+.nav-top .nav-book{display:none}
+@media(max-width:900px){
+  .nav-top .search-btn{display:none !important}
+  .nav-top .nav-book{display:inline-flex;margin:16px auto 10px;--p:36px}
+  .nav-top{text-align:center}
+}
+
+/* round 31: red NEWS badge on the announcement strip */
+.annc-one .ao-k{display:inline-block;align-self:center;padding:3px 11px;border-radius:7px;background:#cf3a2a;color:#fff !important;font-size:.78rem;font-weight:800;letter-spacing:.1em;line-height:1.5;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);text-transform:uppercase}
+.annc-one:hover .ao-k{background:#b8301f}
+
+/* round 32: phone menu Book brick: full-width, lower profile */
+@media(max-width:900px){
+  .nav-top .nav-book{display:flex !important;width:100%;max-width:none;justify-content:center;margin:14px 0 10px !important;padding:10px 18px !important;font-size:.95rem !important;--p:30px !important}
+}
+
+/* round 33: language popover sits above the open phone menu; quieter, smaller, lower Skip intro */
+@media(max-width:900px){.lang-pop{z-index:400 !important}}
+.skip-intro{bottom:88px !important;font-size:.74rem !important;padding:4px 12px !important;color:rgba(255,255,255,.55) !important;border:1px solid rgba(255,255,255,.16) !important;background:none !important;letter-spacing:.02em}
+.skip-intro:hover{color:#fff !important;background:rgba(255,255,255,.08) !important}
+@media(min-width:901px){.skip-intro{bottom:96px !important}}
+
+/* round 34: closing CTA band gets a clean sky-blue ground so the orange brick pops */
+.cta-band{background:#d9ecfb !important}
+.cta-band h2{text-wrap:balance}
+
+/* round 35: START glows like CONTINUE; readable headline; two-line intro */
+.hero.start-pop .start{animation:startIn 1.7s cubic-bezier(.16,.6,.3,1) both,startFloat 6s ease-in-out 1.7s infinite,startGlow 2.6s ease-in-out 1.7s infinite !important}
+@keyframes startGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(246,172,112,0))}50%{filter:drop-shadow(0 6px 14px rgba(246,172,112,.55))}}
+@media (prefers-reduced-motion:reduce){.hero.start-pop .start{animation:none !important}}
+html[lang=en] .hero-copy h1{font-family:'Montserrat',system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.hero-copy .lead .nw{white-space:nowrap}
+.hero-copy .lead .lead-a,.hero-copy .lead .lead-b{display:block;text-wrap:balance}
+.hero-copy .lead .lead-b{margin-top:.7em}
+
+/* round 36: every booking button glows (in-page ones also float; header and menu ones only glow) */
+@keyframes bookGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(242,154,79,0))}50%{filter:drop-shadow(0 4px 12px rgba(242,154,79,.75)) drop-shadow(0 0 22px rgba(242,154,79,.4))}}
+@keyframes bookBob{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 0 rgba(242,154,79,0))}50%{transform:translateY(-3px);filter:drop-shadow(0 6px 12px rgba(242,154,79,.75)) drop-shadow(0 0 22px rgba(242,154,79,.4))}}
+.btn.btn-book:not(.hdr-book):not(.nav-book){animation:bookBob 2.6s ease-in-out infinite !important}
+.btn.btn-book.hdr-book,.btn.btn-book.nav-book{animation:bookGlow 2.6s ease-in-out infinite !important}
+.btn.btn-book:hover{animation:none !important}
+@media (prefers-reduced-motion:reduce){.btn.btn-book,.btn.btn-book.hdr-book,.btn.btn-book.nav-book,.btn.btn-book:not(.hdr-book):not(.nav-book){animation:none !important}}
+
+/* round 37: NEWS strip stays on one line on small screens; five-moons photo centred when stacked */
+.annc-one .ao-s{display:none}
+@media(max-width:760px){
+  .annc-one{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;gap:10px !important;line-height:1.4}
+  .annc-one .ao-k{margin-right:0 !important;flex:0 0 auto}
+  .annc-one .ao-t{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+  .annc-one .ao-l{display:none}
+  .annc-one .ao-s{display:inline}
+  .annc-one .ao-go{flex:0 0 auto;margin-left:0 !important;font-size:.85rem}
+}
+@media(max-width:480px){
+  .annc-one .ao-more{display:none}
+  .annc-one .ao-go{text-decoration:none;font-size:1.05rem}
+  .annc-one .ao-t{font-size:.86rem}
+}
+@media(max-width:900px){.moon-card .snap{margin-left:auto;margin-right:auto}}
+/* round 38: keep the NEWS strip on one line even in Japanese / Chinese on the narrowest phones */
+@media(max-width:480px){
+  .annc .wrap{padding-left:16px !important;padding-right:16px !important}
+  .annc-one{gap:8px !important}
+  .annc-one .ao-k{padding:3px 8px !important;font-size:.72rem !important;letter-spacing:.06em !important}
+  :lang(ja) .annc-one .ao-t,:lang(zh-Hant) .annc-one .ao-t,:lang(zh) .annc-one .ao-t{font-size:.8rem}
+}
+@media(max-width:380px){.annc-one .ao-t{font-size:.8rem}}
+
+/* round 39: Continue brick always shows exactly 4 studs; name card centred under the photo when stacked */
+.btn.cont::before{-webkit-mask-size:25% var(--sh) !important;mask-size:25% var(--sh) !important;-webkit-mask-repeat:repeat-x !important;mask-repeat:repeat-x !important;-webkit-mask-position:left bottom !important;mask-position:left bottom !important;left:10px !important;right:10px !important}
+@media(max-width:900px){
+  .iam .namecard{text-align:center}
+  .iam .namecard::after{margin-left:calc(50% - 26px)}
+}
+
+/* round 40: second sentence of the celebration fades in after a pause */
+.hero-hint .msg .win-a,.hero-hint .msg .win-b{display:block}
+.hero-hint .msg .win-b{margin-top:.35em;animation:winIn .9s ease both}
+@keyframes winIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-hint .msg .win-b{animation:none}}
+
+/* round 40b: emoji glyphs sit low in their box next to capital-letter titles (ORSC®, PREPARE/ENRICH); lift them a touch */
+.ic-t .ic{transform:translateY(-.08em) !important}
+
+/* round 41: CTA band in the warm gold family instead of cool light blue */
+.cta-band{background:#fcf3d9 !important}
+
+/* round 42: START and CONTINUE are one button family: identical type size, padding and height in every language */
+.hero .btn.start,.hero .btn.cont,.hero-hint .btn.cont{font-size:.8125rem !important;padding:13px 22px !important;line-height:1.5 !important;--p:34px !important}
+.hero .btn.start .play-ic{width:10px !important;height:12px !important;margin-right:10px !important}
+:lang(zh-Hant) .hero .btn.start,:lang(zh) .hero .btn.start,:lang(ja) .hero .btn.start,:lang(zh-Hant) .hero .btn.cont,:lang(zh) .hero .btn.cont,:lang(ja) .hero .btn.cont{font-size:1.0625rem !important;padding:12px 24px !important;letter-spacing:.04em !important}
+@media(min-width:641px){
+  .hero .btn.start,.hero .btn.cont,.hero-hint .btn.cont{font-size:.9375rem !important;padding:14px 28px !important}
+  :lang(zh-Hant) .hero .btn.start,:lang(zh) .hero .btn.start,:lang(ja) .hero .btn.start,:lang(zh-Hant) .hero .btn.cont,:lang(zh) .hero .btn.cont,:lang(ja) .hero .btn.cont{font-size:1.125rem !important}
+}
+
+/* round 43: event note sits quietly to the right of "Details & sign-up" */
+.event .ev-actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:.6em}
+.event .ev-actions .more{margin:0 !important}
+.event .ev-actions .status{display:inline;margin:0;font-size:.8125rem;font-weight:400;line-height:1.5;color:#5b5c6e;flex:1 1 200px}
+
+/* round 44: type floor. Labels never go below 13px (Latin) / 14px (Chinese, Japanese); small links get a proper tap area */
+.kicker,.page-hero .kicker,.mk{font-size:.84rem !important}
+.legal{font-size:.8125rem !important}
+.langs,.langs a{font-size:.84rem !important}
+.annc .ao-k{font-size:.78rem !important}
+.event .date span{font-size:.8125rem !important}
+.site-footer h3{font-size:.875rem !important}
+:lang(zh-Hant) .kicker,:lang(zh) .kicker,:lang(ja) .kicker,:lang(zh-Hant) .mk,:lang(zh) .mk,:lang(ja) .mk{font-size:.9rem !important}
+:lang(zh-Hant) .legal,:lang(zh) .legal,:lang(ja) .legal,:lang(zh-Hant) .langs,:lang(zh) .langs,:lang(ja) .langs,:lang(zh-Hant) .langs a,:lang(zh) .langs a,:lang(ja) .langs a{font-size:.875rem !important}
+:lang(zh-Hant) .annc .ao-k,:lang(zh) .annc .ao-k,:lang(ja) .annc .ao-k{font-size:.8125rem !important}
+:lang(zh-Hant) .event .date span,:lang(zh) .event .date span,:lang(ja) .event .date span{font-size:.875rem !important}
+/* text links like "Details & sign-up" and "Hear my music" */
+a.more,.more a,.card .more,.brick .more,.event .more{font-size:.9375rem !important}
+a.more{display:inline-block;padding:9px 0}
+/* the date tile: dark text on gold, readable */
+.event .date,.event .date span,.event .date b{color:#34364a !important}
+.bricks a.brick .more,.bricks>.brick .more{font-size:.9375rem !important}
+.foot-explore a{display:inline-block;padding:8px 0}
+@media(max-width:760px){:lang(zh-Hant) .annc-one .ao-s,:lang(zh) .annc-one .ao-s,:lang(ja) .annc-one .ao-s{font-size:.84rem !important}}
+
+/* round 45: phone menu is a side drawer over the page (page stays visible and dimmed), search + booking pinned at the bottom within thumb reach */
+.nav-head,.nav-scrim{display:none}
+@media(max-width:900px){
+  .site-header{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+  body.nav-open{overflow:hidden}
+  .nav-scrim{display:block;position:fixed;inset:0;z-index:205;background:rgba(4,5,10,.42);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+  body.nav-open .nav-scrim{opacity:1;visibility:visible;transition:opacity .3s ease}
+  .nav{position:fixed !important;top:0 !important;right:0 !important;bottom:0 !important;left:auto !important;inset:0 0 0 auto !important;width:min(86vw,350px) !important;height:100dvh !important;max-height:none !important;display:flex !important;flex-direction:column !important;padding:0 !important;margin:0 !important;background:#14151c !important;border:0 !important;border-left:1px solid rgba(255,255,255,.1) !important;border-radius:24px 0 0 24px !important;box-shadow:-20px 0 60px rgba(0,0,0,.6) !important;overflow-y:auto !important;overscroll-behavior:contain;z-index:210 !important;transform:translateX(104%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s .34s}
+  .nav.open{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s}
+  .nav .nav-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:3;padding:calc(14px + env(safe-area-inset-top)) 14px 10px 22px;background:#14151c}
+  .nav .nav-logo{height:34px;width:auto}
+  .nav .nav-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#f5f3ee}
+  .nav>.dropdown{padding:0 22px !important;margin:0 !important}
+  .nav>.dropdown:first-of-type{margin-top:4px !important}
+  .nav .nav-top{display:flex !important;flex-direction:column;gap:10px;position:sticky;bottom:0;z-index:3;margin:auto 0 0 !important;padding:12px 16px calc(14px + env(safe-area-inset-bottom)) !important;background:#14151c;border-top:1px solid rgba(255,255,255,.08);text-align:left}
+  .nav .nav-top .langs{display:none !important}
+  .nav .nav-top .nav-book{display:flex !important;width:100%;margin:0 !important;justify-content:center}
+  .nav .nav-top .search-btn{display:flex !important;align-items:center;justify-content:flex-start;gap:10px;width:100%;height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#d9d9e3;font-size:1rem;font-weight:500}
+  .nav .nav-top .search-btn svg{width:20px;height:20px;flex:none}
+}
+@media (prefers-reduced-motion:reduce){.nav,.nav-scrim{transition:none !important}}
+@media(max-width:900px){.nav .nav-head{order:-5 !important}.nav .nav-top{order:99 !important}}
+
+/* round 46: "From Hayley" note on the events page */
+.hay-note{margin:2.2em 0 2em;padding:18px 22px 20px;border-radius:18px;background:#fff7e0;border-left:6px solid #f29a4f;box-shadow:0 6px 18px rgba(60,40,10,.10)}
+.hay-note .hn-h{margin:0 0 .35em;font-size:.875rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a8561a}
+.hay-note .hn-b{margin:0;font-size:1.05rem;line-height:1.7;color:#34364a}
+:lang(zh-Hant) .hay-note .hn-h,:lang(zh) .hay-note .hn-h,:lang(ja) .hay-note .hn-h{text-transform:none;letter-spacing:.04em;font-size:.95rem}
+
+/* round 47: drawer = "Let's talk" pill beside the logo, search alone at the bottom */
+.nav-talk{display:none}
+@media(max-width:900px){
+  .nav .nav-top .nav-book{display:none !important}
+  .nav .nav-talk{display:inline-flex;align-items:center;margin-left:auto;margin-right:10px;padding:8px 15px;border-radius:999px;background:#f29a4f;color:#2b2d3d;font-weight:700;font-size:.875rem;line-height:1.2;text-decoration:none;box-shadow:0 0 0 0 rgba(246,172,112,.5);animation:bookGlow 2.6s ease-in-out infinite}
+  .nav .nav-talk:active{filter:brightness(.95)}
+  .nav .nav-logo{flex:0 1 auto;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.nav .nav-talk{animation:none}}
+@media(max-width:380px){.nav .nav-logo{height:28px}.nav .nav-talk{padding:8px 12px;margin-right:8px}.nav .nav-head{padding-left:18px}}
+
+/* round 48: the NEWS strip sits at the very top (first thing seen once the intro lands) and its red badge gently pulses */
+html.js .annc{display:none}
+html.js body.hero-landed .annc{display:block;animation:anncIn .7s ease both}
+@keyframes anncIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.annc-one .ao-k{animation:newsPulse 2.8s ease-out infinite}
+@keyframes newsPulse{0%{box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 0 rgba(207,58,42,.55)}70%,100%{box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 9px rgba(207,58,42,0)}}
+@media (prefers-reduced-motion:reduce){.annc-one .ao-k,html.js body.hero-landed .annc{animation:none}}
+@media(max-width:480px){.hero .moon,.hero.landed .moon{width:min(27vh,56vw,300px) !important}}
+@media(max-width:340px){.nav .nav-logo{height:26px}.nav .nav-talk{padding:7px 11px;font-size:.8125rem;margin-right:6px}.nav .nav-close{width:40px;height:40px}.nav .nav-head{padding-left:16px;padding-right:10px}}
+
+/* round 49: calmer header. "Book a call" fades in after the visitor scrolls (tablet/desktop), never blinks; phones keep it in the menu */
+.btn.btn-book.hdr-book{animation:none !important;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+body.show-hdr-book .btn.btn-book.hdr-book{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .35s ease,transform .35s ease}
+@media(max-width:600px){.btn.btn-book.hdr-book{display:none !important}}
+.nav .nav-talk{animation:none !important;box-shadow:none}
+/* footer: Japanese labels are long, let the link columns share the width instead of pushing the page wider */
+@media(min-width:1321px) and (max-width:1560px){.foot-grid{grid-template-columns:minmax(200px,.8fr) max-content}.foot-grid>*:last-child{grid-column:1/-1}.foot-grid .soc{display:flex;flex-wrap:wrap;gap:10px}.foot-explore{gap:24px 30px}}
+/* very narrow screens (folded phones, 280-320px) */
+@media(max-width:320px){.wrap{padding-left:16px !important;padding-right:16px !important}.snap{max-width:100%}.step,.namecard,.nc-name,.nc-native{min-width:0;max-width:100%;overflow-wrap:anywhere}}
+/* laptops: the whole landed intro (moon, headline, both buttons) fits the first screen */
+@media(min-width:901px) and (max-height:960px){
+  .hero .moon,.hero.landed .moon{width:min(23vh,260px) !important}
+  .hero-copy h1{font-size:clamp(2.4rem,6.4vh,3.6rem) !important}
+  .hero-copy .lead{font-size:clamp(1rem,2.3vh,1.2rem) !important;line-height:1.55 !important}
+}
+
+/* short phones (iPhone SE, Galaxy S8 and similar): tighten the landed intro so the Book button is on the first screen */
+@media(max-width:600px) and (max-height:800px){
+  .hero .moon,.hero.landed .moon{width:min(19vh,52vw,200px) !important}
+  .hero-copy .kicker{margin-bottom:.35em !important}
+  .hero-copy h1{font-size:clamp(1.85rem,8vw,2.3rem) !important;line-height:1.1 !important;margin-bottom:.35em !important}
+  .hero-copy .lead{font-size:.95rem !important;line-height:1.45 !important}
+  .hero-copy .lead-b{margin-top:.45em !important}
+}
+
+/* round 50: name card sits under the photo like a caption (all screen sizes), centred */
+.iam .iam-left{display:flex;flex-direction:column;align-items:center}
+.iam .iam-left .snap{width:100%}
+.iam .iam-left .namecard{margin:30px 0 0 !important;text-align:center}
+.iam .iam-left .namecard::after{margin-left:auto !important;margin-right:auto;box-shadow:20px 0 #b6daf5,40px 0 #bfe4c7;transform:translateX(-20px)}
+.iam .split{align-items:center}
+.iam .split>div:last-child h2{margin-top:0}
+.iam .nc-native{color:#4a4b5c !important;font-size:clamp(1.1rem,1.9vw,1.3rem) !important;letter-spacing:.05em !important;word-spacing:.15em}
+
+/* drawer: the "Book a call" pill is always a single line */
+@media(max-width:900px){.nav .nav-talk{white-space:nowrap;flex:0 0 auto}.nav .nav-logo{flex:0 1 auto}}
+@media(max-width:400px){.nav .nav-logo{height:28px}}
+@media(max-width:340px){.nav .nav-logo{height:23px}}
+@media(max-width:900px){.nav .nav-logo{height:26px !important}.nav .nav-talk{margin-left:auto;padding:8px 13px}.nav .nav-head{gap:10px}}
+@media(max-width:360px){.nav .nav-logo{height:23px !important}.nav .nav-talk{padding:7px 11px}}
+@media(max-width:300px){.nav .nav-logo{height:20px !important}.nav .nav-talk{padding:6px 9px;font-size:.78rem}}
+
+/* round 51: text size control (standard / large / extra large) */
+html.ts-1 body{font-size:19px}html.ts-1{font-size:112.5%}
+html.ts-2 body{font-size:21px}html.ts-2{font-size:125%}
+html.ts-1 .big,html.ts-1 .lead,html.ts-2 .big,html.ts-2 .lead{font-size:1.1em}
+.ts-ctl{display:none}
+.ts-cycle{display:none}
+@media(min-width:901px){
+  .ts-cycle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#f5f3ee;font:700 .95rem/1 inherit;font-family:inherit;cursor:pointer}
+  .ts-cycle::after{content:"";position:absolute}
+  .ts-cycle[data-level="1"]{background:rgba(248,218,141,.18);border-color:#f8da8d}
+  .ts-cycle[data-level="2"]{background:#f8da8d;color:#1a1305;border-color:#f8da8d}
+}
+@media(max-width:900px){
+  .nav .nav-top{flex-direction:row !important;align-items:center;gap:8px !important}
+  .nav .nav-top .search-btn{flex:1 1 auto;width:auto !important;min-width:0}
+  .nav .nav-top .ts-ctl{display:inline-flex;flex:0 0 auto;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+  .ts-ctl button{display:inline-flex;align-items:center;justify-content:center;width:38px;height:42px;border:0;border-radius:999px;background:transparent;color:#d9d9e3;font-family:inherit;font-weight:700;line-height:1;cursor:pointer}
+  .ts-ctl button[data-size="0"]{font-size:.8rem}
+  .ts-ctl button[data-size="1"]{font-size:1.05rem}
+  .ts-ctl button[data-size="2"]{font-size:1.35rem}
+  .ts-ctl button[aria-pressed="true"]{background:#f8da8d;color:#1a1305}
+}
+@media(max-width:340px){.nav .nav-top .ts-ctl button{width:32px}}
+/* larger text never pushes the page wider */
+.split>*,.iam-left{min-width:0}
+.iam .nc-name,.iam .nc-native,.iam .nc-title{overflow-wrap:anywhere}
+html.ts-1 .foot-explore,html.ts-2 .foot-explore{grid-template-columns:repeat(2,minmax(0,max-content))}
+html.ts-1 .foot-explore a,html.ts-2 .foot-explore a{white-space:normal}
+@media(max-width:360px){html.ts-2 .annc-one .ao-t{font-size:.8rem}html.ts-2 .iam .nc-name{font-size:1.9rem}}
+.a11y-btns{display:flex;flex-wrap:wrap;gap:8px}.a11y-btns .btn{white-space:normal;text-align:center}
+@media(max-width:560px){.foot-explore{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}.foot-explore a,.foot-explore h3,.site-footer .tagline{overflow-wrap:anywhere}}
+@media(max-width:340px){.foot-explore{grid-template-columns:minmax(0,1fr) !important}}
+#contact{scroll-margin-top:90px}
+
+/* round 52: desktop header — separate nav links from lang / text-size / search tools */
+@media(min-width:901px){
+  .nav .nav-top{display:flex;align-items:center;gap:12px;margin-left:28px;padding-left:24px;border-left:1px solid rgba(255,255,255,.14)}
+  .nav .nav-top .langs{margin:0}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .nav .nav-top{margin-left:12px;padding-left:12px;gap:8px}
+}
+
+/* round 53: WeChat page — one flat, aligned ID row */
+p.big:has(.copy-id){display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.copy-id.btn,.copy-id{margin:0 !important;min-height:40px;padding:0 18px !important;display:inline-flex !important;align-items:center;justify-content:center;font-size:.9375rem !important;line-height:1;vertical-align:baseline;background:#1d2030 !important;color:#fbf6ea !important;border:0 !important;box-shadow:none !important;border-radius:10px;transform:none !important}
+.copy-id:hover{filter:brightness(1.3)}
+
+/* round 54: footer slogan — one line where it fits, balanced lines on phones */
+.site-footer .tagline,.site-footer .muted.tagline{max-width:none !important;text-wrap:balance}
+@media(min-width:561px){.site-footer .tagline,.site-footer .muted.tagline{white-space:nowrap}}
+@media(max-width:560px){.site-footer .tagline,.site-footer .muted.tagline{font-size:.95rem;overflow-wrap:normal !important}}
+
+/* round 55: natural line breaks */
+.nw{white-space:nowrap}
+.ph{display:inline-block}
+h1,h2,h3,.lead,figcaption,summary{text-wrap:balance}
+p,li,dd,blockquote{text-wrap:pretty}
+:lang(ja),:lang(zh-Hant){line-break:strict}
+.lead{max-width:44em}
+:lang(ja) :is(h1,h2,h3,p,li,dd,.lead),:lang(zh-Hant) :is(h1,h2,h3,p,li,dd,.lead){word-break:auto-phrase}
+.site-footer li,.site-footer .foot-explore a{text-wrap:balance}
+
+/* round 56: readable moon quote, video facade */
+.moon-quote{font-variant-caps:normal !important;letter-spacing:.005em !important;font-weight:600 !important;font-size:clamp(1.3rem,3vw,2rem) !important;line-height:1.55}
+.vid{position:relative;display:block;line-height:0;border-radius:2px;overflow:hidden}
+.vid .vid-play{position:absolute;left:50%;top:76%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(20,21,28,.82);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.4);transition:transform .15s}
+.vid:hover .vid-play,.vid:focus-visible .vid-play{transform:scale(1.08)}
+.vid-cap{margin-top:10px;text-align:center;font-weight:700;font-size:.9375rem;color:#4a4b5c}
+.vid iframe{display:block;width:100%;aspect-ratio:9/16;border:0}
+
+/* round 57: playlist facade */
+.vid-wide{aspect-ratio:16/9;line-height:1.3;background:linear-gradient(135deg,#232846 0%,#14151c 100%);border-radius:16px;margin:8px 0 14px;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.vid-wide .vw-in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px}
+.vid-wide .vid-play{position:static;margin:0;width:72px;height:72px;background:#f8da8d;color:#1a1305}
+.vid-wide .vw-t{font-weight:800;font-size:1.2rem}
+.vid-wide .vw-s{font-size:.9375rem;color:#d9d9e3}
+.vid-wide:hover .vid-play,.vid-wide:focus-visible .vid-play{transform:scale(1.08)}
+.vid iframe.wide{aspect-ratio:16/9;border-radius:16px}
+
+/* round 58: buttons placed under their content */
+.after-cards{margin:28px 0 0;text-align:center}
+.after-stack{margin:26px 0 0;text-align:center}
