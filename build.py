@@ -156,7 +156,7 @@ def lead_html(sub):
     a, b = t[:i].strip(), t[i:].strip()
     def keep(x):
         x = e(x)
-        for w in ('ビジネスコンサルタント', 'コンサルタント', 'チーム', 'お手伝い', '團隊', '公司', '教練', '顧問'):
+        for w in ('工作了 18 年多', '信頼をつくる', 'ビジネスコンサルタント', 'コンサルタント', 'チーム', 'お手伝い', '團隊', '公司', '教練', '顧問'):
             x = x.replace(w, f'<span class="nw">{w}</span>')
         return x
     return f'<span class="lead-a">{keep(a)}</span> <span class="lead-b">{keep(b)}</span>'
@@ -207,8 +207,9 @@ def header(lang, slug):
     p = lambda s: path(lang, s)
     cur = lambda s: ' aria-current="page"' if s == slug else ""
     f_ = c["footer"]
+    SUBS = n.get("sub", {})
     def dd(label, items):
-        links = "".join(f'<a href="{h}"{(" class=%snav-dj%s" % (chr(34), chr(34))) if cls else ""}{cur(sl) if sl else ""}>{e(t)}</a>' for h, t, sl, cls in items)
+        links = "".join(f'<a href="{h}"{(" class=%snav-dj%s" % (chr(34), chr(34))) if cls else ""}{cur(sl) if sl else ""}>{e(t)}{(chr(60) + "small class=%sdd-sub%s>" % (chr(34), chr(34)) + e(SUBS[sl]) + chr(60) + "/small>") if sl in SUBS else ""}</a>' for h, t, sl, cls in items)
         return f'<div class="dropdown"><button class="dd-btn" aria-expanded="false" aria-haspopup="true">{e(label)} <span aria-hidden="true">▾</span></button><div class="dd-menu">{links}</div></div>'
     g_story = dd(n["story"], [(p("story"), n["storyWho"], "story", False), (p("story") + "#why", c["story"]["tabWhy"], None, False), (p("story") + "#moons", c["story"]["moonsH"], None, False)])
     g_work = dd(n["services"], [(p(x), n[x], x, False) for x in ("coaching", "workshops", "consulting", "speaking")])
@@ -467,6 +468,7 @@ def build_coaching(lang):
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['isH'])}</h2><ul class="ticks big-list reveal">{isl}</ul><p class="big reveal">{e(c['isClose'])}</p></div></section>
 <section class="section"><div class="wrap"><p class="kicker reveal">{e(c['tracksK'])}</p><h2 class="reveal">{e(c['tracksH'])}</h2><p class="muted reveal">{e(c['tracksP'])}</p><div class="grid2">{tracks}</div></div></section>
 <section class="section" id="couples"><div class="wrap narrow"><div><p class="kicker reveal">{e(c['coupleK'])}</p><h2 class="reveal">{e(c['coupleH'])}</h2><p class="big reveal">{e(c['coupleP'])}</p><ul class="ticks reveal">{cpk}</ul><a class="btn btn-book reveal" href="{SITE['booking']}" target="_blank" rel="noopener">{e(c['coupleCta'])}</a></div></div></section>
+<section class="section" id="teams"><div class="wrap narrow"><div><p class="kicker reveal">{e(c['teamK'])}</p><h2 class="reveal">{e(c['teamH'])}</h2><p class="big reveal">{e(c['teamP'])}</p><ul class="ticks reveal">{lst(c['teamPk'])}</ul><div class="cta-row reveal"><a class="btn btn-book" href="{SITE['booking']}" target="_blank" rel="noopener">{e(c['teamCta'])}</a></div><p class="reveal"><a class="more" href="{path(lang,'workshops')}">{e(c['teamSee'])}</a></p></div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['hayH'])}</h2><p class="muted reveal">{e(c['hayS'])}</p>{hay}</div></section>
 <section class="section" id="neurodivergent"><div class="wrap narrow"><h2 class="reveal">{e(c['ndH'])}</h2><p class="big reveal">{e(c['ndP'])}</p><h3 class="reveal" style="margin-top:1.6em">{e(c['adhdH'])}</h3>{adhd}<p class="reveal"><a class="btn btn-ghost" href="{ea(c['adhdUrl'])}" target="_blank" rel="noopener">{e(c['adhdCta'])} ↗</a></p></div></section>
 {cta(lang, c['cta'], c['ctaP'])}"""
@@ -484,7 +486,7 @@ def build_workshops(lang):
 <section class="section" id="pick"><div class="wrap"><h2 class="reveal">{e(c['pickH'])}</h2><p class="muted reveal">{e(c['pickP'])}</p><div class="grid3">{pick}</div></div></section>
 <section class="section"><div class="wrap"><div class="card glow flag reveal"><div><p class="kicker">{e(c['flagK'])}</p><h2>⤴️ {e(c['flagH'])}</h2><p class="big">{e(c['flagP'])}</p><a class="btn" href="{path(lang,'unstuck')}">{e(c['flagCta'])} →</a></div></div><div class="card glow flag reveal" style="margin-top:34px"><div><p class="kicker">{e(c['newK'])}</p><h2>✨ {e(c['newH'])}</h2><p class="big">{e(c['newP'])}</p><a class="btn" href="{path(lang,'events')}">{e(c['newCta'])} →</a></div></div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['menuH'])}</h2><div class="grid3">{items}</div></div></section>
-<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['bespokeH'])}</h2><p class="big reveal">{e(c['bespoke'])}</p><p class="big reveal">{e(c['also']['d'])}</p><p class="big reveal">{e(c['bespoke2'])}</p></div><figure class="snap r2 reveal"><img src="/assets/workshop-google.jpg" width="1000" height="1250" loading="lazy" alt="Hayley with a room full of people building at a LEGO workshop"></figure></div></section>
+<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['bespokeH'])}</h2><p class="big reveal">{e(c['bespoke'])}</p><p class="big reveal">{e(c['also']['d'])}</p><p class="big reveal">{e(c['bespoke2'])}</p><p class="big reveal"><a class="more" href="{path(lang,'coaching')}#teams">{e(c['tcLink'])}</a></p></div><figure class="snap r2 reveal"><img src="/assets/workshop-google.jpg" width="1000" height="1250" loading="lazy" alt="Hayley with a room full of people building at a LEGO workshop"></figure></div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['toolsH'])}</h2><p class="muted reveal">{e(c['toolsP'])}</p><div class="cta-row"><a class="btn btn-ghost" href="{path(lang,'strengths')}">{e(L[lang]['nav']['strengths'])}</a><a class="btn btn-ghost" href="{path(lang,'improv')}">{e(L[lang]['nav']['improv'])}</a><a class="btn btn-ghost" href="{path(lang,'breathwork')}">{e(L[lang]['nav']['breathwork'])}</a><a class="btn btn-ghost" href="{path(lang,'enneagram')}">{e(L[lang]['nav']['enneagram'])}</a><a class="btn btn-ghost" href="{path(lang,'unstuck')}">{e(L[lang]['nav']['unstuck'])}</a></div></div></section>
 {cta(lang, c['cta'])}"""
     return body, None

@@ -1381,7 +1381,6 @@ p.big:has(.copy-id){display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px
 .nw{white-space:nowrap}
 .ph{display:inline-block}
 h1,h2,h3,.lead,figcaption,summary{text-wrap:balance}
-p,li,dd,blockquote{text-wrap:pretty}
 :lang(ja),:lang(zh-Hant){line-break:strict}
 .lead{max-width:44em}
 :lang(ja) :is(h1,h2,h3,p,li,dd,.lead),:lang(zh-Hant) :is(h1,h2,h3,p,li,dd,.lead){word-break:auto-phrase}
@@ -1470,3 +1469,102 @@ html.js .annc,html.js body.hero-landed .annc{display:block;animation:none}
 @keyframes pxBlink{0%,70%{opacity:1}71%,100%{opacity:.3}}
 @media(prefers-reduced-motion:reduce){.hero-hint .btn.cont::after{animation:none}}
 html.calm .hero-hint .btn.cont::after{animation:none}
+
+/* round 66: celebration is laid out once and revealed in order (cheer, second line, Continue last); no layout jumps */
+.hero-hint .msg .win-a.wait,.hero-hint .msg .win-b.wait{opacity:0;animation:none !important}
+.hero-hint .btn.cont.wait{visibility:hidden;opacity:0;animation:none !important;pointer-events:none}
+.hero-hint .btn.cont:not(.wait):not(:hover){animation:contIn .7s ease both,inviteBob 2.6s ease-in-out .7s infinite !important}
+@keyframes contIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-hint .btn.cont:not(.wait){animation:none !important}}
+html.calm .hero-hint .btn.cont:not(.wait){animation:none !important}
+.hero-hint .btn.cont[hidden]{display:none !important}
+
+/* round 67: faster Start reveal; Continue is exactly the same size as Start */
+.hero.start-pop .start{animation:startIn .9s cubic-bezier(.16,.6,.3,1) both,startFloat 6s ease-in-out .9s infinite !important}
+@media(prefers-reduced-motion:reduce){.hero.start-pop .start{animation:startPop .01s both !important}}
+@media(min-width:701px){.hero .btn.cont,.hero-hint .btn.cont{font-size:.8125rem !important;padding:10px 18px !important;--p:28px !important}}
+@media(max-width:700px){.hero .btn.cont,.hero-hint .btn.cont{font-size:.7rem !important;padding:10px 15px !important}}
+
+/* round 68: the celebration types out like the quote; untyped text keeps its space (no layout shift) */
+.hero-hint .msg .win-a,.hero-hint .msg .win-b{animation:none !important}
+.hero-hint .msg .tw-off{visibility:hidden}
+.hero-hint .msg .tw-c2{display:inline-block;width:0;height:1em;position:relative;vertical-align:baseline}
+.hero-hint .msg .tw-c2::after{content:"";position:absolute;left:2px;top:.12em;width:2px;height:1em;background:var(--gold,#f6c35d);animation:caret .8s steps(1) infinite}
+.sr-only{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* round 69: Start and Continue share exactly the same pixel triangle: same shape, size, blink and side (right) */
+.hero .btn.start .play-ic,.hero-hint .btn.cont::after{width:.85em !important;height:1em !important}
+.hero .btn.start .play-ic{order:2;margin:0 0 0 .7em !important;font-size:0 !important;vertical-align:baseline;background:currentColor !important;
+  clip-path:polygon(0 0,25% 0,25% 12.5%,50% 12.5%,50% 25%,75% 25%,75% 37.5%,100% 37.5%,100% 62.5%,75% 62.5%,75% 75%,50% 75%,50% 87.5%,25% 87.5%,25% 100%,0 100%) !important;
+  -webkit-clip-path:polygon(0 0,25% 0,25% 12.5%,50% 12.5%,50% 25%,75% 25%,75% 37.5%,100% 37.5%,100% 62.5%,75% 62.5%,75% 75%,50% 75%,50% 87.5%,25% 87.5%,25% 100%,0 100%) !important;
+  animation:pxBlink 1.1s steps(1,end) infinite !important;transform:none !important}
+@media(prefers-reduced-motion:reduce){.hero .btn.start .play-ic{animation:none !important}}
+html.calm .hero .btn.start .play-ic{animation:none !important}
+/* round 69b: size the shared triangle from the button's own font (glyph hidden by indent, not font-size:0) */
+.hero .btn.start .play-ic{font-size:inherit !important;line-height:1 !important;text-indent:200% !important;overflow:hidden !important;white-space:nowrap !important;display:inline-block !important;width:.85em !important;height:1em !important;flex:none !important}
+
+/* round 70: Start glows again; Continue arrives exactly like Start (soft blur-in, then gentle float + glow) */
+.hero.start-pop .start{animation:startIn .9s cubic-bezier(.16,.6,.3,1) both,startFloat 6s ease-in-out .9s infinite,startGlow 2.6s ease-in-out .9s infinite !important}
+.hero-hint .btn.cont:not(.wait):not(:hover){animation:startIn .9s cubic-bezier(.16,.6,.3,1) both,startFloat 6s ease-in-out .9s infinite,startGlow 2.6s ease-in-out .9s infinite !important}
+@media(prefers-reduced-motion:reduce){.hero.start-pop .start,.hero-hint .btn.cont:not(.wait):not(:hover){animation:startIn .01s both !important}}
+html.calm .hero.start-pop .start,html.calm .hero-hint .btn.cont:not(.wait):not(:hover){animation:none !important}
+
+/* round 71: small laptops / iPad landscape (901–1100px) use the same hamburger menu as phones, and the logo can never be squeezed */
+.site-header .brand{flex:none !important}
+.site-header .brand-logo{flex:none !important;width:auto !important;max-width:none !important}
+@media(min-width:901px) and (max-width:1160px){
+  .nav-toggle{display:block}
+  .nav{position:fixed;inset:68px 0 auto 0 !important;background:rgba(10,11,16,.97);flex-direction:column;align-items:stretch;padding:16px 24px 28px;border-bottom:1px solid var(--line);display:none;max-height:calc(100vh - 68px) !important;overflow:auto;z-index:200}
+  .nav.open{display:flex}
+  .dd-menu{position:static;display:block;border:0;box-shadow:none;background:none;padding:0 0 0 14px}
+  .dd-btn span{display:none}
+  .langs{align-self:flex-start;margin:8px 0}
+  .btn-small{text-align:center;margin:8px 0 0}
+  .nav>a,.dd-btn{font-size:1rem;padding:10px 8px}
+  .nav-top{order:99 !important;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px}
+  .nav-top .langs{order:0;margin:0;align-self:auto}
+  .nav .nav-head{order:-5 !important;gap:10px}
+  .nav .nav-logo{height:26px !important;flex:0 1 auto}
+  .nav .nav-talk{margin-left:auto;padding:8px 13px;white-space:nowrap;flex:0 0 auto}
+  .site-header{gap:10px}
+  .hdr-book{order:2;margin-left:auto !important;padding:9px 14px !important;font-size:.88rem !important}
+  .brand{order:1}.nav-toggle{order:3}
+  .lang-pop{z-index:400 !important}
+}
+
+/* round 72: nothing may push a phone page sideways; grid/flex cards are allowed to shrink to the screen */
+.step,.pkg,.event,.moon-card,.glance-row,.card,.brick,.quest-card{min-width:0;max-width:100%}
+.step>*,.pkg>*,.event>*,.moon-card>*,.glance-row>*,.card>*,.brick>*{min-width:0}
+@media(max-width:480px){
+  .step :is(h2,h3,p,span),.pkg :is(h2,h3,p,span),.event :is(h2,h3,p,span),.moon-card :is(h2,h3,p,span){overflow-wrap:anywhere}
+  .step .nw,.pkg .nw,.event .nw,.moon-card .nw{white-space:normal}
+}
+
+/* round 73: comfortable one-handed targets (44px) and calmer line endings */
+.site-header .brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.site-footer a,.nav a,.nav .dd-btn,.langs a,.langs button{min-height:44px;display:inline-flex;align-items:center}
+.site-footer li a{min-width:44px;justify-content:flex-start}
+button[data-calm],.a11y-bar button,.a11y button,[class*="calm"] button,button.calm-toggle,button.size-toggle{min-height:44px}
+.skip-intro{min-height:44px;display:inline-flex;align-items:center;font-size:.82rem !important;padding:0 12px}
+.news a,.newsband a,.news-strip a,[class*="news"]>a{min-height:44px;display:flex;align-items:center}
+h1,h2,h3,figcaption,summary{text-wrap:balance}
+:lang(en) .site-footer li{text-wrap:balance}
+:lang(ja) :is(h1,h2,h3,summary){word-break:auto-phrase}
+.a11y-btns button,.a11y button{min-height:44px;padding-top:0;padding-bottom:0}
+.annc-one{min-height:44px;display:flex;align-items:center}
+
+/* round 74: one-line "who it's for" under each service in the menu */
+.dd-sub{display:block;font-size:.74rem;font-weight:400;line-height:1.3;margin-top:2px;color:var(--dim,rgba(245,243,238,.6));letter-spacing:0}
+.dd-menu a:has(.dd-sub){padding-top:8px;padding-bottom:8px}
+.nav a:has(.dd-sub),.dd-menu a:has(.dd-sub){display:block !important;white-space:normal}
+.dd-menu a:has(.dd-sub){min-width:230px}
+.btn{text-wrap:balance}
+
+/* round 75: calmer endings on small screens */
+@media(max-width:340px){.nw{white-space:normal}}
+@media(max-width:430px){.foot-explore{grid-template-columns:1fr !important}}
+.ticks li{text-wrap:balance}
+
+/* round 76: menu links go back to one per row (round 73 had made them flow side by side); keep the 44px touch height */
+.nav .dd-menu a,.dd-menu a{display:block !important;width:auto;min-height:44px;box-sizing:border-box}
+.nav .dd-menu a.nav-dj{display:block !important}

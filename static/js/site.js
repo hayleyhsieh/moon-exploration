@@ -58,7 +58,7 @@
     if (ncl) ncl.addEventListener('click', function () { setNav(false, true); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && nav.classList.contains('open')) setNav(false, true); });
     nav.addEventListener('click', function (ev) { var a = ev.target.closest('a[href], .search-btn'); if (a) setNav(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 900 && nav.classList.contains('open')) setNav(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1160 && nav.classList.contains('open')) setNav(false); });
     /* swipe the drawer to the right to close it */
     var tx = 0, ty = 0;
     nav.addEventListener('touchstart', function (ev) { tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; }, { passive: true });
@@ -113,21 +113,51 @@
       impact(prints[0]);
       stepsEl.textContent = '';
       /* a short beat: let the first footprint land before the celebration appears */
+      /* everything is laid out at once (so nothing jumps), then revealed in order: cheer -> second line -> Continue last */
+      var win = hint.getAttribute('data-win'), m = win.match(/^([\s\S]*?)\n\s*\n([\s\S]+)$/) || win.match(/^([\s\S]*?[!\uFF01])\s*([\s\S]+)$/);
+      var showBtn = function () { contBtn.classList.remove('wait'); contBtn.focus({ preventScroll: true }); };
+      contBtn.hidden = false; contBtn.classList.add('wait');
+      var a, b; msg.textContent = '';
+      var calmNow = document.documentElement.classList.contains('calm'); try { calmNow = calmNow || window.localStorage.me_calm === '1'; } catch (er) {}
+      /* type a line into its slot: the untyped rest is invisible but keeps its space, so nothing moves or re-wraps */
+      var skipped = false, skipNow = function () { skipped = true; };
+      var pause = function (n) { return skipped ? 120 : n; };
+      var typeInto = function (el, text, total, done) {
+        var chars = Array.from(text), pos = 0;
+        var on = document.createElement('span'), caret = document.createElement('span'), off = document.createElement('span');
+        caret.className = 'tw-c2'; off.className = 'tw-off';
+        el.textContent = ''; el.appendChild(on); el.appendChild(caret); el.appendChild(off);
+        var per = /[\u3040-\u30ff\u3400-\u9fff]/.test(text) ? 110 : 55;
+        (function tick() {
+          pos = skipped ? chars.length : pos + 1;
+          on.textContent = chars.slice(0, pos).join(''); off.textContent = chars.slice(pos).join('');
+          if (pos < chars.length) setTimeout(tick, chars[pos - 1] === '\n' ? 400 : per);
+          else done(caret);
+        })();
+      };
+      if (m) {
+        a = document.createElement('span'); a.className = 'win-a wait'; a.textContent = m[1]; a.setAttribute('aria-hidden', 'true');
+        b = document.createElement('span'); b.className = 'win-b wait'; b.textContent = m[2]; b.setAttribute('aria-hidden', 'true');
+        var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = win.replace(/\s*\n\s*/g, ' ');
+        msg.appendChild(a); msg.appendChild(b); msg.appendChild(sr);
+      }
+      /* a short beat: let the first footprint land, then type the cheer, then the second line, and only then show Continue */
       setTimeout(function () {
-        var win = hint.getAttribute('data-win'), m = win.match(/^([\s\S]*?)\n\s*\n([\s\S]+)$/) || win.match(/^([\s\S]*?[!\uFF01])\s*([\s\S]+)$/);
-        if (!m) { msg.textContent = win; setTimeout(function () { contBtn.hidden = false; contBtn.focus({ preventScroll: true }); }, 2600); return; }
-        msg.textContent = '';
-        var a = document.createElement('span'); a.className = 'win-a'; a.textContent = m[1];
-        var b = document.createElement('span'); b.className = 'win-b'; b.textContent = m[2];
-        msg.appendChild(a);
-        /* a small pause after the cheer, then the second sentence fades in, then the button */
-        setTimeout(function () {
-          msg.appendChild(b);
-          setTimeout(function () { contBtn.hidden = false; contBtn.focus({ preventScroll: true }); }, 2600);
-        }, 1700);
-      }, 1300);
+        if (!m) { msg.textContent = win; setTimeout(showBtn, 2200); return; }
+        if (calmNow) { a.classList.remove('wait'); b.classList.remove('wait'); setTimeout(showBtn, 900); return; }
+        a.classList.remove('wait');
+        document.addEventListener('pointerdown', skipNow); document.addEventListener('keydown', skipNow);
+        typeInto(a, m[1], 0, function (c1) {
+          setTimeout(function () {
+            c1.parentNode && c1.parentNode.removeChild(c1); b.classList.remove('wait');
+            typeInto(b, m[2], 0, function (c2) { setTimeout(function () { c2.parentNode && c2.parentNode.removeChild(c2); document.removeEventListener('pointerdown', skipNow); document.removeEventListener('keydown', skipNow); showBtn(); }, pause(700)); });
+          }, pause(1000));
+        });
+      }, 800);
+      var going = false;
       contBtn.addEventListener('click', function () {
-        contBtn.hidden = true; msg.textContent = '';
+        if (going) return; going = true;
+        contBtn.hidden = true; contBtn.classList.add('wait'); msg.textContent = '';
         var i = 1;
         (function step() {
           if (i < N) {
@@ -152,7 +182,7 @@
       q.textContent = ''; q.appendChild(caret); hero.classList.add('typing');
       var pos = 0;
       /* same total typing time in every language: Chinese/Japanese characters carry more meaning each, so they type slower per character */
-      var perChar = Math.max(45, Math.round(3200 / full.replace(/\n/g, '').length));
+      var perChar = Math.max(32, Math.round(2200 / full.replace(/\n/g, '').length));
       function tick() {
         if (hero.classList.contains('landed')) return;
         pos++;
@@ -165,11 +195,11 @@
           hero.classList.remove('typing');
           /* a beat after "a giant leap", the signature fades in, then the button follows */
           hero.classList.add('start-wait');
-          if (by) setTimeout(function () { by.classList.add('by-in'); q.appendChild(by); }, 800);
-          setTimeout(function () { hero.classList.remove('start-wait'); hero.classList.add('start-pop'); }, 1900);
+          if (by) setTimeout(function () { by.classList.add('by-in'); q.appendChild(by); }, 350);
+          setTimeout(function () { hero.classList.remove('start-wait'); hero.classList.add('start-pop'); }, 900);
         }
       }
-      setTimeout(tick, 600);
+      setTimeout(tick, 300);
     })();
     var skip = hero.querySelector('.skip-intro');
     if (skip) skip.addEventListener('click', function () { showAll(); });

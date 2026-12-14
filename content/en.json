@@ -12,7 +12,7 @@
     "story": "My story",
     "services": "My services",
     "coaching": "Coaching",
-    "workshops": "Teams & Workshops",
+    "workshops": "Workshops",
     "consulting": "Consulting",
     "events": "Events & News",
     "faq": "FAQ",
@@ -24,7 +24,7 @@
     "enneagram": "Enneagram",
     "unstuck": "Get Unstuck",
     "more": "Learn more",
-    "coachingK": "Coaching (1:1 or 1:2)",
+    "coachingK": "Coaching (1:1, 1:2 or 1:many)",
     "tools": "LEGO® · CliftonStrengths · Enneagram · Improv · Breathwork & Sound",
     "speaking": "Speaking",
     "lego": "LEGO® Serious Play® & Coaching",
@@ -49,7 +49,13 @@
       "Standard",
       "Large",
       "Extra large"
-    ]
+    ],
+    "sub": {
+      "coaching": "Individuals, couples & teams",
+      "workshops": "Hands-on sessions for teams & groups",
+      "consulting": "Strategy for what’s next",
+      "speaking": "Talks & keynotes"
+    }
   },
   "pages": {
     "home": {
@@ -129,7 +135,7 @@
     "skip": "Skip intro",
     "step": "Take a step",
     "h1": "Your Moon. <em>Your Next Move.</em>",
-    "sub": "I’m Hayley, a former Google, BCG and Sony strategist turned executive coach and business consultant. I use strategy and play to help ambitious people, teams and businesses find the move that really matters.",
+    "sub": "I’m Hayley. After 18+ years at Sony, BCG and Google, I’m now a people development coach and business consultant. I use strategy and play to help ambitious people, teams and businesses find the move that really matters.",
     "cta1": "Book a free Exploration Call",
     "cta2": "See my services",
     "moons": "steps taken",
@@ -452,7 +458,7 @@
   },
   "coaching": {
     "h1": "Get unstuck. Move forward. Grow.",
-    "lead": "1:1 coaching for people navigating career, leadership, change and their next chapter. I specialize in helping high performers find clarity. You know yourself best.\n\nMy role is to help you declutter your thoughts, like Marie Kondo for your mind, so you can uncover the answers already inside you. I use creative tools backed by neuroscience, from LEGO® building and improv role-play to breathwork and sound, to help you navigate your internal map.",
+    "lead": "Coaching for people navigating career, leadership, change and their next chapter, one-on-one, as a couple or as a team. I specialize in helping high performers find clarity. You know yourself best.\n\nMy role is to help you declutter your thoughts, like Marie Kondo for your mind, so you can uncover the answers already inside you. I use creative tools backed by neuroscience, from LEGO® building and improv role-play to breathwork and sound, to help you navigate your internal map.",
     "isH": "How do I know I need coaching?",
     "is": [
       "I want something different, but I don’t know what that is.",
@@ -614,10 +620,22 @@
     "moreThemes": "More themes we can explore",
     "whatIsH": "What is coaching?",
     "whatIsP": "Coaching is a thinking partnership. Together we turn what is already in your head into clear next steps. You know yourself best. I ask powerful questions that work like a mirror, so you can notice your emotions and, sometimes, your blind spots.",
-    "whatIsNot": "Not advice. Not a formula. A space to think differently and move."
+    "whatIsNot": "Not advice. Not a formula. A space to think differently and move.",
+    "teamK": "Coaching (1:many)",
+    "teamH": "Coaching for teams",
+    "teamP": "Ongoing coaching for a team working on a specific topic or challenge. I use ORSC®, a coaching approach for relationship systems, so we look at how the team works together, not only at individuals. Typical topics:",
+    "teamPk": [
+      "Acting on engagement-survey or employee-feedback results",
+      "Rebuilding trust and communication after change or a reorganization",
+      "Helping a new or fast-growing team agree on how they work together",
+      "Working through conflict, workload and unspoken tension",
+      "Leading through uncertainty, together"
+    ],
+    "teamCta": "Book a free call to talk about your team",
+    "teamSee": "Prefer a hands-on group session? See workshops →"
   },
   "workshops": {
-    "h1": "Workshops & team coaching",
+    "h1": "Workshops for teams and groups",
     "lead": "Highly hands-on, experiential sessions that drive innovation and lasting change. Using LEGO® Serious Play®, CliftonStrengths®, breathwork and sound, I help teams build dynamic capabilities and get past small talk. From a simple team-bonding session to a strategic offsite, every program is customized, in English, Japanese or Mandarin, in person, virtual or hybrid.",
     "menuH": "Signature workshop menu",
     "items": [
@@ -740,7 +758,8 @@
         "out": "A reset for the nervous system and a clearer head.",
         "when": "Heavy seasons, after a hard quarter, wellbeing weeks"
       }
-    ]
+    ],
+    "tcLink": "Want to go deeper on a specific team challenge over time? That’s team coaching →"
   },
   "consulting": {
     "h1": "Strategy for what’s next. With a “No BS” policy.",
