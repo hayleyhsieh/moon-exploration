@@ -190,7 +190,7 @@ def head(lang, slug, extra_ld=None):
 <meta name="theme-color" content="#0a0b10">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Moon Exploration">
 <meta property="og:title" content="{ea(pg['title'])}"><meta property="og:description" content="{ea(pg['desc'])}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/assets/og.jpg"><meta property="og:locale" content="{c['locale']}">{ogl}
+<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/assets/og-v2.jpg"><meta property="og:locale" content="{c['locale']}">{ogl}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -877,6 +877,8 @@ def main():
             urls.append(f"<url><loc>{BASE}{path(lang, slug)}</loc><lastmod>{TODAY}</lastmod>{alts}</url>")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(urls) + "</urlset>")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
+    # 301 redirects from the old Canva-site addresses that Google had indexed (Cloudflare Workers static assets reads _redirects)
+    write("_redirects", "# Old Canva site -> new site. Seen in Google Search Console: /chinese.\n/chinese /zh-hant/ 301\n/chinese/ /zh-hant/ 301\n")
     write("robots.txt", "# AI and search crawlers are welcome. Please cite Moon Exploration / hayleyhsieh.com.\nUser-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {BASE}/sitemap.xml\n")
     en = L["en"]
     llms = f"""# Moon Exploration (Hayley Hsieh)
