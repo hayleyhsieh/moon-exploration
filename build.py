@@ -229,7 +229,7 @@ def header(lang, slug):
 <div class="lang-m"><button class="lang-btn" type="button" aria-expanded="false" aria-label="{ea(c['footer']['langs'])}" title="{ea(c['footer']['langs'])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.6 4.2 5.8 4.2 9.5s-1.4 6.9-4.2 9.5c-2.8-2.6-4.2-5.8-4.2-9.5S9.2 5.1 12 2.5z"/></svg></button><div class="lang-pop" role="group" aria-label="{ea(c['footer']['langs'])}" hidden>{langs_full}</div></div>
 <button class="nav-toggle" aria-expanded="false" aria-controls="nav"><span class="sr-only">{e(n['menu'])}</span><span class="bars"></span></button>
 <nav id="nav" class="nav" aria-label="Main">
-<div class="nav-head"><img class="nav-logo" src="/assets/logo-wide.png" alt="" height="34"><a class="nav-talk" href="{SITE['booking']}" target="_blank" rel="noopener" aria-label="{ea(n['book'])}">{e(n.get('bookShort', n['book']))}</a><button type="button" class="nav-close" aria-label="{ea(n['close'])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="nav-head"><a class="nav-home" href="{p('')}" aria-label="Moon Exploration"><img class="nav-logo" src="/assets/logo-wide.png" alt="" height="34"></a><a class="nav-talk" href="{SITE['booking']}" target="_blank" rel="noopener" aria-label="{ea(n['book'])}">{e(n.get('bookShort', n['book']))}</a><button type="button" class="nav-close" aria-label="{ea(n['close'])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 {g_story}
 {g_work}
 {g_tools}
@@ -377,8 +377,8 @@ def build_home(lang):
         _sep = {"en": " and ", "zh-hant": "與", "ja": "と"}[lang]
         _cl = (", ".join(_cities[:-1]) + _sep + _cities[-1]) if len(_cities) > 1 else _cities[0]
         annc = f'<div class="annc"><div class="wrap"><a class="annc-one" href="{path(lang, "events")}"><span class="ao-k">{e(c["next"]["new"])}</span><span class="ao-t"><span class="ao-l">{e(c["next"]["join"].format(c=_cl))}</span><span class="ao-s">{e(c["next"]["joinShort"].format(c=_cl.replace(" and ", " & ")))}</span></span><span class="ao-go"><span class="ao-more">{e(c["next"]["more"])} </span>→</span></a></div></div>'
-    body = f"""{annc}
-{hero}
+    body = f"""{hero}
+{annc}
 <section class="section iam" id="iam"><div class="wrap split"><div class="iam-left"><figure class="snap r1 reveal"><img src="/assets/hayley.jpg" width="900" height="1125" alt="{ea(c['meet']['alt'])}"></figure><div class="namecard reveal"><p class="nc-name">{e(c['iam']['k'].split(' /')[0])}</p><p class="nc-native">{e(c['iam']['k'].split(' /',1)[1].strip() if ' /' in c['iam']['k'] else '')}</p><p class="nc-title">{'<span class="nc-sep"> · </span>'.join(f'<span class="nc-t">{e(x)}</span>' for x in c['iam']['t'].split(' · '))}</p></div></div><div><h2 class="reveal">{e(c['intro']['h2'])}</h2>{''.join(f'<p class="big reveal">{e(x)}</p>' for x in c['intro']['p'].split(chr(10)*2))}<ul class="pills reveal">{creds}</ul><div class="badges reveal"><img src="/assets/badge-acc.png" width="100" height="100" alt="{ea(c['iam']['alt1'])}" loading="lazy"><img src="/assets/badge-gallup.png" width="100" height="100" alt="{ea(c['iam']['alt2'])}" loading="lazy"></div><p class="reveal"><a class="btn btn-ghost" href="{p('story')}">{e(c['iam']['more'])} →</a></p></div></div></section>
 {glance}
 <section class="section" id="quest"><div class="wrap"><h2 class="reveal">{e(c['quest']['h2'])}</h2><div class="grid3">{quest}</div></div></section>
@@ -479,7 +479,9 @@ def build_workshops(lang):
     for it in c["items"]:
         li = f'<ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in it["l"])}</ul>' if it.get("l") else ""
         items += f'<article class="card tilt reveal"><h3 class="ws-t"><span class="ic" aria-hidden="true">{it["e"]}</span> {e(it["t"])}</h3><p class="meta">{e(it["m"])}</p><p>{e(it["d"])}</p>{li}</article>'
+    pick = "".join(f'<article class="card tilt reveal pick"><h3 class="ws-t"><span class="ic" aria-hidden="true">{p["e"]}</span> {e(p["t"])}</h3><p class="meta">{e(p["sub"])}</p><dl class="pick-dl"><dt>{e(c["pickWho"])}</dt><dd>{e(p["who"])}</dd><dt>{e(c["pickOut"])}</dt><dd>{e(p["out"])}</dd><dt>{e(c["pickWhen"])}</dt><dd>{e(p["when"])}</dd></dl></article>' for p in c["pick"])
     body = f"""{page_hero(c['h1'], c['lead'], L[lang]['nav']['workshops'])}
+<section class="section" id="pick"><div class="wrap"><h2 class="reveal">{e(c['pickH'])}</h2><p class="muted reveal">{e(c['pickP'])}</p><div class="grid3">{pick}</div></div></section>
 <section class="section"><div class="wrap"><div class="card glow flag reveal"><div><p class="kicker">{e(c['flagK'])}</p><h2>⤴️ {e(c['flagH'])}</h2><p class="big">{e(c['flagP'])}</p><a class="btn" href="{path(lang,'unstuck')}">{e(c['flagCta'])} →</a></div></div><div class="card glow flag reveal" style="margin-top:34px"><div><p class="kicker">{e(c['newK'])}</p><h2>✨ {e(c['newH'])}</h2><p class="big">{e(c['newP'])}</p><a class="btn" href="{path(lang,'events')}">{e(c['newCta'])} →</a></div></div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['menuH'])}</h2><div class="grid3">{items}</div></div></section>
 <section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['bespokeH'])}</h2><p class="big reveal">{e(c['bespoke'])}</p><p class="big reveal">{e(c['also']['d'])}</p><p class="big reveal">{e(c['bespoke2'])}</p></div><figure class="snap r2 reveal"><img src="/assets/workshop-google.jpg" width="1000" height="1250" loading="lazy" alt="Hayley with a room full of people building at a LEGO workshop"></figure></div></section>

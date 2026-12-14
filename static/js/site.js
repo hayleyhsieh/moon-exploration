@@ -87,16 +87,34 @@
       setTimeout(function () { hero.classList.add('landed'); document.body.classList.add('hero-landed'); hero.classList.remove('fading', 'walking'); }, 520);
     };
     var showAll = function () { prints.forEach(function (p) { p.classList.add('on'); }); hero.classList.add('landed'); document.body.classList.add('hero-landed'); };
+    /* the first step: a soft thud, a dust ring and a few moon-dust sparks, so it feels like a big moment (skipped for reduced motion / calm mode) */
+    var impact = function (print) {
+      var art = print.parentNode, calmOn = document.documentElement.classList.contains('calm');
+      if (reduce || calmOn || !art) return;
+      var ar = art.getBoundingClientRect(), pr = print.getBoundingClientRect();
+      var fx = document.createElement('span'); fx.className = 'impact'; fx.setAttribute('aria-hidden', 'true');
+      fx.style.left = (pr.left - ar.left + pr.width / 2) + 'px'; fx.style.top = (pr.top - ar.top + pr.height / 2) + 'px';
+      var ring = document.createElement('i'); ring.className = 'ring'; fx.appendChild(ring);
+      for (var k = 0; k < 9; k++) {
+        var d = document.createElement('i'); d.className = 'dust';
+        var ang = (k / 9) * Math.PI * 2 + Math.random() * .5, dist = 38 + Math.random() * 34;
+        d.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(ang) * dist * .6 - 8) + 'px');
+        fx.appendChild(d);
+      }
+      art.appendChild(fx); art.classList.add('thud'); hero.classList.add('flash');
+      setTimeout(function () { art.classList.remove('thud'); hero.classList.remove('flash'); if (fx.parentNode) fx.parentNode.removeChild(fx); }, 1800);
+    };
     var hint = hero.querySelector('.hero-hint'), msg = hint.querySelector('.msg'), stepsEl = hint.querySelector('.steps'), contBtn = hint.querySelector('.cont');
     var go = function () {
       if (hero.classList.contains('walking')) return;
       hero.classList.add('walking');
       /* step one happens at once, then we pause to celebrate; the visitor decides when to go on */
       prints[0].classList.add('on');
+      impact(prints[0]);
       stepsEl.textContent = '';
       /* a short beat: let the first footprint land before the celebration appears */
       setTimeout(function () {
-        var win = hint.getAttribute('data-win'), m = win.match(/^([\s\S]*?[!\uFF01])\s*([\s\S]+)$/);
+        var win = hint.getAttribute('data-win'), m = win.match(/^([\s\S]*?)\n\s*\n([\s\S]+)$/) || win.match(/^([\s\S]*?[!\uFF01])\s*([\s\S]+)$/);
         if (!m) { msg.textContent = win; setTimeout(function () { contBtn.hidden = false; contBtn.focus({ preventScroll: true }); }, 2600); return; }
         msg.textContent = '';
         var a = document.createElement('span'); a.className = 'win-a'; a.textContent = m[1];

@@ -135,10 +135,10 @@
     "moons": "steps taken",
     "start": "Start exploring",
     "skipTo": "Skip intro",
-    "win": "🎉 Congrats, you’re on the Moon! The first step is the hardest one, and you just took it.",
+    "win": "Congratulations,\nyou are on the Moon! 🥳\n\nThe first step is the hardest one,\nand you just took it.",
     "go": "Here we go…",
     "more": "and more!",
-    "cont": "Continue →",
+    "cont": "Continue",
     "stepN": "Step {n}",
     "by": "~ Hayley Hsieh ~",
     "what": "Executive coaching · Workshops · Strategy"
@@ -685,7 +685,62 @@
     "toolsH": "The tools behind the work",
     "toolsP": "Every session draws from my toolkit. Go deeper on any of them:",
     "newK": "New workshop",
-    "bespoke2": "Not sure what’s best for your team? Let’s chat. Just like LEGO®, everything is customizable."
+    "bespoke2": "Not sure what’s best for your team? Let’s chat. Just like LEGO®, everything is customizable.",
+    "pickH": "Pick by what you need",
+    "pickP": "Each session starts from an outcome. The tools (LEGO®, improv, breathwork, singing bowls, strengths) sit underneath. Details and formats are in the menu below.",
+    "pickWho": "Good for",
+    "pickOut": "What it means",
+    "pickWhen": "Best when",
+    "pick": [
+      {
+        "e": "🌙",
+        "t": "Build your Year",
+        "sub": "Meet the New You",
+        "who": "ERGs, open sessions, New Year kickoffs",
+        "out": "People look back, let go and set a clear direction for the year ahead.",
+        "when": "January or February, or any reset moment"
+      },
+      {
+        "e": "🧭",
+        "t": "Build your Team Vision",
+        "sub": "LEGO® Serious Play®",
+        "who": "Leadership teams, offsites, reorganisations",
+        "out": "A shared picture of priorities and direction that everyone helped build.",
+        "when": "Planning season, a new team, a change of direction"
+      },
+      {
+        "e": "🧱",
+        "t": "Build Communication & Trust",
+        "sub": "LEGO® Boss",
+        "who": "Teams that need to work better together",
+        "out": "Clearer instructions, better listening, more trust.",
+        "when": "A new team, cross-team projects, remote-to-office shifts"
+      },
+      {
+        "e": "💪",
+        "t": "Build on your Strengths",
+        "sub": "CliftonStrengths® · Enneagram",
+        "who": "Teams, new managers, onboarding",
+        "out": "A shared language for how each person contributes and works under pressure.",
+        "when": "Onboarding, team building, leadership programmes"
+      },
+      {
+        "e": "🎤",
+        "t": "Build your Voice",
+        "sub": "Communication Bootcamp",
+        "who": "Sales, client-facing and presenting teams",
+        "out": "Presence and confidence, and less fear of being judged.",
+        "when": "Before a launch, pitch season or big presentations"
+      },
+      {
+        "e": "🌿",
+        "t": "Build your Calm",
+        "sub": "The Un-Think Lab · Breathwork & singing bowls",
+        "who": "Teams under stress, burnout prevention",
+        "out": "A reset for the nervous system and a clearer head.",
+        "when": "Heavy seasons, after a hard quarter, wellbeing weeks"
+      }
+    ]
   },
   "consulting": {
     "h1": "Strategy for what’s next. With a “No BS” policy.",
