@@ -599,7 +599,8 @@
       "Practice talking about hard topics with care",
       "Build habits that keep your connection strong"
     ],
-    "coupleCta": "Book a free call to see if it fits",
+    "coupleCta": "Book a free call for two",
+    "trackCta": "Book a free call",
     "coupleAlt": "Hayley holding two LEGO® figures at LEGOLAND",
     "adhdH": "Why I trained in ADHD and neurodivergence",
     "adhd": [
@@ -631,7 +632,7 @@
       "Working through conflict, workload and unspoken tension",
       "Leading through uncertainty, together"
     ],
-    "teamCta": "Book a free call to talk about your team",
+    "teamCta": "Book a free team call",
     "teamSee": "Prefer a hands-on group session? See workshops →"
   },
   "workshops": {
