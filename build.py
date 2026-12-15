@@ -444,6 +444,40 @@ def build_story(lang):
     return body, None
 
 
+def _lego_head(x, face, fill="#f8da8d"):
+    st = 'stroke="#1d2030" stroke-width="3" stroke-linejoin="round"'
+    ln = 'fill="none" stroke="#1d2030" stroke-width="3" stroke-linecap="round"'
+    eyes = '<circle cx="18.5" cy="29" r="2.5" fill="#1d2030"/><circle cx="33.5" cy="29" r="2.5" fill="#1d2030"/>'
+    faces = {
+        "smile": eyes + f'<path d="M15.8 37.5q10.2 12 20.4 0" {ln}/>',
+        "wink": '<circle cx="18.5" cy="29" r="2.5" fill="#1d2030"/>' + f'<path d="M29.6 29.4q3.9-4 7.8 0" {ln}/><path d="M15.8 37.5q10.2 12 20.4 0" {ln}/>',
+        "grin": eyes + '<path d="M15.5 36.5h21q-1.5 10-10.5 10t-10.5-10z" fill="#1d2030"/>',
+    }
+    return (f'<g transform="translate({x} 0)"><rect x="16.5" y="4" width="19" height="9" rx="2.5" fill="{fill}" {st}/>'
+            f'<rect x="3" y="12" width="46" height="44" rx="11" fill="{fill}" {st}/>{faces[face]}</g>')
+
+
+def _who_svg(*heads):
+    w = 52 + 64 * (len(heads) - 1) + 4
+    return (f'<svg class="who-ic" viewBox="0 0 {w} 62" width="{w}" height="62" aria-hidden="true">'
+            + "".join(_lego_head(2 + 64 * i, f) for i, (f, c) in enumerate(heads)) + '</svg>')
+
+
+GOLD, BLUE, PEACH, GREEN, CREAM = "#f8da8d", "#b6daf5", "#f7cdb1", "#bfe4c7", "#fffaf0"
+WHO_CARDS = [
+    ("individuals", "#b6daf5", _who_svg(("smile", GOLD)), "whoTag1", "whoT1", "whoD1"),
+    ("couples", "#f7cdb1", _who_svg(("smile", GOLD), ("wink", CREAM)), "whoTag2", "whoT2", "whoD2"),
+    ("teams", "#bfe4c7", _who_svg(("smile", GOLD), ("grin", CREAM), ("wink", PEACH)), "whoTag3", "whoT3", "whoD3"),
+]
+
+
+def _lead(t):
+    m = re.match(r"^(.+?[.。])(\s*)(.*)$", t, re.S)
+    if not m:
+        return e(t)
+    return f"<strong>{e(m.group(1))}</strong>" + (" " + e(m.group(3)) if m.group(3) else "")
+
+
 def build_coaching(lang):
     c = L[lang]["coaching"]
     isl = "".join(f"<li>{e(x)}</li>" for x in c["is"])
@@ -458,19 +492,21 @@ def build_coaching(lang):
         return f'<div class="brick reveal">{t}<p>{e(h[1])}</p></div>'
     _hs = [_hay(i, h) for i, h in enumerate(c["hay"])]
     hay = f'<div class="bricks b3">{"".join(_hs[:6])}</div><h3 class="themes-h reveal">{e(c["moreThemes"])}</h3><div class="bricks b3">{"".join(_hs[6:])}</div>'
-    what = "".join(f'<div class="card vs reveal{" first-card" if i == 0 else ""}">{(f'<span class="vs-badge">{e(c["whatBadge"])}</span>' if i == 0 else "")}<h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(c["what"]))
+    what = "".join(f'<div class="card vs reveal{" first-card" if i == 0 else ""}">{(f'<span class="vs-badge">{e(c["whatBadge"])}</span>' if i == 0 else "")}<h3>{e(a)}</h3><p>{_lead(b)}</p></div>' for i, (a, b) in enumerate(c["what"]))
     cpk = "".join(f"<li>{e(x)}</li>" for x in c["couplePk"])
     adhd = "".join(f'<p class="big reveal">{e(x)}</p>' for x in c["adhd"])
     lst = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
     body = f"""{page_hero(c['h1'], c['lead'], L[lang]['nav']['coachingK'])}
-<section class="section"><div class="wrap split"><figure class="snap r1 reveal"><img src="/assets/what-is-coaching.jpg" width="772" height="796" loading="lazy" alt="What is coaching? Two LEGO figures: You, and Also you"></figure><div><h2 class="reveal">{e(c['whatIsH'])}</h2><p class="big reveal">{e(c['whatIsP'])}</p><p class="big reveal"><strong>{e(c['whatIsNot'])}</strong></p></div></div></section>
-<section class="section"><div class="wrap"><h2 class="reveal">{e(c['whatH'])}</h2><div class="grid3 vsgrid">{what}</div></div></section>
-<section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['isH'])}</h2><ul class="ticks big-list reveal">{isl}</ul><p class="big reveal">{e(c['isClose'])}</p></div></section>
-<section class="section"><div class="wrap"><p class="kicker reveal">{e(c['tracksK'])}</p><h2 class="reveal">{e(c['tracksH'])}</h2><p class="muted reveal">{e(c['tracksP'])}</p><div class="grid2">{tracks}</div></div></section>
+<nav class="jump jump2" aria-label="{ea(c['jumpAria'])}"><div class="jrow j-main">{"".join(f'<a href="#{i}">{e(c[k])}</a>' for i, k in [("what-is","jWhat"),("need","jNeed")])}</div><div class="jrow j-sub">{"".join(f'<a href="#{i}">{e(c[k])}</a>' for i, k in [("who","jWho"),("hayley","jHay"),("neurodivergent","jNd")])}</div></nav>
+<section class="section" id="what-is"><div class="wrap split"><figure class="snap r1 reveal"><img src="/assets/what-is-coaching.jpg" width="772" height="796" loading="lazy" alt="What is coaching? Two LEGO figures: You, and Also you"></figure><div><h2 class="reveal">{e(c['whatIsH'])}</h2><p class="big reveal">{e(c['whatIsP'])}</p><p class="big reveal"><strong>{e(c['whatIsNot'])}</strong></p></div></div></section>
+<section class="section" id="vs"><div class="wrap"><h2 class="reveal">{e(c['whatH'])}</h2><div class="grid3 vsgrid">{what}</div></div></section>
+<section class="section" id="need"><div class="wrap narrow"><h2 class="reveal">{e(c['isH'])}</h2><ul class="ticks big-list reveal">{isl}</ul><p class="big reveal">{e(c['isClose'])}</p></div></section>
+<section class="section" id="who"><div class="wrap"><h2 class="reveal">{e(c['umbH'])}</h2><p class="muted reveal">{e(c['umbP'])}</p><div class="who-grid">{"".join(f'<a class="who-card reveal" href="#{tid}" style="--b:{col}"><span class="who-head">{ic}<span class="who-hd"><span class="who-tag">{e(c[kt])}</span><span class="who-t">{e(c[kh])}</span></span></span><span class="who-d">{e(c[kd]).replace("One-on-one","One\u2011on\u2011one")}</span><span class="who-go">{e(c["umbGo"])} ↓</span></a>' for tid, col, ic, kt, kh, kd in WHO_CARDS)}</div></div></section>
+<section class="section" id="individuals"><div class="wrap"><p class="kicker reveal">{e(c['tracksK'])}</p><h2 class="reveal">{e(c['tracksH'])}</h2><p class="muted reveal">{e(c['tracksP'])}</p><div class="grid2">{tracks}</div></div></section>
 <section class="section" id="couples"><div class="wrap narrow"><div><p class="kicker reveal">{e(c['coupleK'])}</p><h2 class="reveal">{e(c['coupleH'])}</h2><p class="big reveal">{e(c['coupleP'])}</p><ul class="ticks reveal">{cpk}</ul></div></div></section>
 <section class="section" id="teams"><div class="wrap narrow"><div><p class="kicker reveal">{e(c['teamK'])}</p><h2 class="reveal">{e(c['teamH'])}</h2><p class="big reveal">{e(c['teamP'])}</p><ul class="ticks reveal">{lst(c['teamPk'])}</ul><p class="reveal"><a class="more" href="{path(lang,'workshops')}">{e(c['teamSee'])}</a></p></div></div></section>
-<section class="section"><div class="wrap"><h2 class="reveal">{e(c['hayH'])}</h2><p class="muted reveal">{e(c['hayS'])}</p>{hay}</div></section>
-<section class="section" id="neurodivergent"><div class="wrap narrow"><h2 class="reveal">{e(c['ndH'])}</h2><p class="big reveal">{e(c['ndP'])}</p><h3 class="reveal" style="margin-top:1.6em">{e(c['adhdH'])}</h3>{adhd}<p class="reveal"><a class="btn btn-ghost" href="{ea(c['adhdUrl'])}" target="_blank" rel="noopener">{e(c['adhdCta'])} ↗</a></p></div></section>
+<section class="section" id="hayley"><div class="wrap"><h2 class="reveal">{e(c['hayH'])}</h2><p class="muted reveal">{e(c['hayS'])}</p>{hay}</div></section>
+<section class="section" id="neurodivergent"><div class="wrap split nd-split"><figure class="snap r1 reveal nd-photo"><img src="/assets/adhd-addca.jpg" width="1100" height="1467" loading="lazy" alt="{ea(c['ndPhotoAlt'])}"><figcaption>{e(c['ndPhotoCap'])}</figcaption></figure><div><h2 class="reveal">{e(c['ndH'])}</h2><p class="big reveal">{e(c['ndP'])}</p><h3 class="reveal" style="margin-top:1.6em">{e(c['adhdH'])}</h3>{adhd}<p class="reveal"><a class="btn btn-ghost" href="{ea(c['adhdUrl'])}" target="_blank" rel="noopener">{e(c['adhdCta'])} ↗</a></p></div></div></section>
 {cta(lang, c['cta'], c['ctaP'])}"""
     return body, None
 
@@ -487,7 +523,7 @@ def build_workshops(lang):
 <section class="section"><div class="wrap"><div class="card glow flag reveal"><div><p class="kicker">{e(c['flagK'])}</p><h2>⤴️ {e(c['flagH'])}</h2><p class="big">{e(c['flagP'])}</p><a class="btn" href="{path(lang,'unstuck')}">{e(c['flagCta'])} →</a></div></div><div class="card glow flag reveal" style="margin-top:34px"><div><p class="kicker">{e(c['newK'])}</p><h2>✨ {e(c['newH'])}</h2><p class="big">{e(c['newP'])}</p><a class="btn" href="{path(lang,'events')}">{e(c['newCta'])} →</a></div></div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['menuH'])}</h2><div class="grid3">{items}</div></div></section>
 <section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['bespokeH'])}</h2><p class="big reveal">{e(c['bespoke'])}</p><p class="big reveal">{e(c['also']['d'])}</p><p class="big reveal">{e(c['bespoke2'])}</p><p class="big reveal"><a class="more" href="{path(lang,'coaching')}#teams">{e(c['tcLink'])}</a></p></div><figure class="snap r2 reveal"><img src="/assets/workshop-google.jpg" width="1000" height="1250" loading="lazy" alt="Hayley with a room full of people building at a LEGO workshop"></figure></div></section>
-<section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['toolsH'])}</h2><p class="muted reveal">{e(c['toolsP'])}</p><div class="cta-row"><a class="btn btn-ghost" href="{path(lang,'strengths')}">{e(L[lang]['nav']['strengths'])}</a><a class="btn btn-ghost" href="{path(lang,'improv')}">{e(L[lang]['nav']['improv'])}</a><a class="btn btn-ghost" href="{path(lang,'breathwork')}">{e(L[lang]['nav']['breathwork'])}</a><a class="btn btn-ghost" href="{path(lang,'enneagram')}">{e(L[lang]['nav']['enneagram'])}</a><a class="btn btn-ghost" href="{path(lang,'unstuck')}">{e(L[lang]['nav']['unstuck'])}</a></div></div></section>
+<section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['toolsH'])}</h2><p class="muted reveal">{e(c['toolsP'])}</p><div class="tools-grid reveal"><a class="tool-tile t1" href="{path(lang,'lego')}">{e(c['toolsLsp'])}</a><a class="tool-tile t2" href="{path(lang,'strengths')}">{e(L[lang]['nav']['strengths']).replace('CliftonStrengths','Clifton\u00adStrengths')}</a><a class="tool-tile t3" href="{path(lang,'enneagram')}">{e(L[lang]['nav']['enneagram'])}</a><a class="tool-tile t4" href="{path(lang,'improv')}">{e(L[lang]['nav']['improv'])}</a><a class="tool-tile t5" href="{path(lang,'breathwork')}">{e(L[lang]['nav']['breathwork'])}</a><a class="tool-tile t6" href="{path(lang,'unstuck')}">{e(' '.join(L[lang]['nav']['unstuck'].split(' ')[:2]))}</a></div></div></section>
 {cta(lang, c['cta'])}"""
     return body, None
 
@@ -647,6 +683,9 @@ def build_speaking(lang):
     return body, ld
 
 
+YT_VIDEOS = [("EIPTOuD50f8", "watchCap1"), ("qulZu-QTcJM", "watchCap2")]  # second id: LET'S GO vs. LET GO (to fill)
+
+
 def build_lego(lang):
     c = L[lang]["lego"]
     ben = "".join(f'<div class="card reveal"><h3>{e(a)}</h3><p>{e(d)}</p></div>' for a, d in c["ben"])
@@ -657,12 +696,12 @@ def build_lego(lang):
     madeg = "".join(f'<figure class="snap r{(i+1)%3} reveal"><img src="/assets/{f}" width="{w}" height="{h}" loading="lazy" alt="{ea(c["madeAlt"][i])}"></figure>' for i, (f, w, h) in enumerate(made))
     body = f"""{page_hero(c['h1'], c['lead'], L[lang]['nav']['lego'])}
 <section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['whatH'])}</h2><p class="big reveal">{e(c['whatP'])}</p></div><figure class="snap r2 reveal"><img src="/assets/lego-coaching.jpg" width="800" height="1066" loading="lazy" alt="Hayley coaching with LEGO bricks"></figure></div></section>
-<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['philH'])}</h2><p class="big reveal">{e(c['philP'])}</p></div><figure class="snap r1 reveal"><img src="/assets/lego-philosophy.jpg" width="1200" height="900" loading="lazy" alt="{ea(c['philAlt'])}"></figure></div></section>
+<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['philH']).replace('My LEGO®','My&nbsp;LEGO®')}</h2><p class="big reveal">{e(c['philP'])}</p></div><figure class="snap r1 reveal"><img src="/assets/lego-philosophy.jpg" width="1200" height="900" loading="lazy" alt="{ea(c['philAlt'])}"></figure></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['benH'])}</h2><div class="grid2">{ben}</div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['howH'])}</h2><div class="grid2">{how}</div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['galH'])}</h2><div class="gallery">{gal}</div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['madeH'])}</h2><div class="gallery">{madeg}</div></div></section>
-<section class="section"><div class="wrap split yt-short"><div><h2 class="reveal">{e(c['watchH'])}</h2><p class="big reveal">{e(c['watchP'])}</p></div><div class="yt-col"><figure class="snap r1 reveal vidfig"><iframe src="https://www.youtube-nocookie.com/embed/EIPTOuD50f8?rel=0&amp;playsinline=1" title="{ea(c['watchPlay'])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></figure><p class="yt-more reveal"><a class="more" href="https://www.youtube.com/playlist?list=PLbOM0XrhG_Gg" target="_blank" rel="noopener">{e(c['watchOpen'])} →</a></p></div></div></section>
+<section class="section yt-sec"><div class="wrap"><h2 class="reveal">{e(c['watchH'])}</h2><p class="big reveal yt-lead">{e(c['watchP'])}</p><div class="yt-pair">{"".join(f'<figure class="yt-item reveal"><div class="snap r{k}"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;playsinline=1" title="{ea(cap)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{e(cap)}</figcaption></figure>' for k, (vid, cap) in enumerate([(v, c[kk]) for v, kk in YT_VIDEOS if v]))}</div><p class="yt-cta reveal"><a class="btn-yt" href="https://www.youtube.com/playlist?list=PLbOM0XrhG_Gg" target="_blank" rel="noopener"><svg class="yt-ic" viewBox="0 0 28 20" width="34" height="24" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>{e(c['watchOpen'])}</span></a></p></div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['moreH'])}</h2><p class="big reveal">{e(c['moreP'])}</p><div class="cta-row"><a class="btn" href="{path(lang,'workshops')}">{e(c['moreCta'])}</a><a class="btn btn-ghost" href="{path(lang,'coaching')}">{e(c['cta2'])}</a></div></div></section>
 {cta(lang, c['ctaH'], c['ctaP'])}"""
     return body, None

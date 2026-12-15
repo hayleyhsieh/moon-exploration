@@ -27,7 +27,7 @@
     "coachingK": "Coaching (1:1, 1:2 or 1:many)",
     "tools": "LEGO® · CliftonStrengths · Enneagram · Improv · Breathwork & Sound",
     "speaking": "Speaking",
-    "lego": "LEGO® Serious Play® & Coaching",
+    "lego": "LEGO® Serious Play® & LEGO® Coaching",
     "testimonials": "Client stories",
     "search": "Search",
     "searchH": "Search this site",
@@ -107,7 +107,7 @@
       "desc": "Keynotes and talks on leadership, change, human skills in the age of AI, and getting unstuck. In English, Mandarin or Japanese, in person or online, from Singapore."
     },
     "lego": {
-      "title": "LEGO® Serious Play® & LEGO Coaching | Hayley Hsieh, Moon Exploration",
+      "title": "LEGO® Serious Play® & LEGO® Coaching | Hayley Hsieh, Moon Exploration",
       "desc": "What LEGO® Serious Play® is, why play works better than PowerPoint, and how LEGO coaching and team workshops work with certified facilitator Hayley Hsieh."
     },
     "testimonials": {
@@ -560,15 +560,15 @@
     "what": [
       [
         "Coaching",
-        "A partnership between equals. I ask powerful questions to help you find your answers, share what I see and read, and challenge beliefs that hold you back. You stay in the driver’s seat."
+        "Focuses on now and the future: where you are and where you want to go. A coach asks powerful questions to help you find your answers, share what they see and read, and challenge beliefs that hold you back. You stay in the driver’s seat."
       ],
       [
         "Mentoring",
-        "Advice from someone more experienced. A mentor shares what worked for them; you decide what to use."
+        "Focuses on experience sharing and/or advising: someone further along shares what worked for them. You decide what you want to use."
       ],
       [
-        "Counseling",
-        "Focused on healing, with a licensed professional. I’m not a therapist and I don’t treat trauma or mental health conditions. If that’s what you need, I’ll help you find the right professional."
+        "Counseling and therapy",
+        "Focuses on now and the past, and on healing from trauma and recurring patterns. Needs a licensed professional. I’m not one, and I’ll help you find one if needed."
       ]
     ],
     "strH": "Find out your superpowers",
@@ -587,6 +587,27 @@
       "Enneagram + CliftonStrengths combo",
       "Team Enneagram workshop (3 hours to 2 days)"
     ],
+    "ndPhotoAlt": "Hayley smiling and holding a laptop that shows her ADD Coach Academy (ADDCA) course completion record",
+    "ndPhotoCap": "With my completion record for ADDCA’s Simply ADHD course (21 hours of coach-specific training)",
+    "jumpAria": "Jump to a part of this page",
+    "jWhat": "What is coaching?",
+    "jVs": "Coaching vs mentoring vs counseling",
+    "jNeed": "Do I need coaching?",
+    "jWho": "Who do you coach?",
+    "jHay": "The Hayley Coaching",
+    "jNd": "Neurodivergent-friendly",
+    "umbH": "Who do you coach?",
+    "umbP": "Three ways to work together. Tap one to jump straight to the details.",
+    "umbGo": "See details",
+    "whoTag1": "Just me",
+    "whoT1": "Individuals",
+    "whoD1": "Career, life or leadership. One-on-one with me.",
+    "whoTag2": "The two of us",
+    "whoT2": "Couples",
+    "whoD2": "Two people, one shared direction, and a stronger conversation.",
+    "whoTag3": "Our team",
+    "whoT3": "Teams",
+    "whoD3": "Your team thinking, talking and building together.",
     "ndH": "Neurodivergent-friendly",
     "ndP": "Feeling stuck doesn’t always mean you aren’t trying hard enough. There’s no single “right” way to think, work or learn. We’ll explore what works for you, using tools you already know, trying something different or creating a new approach together.",
     "cta": "Let’s talk about what’s next ☕",
@@ -704,6 +725,7 @@
     "flagCta": "See Get Unstuck",
     "toolsH": "The tools behind the work",
     "toolsP": "Every session draws from my toolkit. Go deeper on any of them:",
+    "toolsLsp": "LEGO® Serious Play®",
     "newK": "New workshop",
     "bespoke2": "Not sure what’s best for your team? Let’s chat. Just like LEGO®, everything is customizable.",
     "pickH": "Pick by what you need",
@@ -1193,7 +1215,7 @@
     "ctaP": "Tell me the audience, the date and what you want people to feel or do afterwards."
   },
   "lego": {
-    "h1": "LEGO® Serious Play® & LEGO coaching",
+    "h1": "LEGO® Serious Play® & LEGO® Coaching",
     "lead": "Play works better than PowerPoint. I use LEGO® bricks to help people think with their hands, so ideas that are hard to say become something you can see, touch and talk about.",
     "whatH": "What is LEGO® Serious Play®?",
     "whatP": "LEGO® Serious Play® is a hands-on way to think and talk, designed with the LEGO® Group. You build a model with bricks, then tell its story. Everyone builds and everyone speaks, so quieter voices get heard too. I am a certified facilitator.",
@@ -1229,12 +1251,14 @@
         "In the same room we have more bricks and more space to build and explore together."
       ]
     ],
-    "watchH": "Feeling stuck? Try this to stop overthinking",
+    "watchCap1": "Feeling stuck?",
+    "watchCap2": "LET’S GO vs. LET GO? (for high achievers)",
+    "watchH": "Watch Hayley's LEGO® coaching",
     "watchP": "Short videos on YouTube where I use LEGO® bricks to help you stop overthinking, feel less stressed and get unstuck.",
     "watchPlay": "Video: Feeling stuck? Try this to stop overthinking",
     "watchBtn": "Press play",
     "watchSub": "Short videos · plays on this page",
-    "watchOpen": "See more LEGO coaching videos on YouTube",
+    "watchOpen": "Watch more on YouTube",
     "galH": "Builds from my sessions",
     "galAlt": [
       "A build on a blue background: a figure, a lobster, a shark and a chicken",
