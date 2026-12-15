@@ -1379,7 +1379,7 @@ p.big:has(.copy-id){display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px
 
 /* round 55: natural line breaks */
 .nw{white-space:nowrap}
-.ph{display:inline-block}
+.bp{display:inline;white-space:nowrap}
 h1,h2,h3,.lead,figcaption,summary{text-wrap:balance}
 :lang(ja),:lang(zh-Hant){line-break:strict}
 .lead{max-width:44em}
@@ -1755,3 +1755,19 @@ body.page-coaching .section[id]{scroll-margin-top:150px}
 @media (max-width:520px){.cta-eq{grid-auto-flow:row;width:100%}}
 .nwb{white-space:nowrap}
 @media (min-width:1161px){.dd-menu a[href$="/lego/"]{white-space:nowrap}}
+/* unstuck workshop card heading */
+.ws-h2{overflow-wrap:break-word}
+@media(max-width:600px){.ws-h2{font-size:clamp(26px,8vw,34px) !important}}
+html[lang^=zh] .ws-h2{text-indent:-.5em}
+.opts .gl{white-space:nowrap}
+.opts li{padding-left:1.9em;text-indent:-1.9em}.opts .cn{display:inline-block;width:1.5em;text-indent:0;margin-right:.4em;text-align:center}
+
+
+@media(max-width:600px){.chat-row{gap:6px !important}html[lang^=zh] .chat-row>div>b{white-space:nowrap;font-size:min(1em,calc((100vw - 168px)/11.6))}}
+.bp{display:inline;white-space:nowrap}
+
+
+/* ja body text: fill every line like native Japanese typesetting; protect only loanwords/terms (nwb) */
+:lang(ja) :is(p,li,dd,blockquote,figcaption,td,.lead,.big,.muted){word-break:normal !important;line-break:strict}
+:lang(ja) :is(p,li,dd,blockquote,figcaption,td,.lead,.big,.muted,.ticks li){text-wrap:wrap !important}
+:lang(ja) .nw{white-space:nowrap !important}

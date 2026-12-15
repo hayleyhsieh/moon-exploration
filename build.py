@@ -307,7 +307,7 @@ def cta(lang, text=None, sub=None, rel=True):
 
 
 def page_hero(title, lead, kicker="Moon Exploration"):
-    return f'<section class="page-hero"><canvas id="stars" aria-hidden="true"></canvas><div class="wrap"><p class="kicker">{e(kicker)}</p><h1>{e(title)}</h1><p class="lead">{e(lead).replace(chr(10)+chr(10), "<br><br>")}</p></div></section>'
+    return f'<section class="page-hero"><canvas id="stars" aria-hidden="true"></canvas><div class="wrap"><p class="kicker">{e(kicker)}</p><h1>{e(title).replace(chr(10), "<br>")}</h1><p class="lead">{e(lead).replace(chr(10)+chr(10), "<br><br>").replace(chr(10), "<br>")}</p></div></section>'
 
 
 def upcoming(lang):
@@ -652,17 +652,24 @@ def build_enneagram(lang):
 HEAD_SVG = '<svg viewBox="0 0 64 70" aria-hidden="true"><rect x="22" y="4" width="20" height="9" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="6" y="12" width="52" height="50" rx="14" fill="none" stroke="currentColor" stroke-width="3.500"/><circle cx="23" cy="32" r="3" fill="currentColor"/><circle cx="41" cy="32" r="3" fill="currentColor"/>{mouth}</svg>'
 
 
+def _ph(s):
+    return '</p><p class="big reveal">'.join(e(x.replace("|", "")) for x in s.split("\n\n"))
+
+
 def build_unstuck(lang):
     c = L[lang]["unstuck"]
     sad = HEAD_SVG.replace("{mouth}", '<path d="M22 49q10-9 20 0" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>')
     happy = HEAD_SVG.replace("{mouth}", '<path d="M21 43q11 11 22 0" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>')
-    opts = "".join(f"<li><span class='cn'>{'①②③'[i]}</span> {e(o)}</li>" for i, o in enumerate(c["opts"]))
+    def _opt(o):
+        m = re.match(r"^(.*?)\s*\((.*)\)$", o)
+        return f"{e(m[1])} <span class='gl'>({e(m[2])})</span>" if m else e(o)
+    opts = "".join(f"<li><span class='cn'>{'①②③'[i]}</span> {_opt(o)}</li>" for i, o in enumerate(c["opts"]))
     obj = "".join(f"<li>{e(x)}</li>" for x in c["obj"])
     body = f"""{page_hero(c['h1'], c['lead'], L[lang]['nav']['unstuck'])}
-<section class="section"><div class="wrap narrow"><div class="chat reveal"><div class="chat-row"><span class="head">{sad}</span><b>: {e(c['faceStuck'])}</b></div><div class="chat-row"><span class="head">{happy}</span><div><b>: {e(c['faceTry'])}</b><ol class="opts">{opts}</ol></div></div></div></div></section>
+<section class="section"><div class="wrap narrow"><div class="chat reveal"><div class="chat-row"><span class="head">{sad}</span><b>: {e(c['faceStuck'])}</b></div><div class="chat-row"><span class="head">{happy}</span><div><b>: {e(c['faceTry']).replace('試してみよう','<span class="nwb">試してみよう</span>')}</b><ol class="opts">{opts}</ol></div></div></div></div></section>
 <section class="section"><div class="wrap split"><figure class="snap r1 reveal"><img src="/assets/lego-separator.jpg" width="640" height="720" loading="lazy" alt="{ea(c['holdH'])}"></figure><div><h2 class="reveal">{e(c['holdH'])}</h2><p class="muted reveal">{e(c['holdCap'])}</p><div class="qa reveal"><p><b>Q1: {e(c['qa'][0][0])}</b><br>A1: {e(c['qa'][0][1])} <a href="https://www.lego.com/en-us/service/help-topics/article/lego-classic-brick-separator" target="_blank" rel="noopener">[{e(c['src'])}]</a></p><p><b>Q2: {e(c['qa'][1][0])}</b><br>A2: {e(c['qa'][1][1])}</p></div></div></div></section>
-<section class="section"><div class="wrap split"><div><p class="big reveal">{e(c['p1'])}</p><p class="big reveal">{e(c['p2'])}</p></div><figure class="snap r2 reveal"><img src="/assets/lego-head.jpg" width="731" height="1300" loading="lazy" alt="Hayley holding a big LEGO head and inviting the room to try"></figure></div></section>
-<section class="section"><div class="wrap narrow"><div class="card glow reveal"><h2>{e(c['wsH'])}</h2><p class="meta">{e(c['meta'])}</p><h3>{e(c['wsOver'])}</h3><p>{e(c['wsP'])}</p><h3>{e(c['objH'])}</h3><ul class="ticks">{obj}</ul><a class="btn btn-book" href="{SITE['booking']}" target="_blank" rel="noopener">{e(c['cta'])}</a></div></div></section>
+<section class="section"><div class="wrap split"><div><p class="big reveal">{_ph(c['p1'])}</p><p class="big reveal">{_ph(c['p2'])}</p></div><figure class="snap r2 reveal"><img src="/assets/lego-head-45.jpg" width="1152" height="1412" loading="lazy" alt="Hayley holding a big LEGO head and inviting the room to try"></figure></div></section>
+<section class="section"><div class="wrap narrow"><div class="card glow reveal"><h2 class="ws-h2">{e(c['wsH']).replace('” Workshop','”<br>Workshop').replace(chr(10), '<br>')}</h2><p class="meta">{e(c['meta']).replace('In-person','In\u2011person')}</p><h3>{e(c['wsOver'])}</h3><p>{e(c['wsP']).replace(chr(10), '<br>')}</p><h3>{e(c['objH'])}</h3><ul class="ticks">{obj}</ul></div></div></section>
 {cta(lang, c['cta'])}"""
     return body, None
 
@@ -701,7 +708,7 @@ def build_lego(lang):
     made = [("made-letgo.jpg", 1080, 1350), ("made-banana.jpg", 1080, 1350), ("made-bridge.jpg", 1200, 1594), ("cb6.jpg", 1242, 1649)]
     madeg = "".join(f'<figure class="snap r{(i+1)%3} reveal"><img src="/assets/{f}" width="{w}" height="{h}" loading="lazy" alt="{ea(c["madeAlt"][i])}"></figure>' for i, (f, w, h) in enumerate(made))
     body = f"""{page_hero(c['h1'], c['lead'], L[lang]['nav']['lego'])}
-<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['whatH']).replace('レゴ® シリアスプレイ®', '<span class="nwb">レゴ® シリアスプレイ®</span>')}</h2><p class="big reveal">{e(c['whatP'])}</p></div><figure class="snap r2 reveal"><img src="/assets/lego-coaching.jpg" width="800" height="1066" loading="lazy" alt="Hayley coaching with LEGO bricks"></figure></div></section>
+<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['whatH']).replace('レゴ® シリアスプレイ® とは？', 'レゴ® <span class="nwb">シリアスプレイ®&nbsp;とは？</span>')}</h2><p class="big reveal">{e(c['whatP'])}</p></div><figure class="snap r2 reveal"><img src="/assets/lego-coaching.jpg" width="800" height="1066" loading="lazy" alt="Hayley coaching with LEGO bricks"></figure></div></section>
 <section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['philH']).replace('My LEGO®','My&nbsp;LEGO®')}</h2><p class="big reveal">{e(c['philP'])}</p></div><figure class="snap r1 reveal"><img src="/assets/lego-philosophy.jpg" width="1200" height="900" loading="lazy" alt="{ea(c['philAlt'])}"></figure></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['benH'])}</h2><div class="grid2">{ben}</div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['howH'])}</h2><div class="grid2">{how}</div></div></section>
@@ -811,8 +818,11 @@ def _tail_fix(tail, heading=False):
         if len(toks) <= 6:
             return tail
         idx = len(toks) - 5
-        while idx > 0 and re.fullmatch(r"[A-Za-z0-9®™&;#]", toks[idx - 1]) and re.fullmatch(r"[A-Za-z0-9®™&;#]", toks[idx]):
+        _W = r"[A-Za-z0-9®™&;#ァ-ヶー]"
+        while idx > 0 and re.fullmatch(_W, toks[idx - 1]) and re.fullmatch(_W, toks[idx]):
             idx -= 1
+        if len(toks) - idx > 10:
+            return tail
         return "".join(toks[:idx]) + '<span class="nw">' + "".join(toks[idx:]) + "</span>" + trail
     parts = t.split(" ")
     if len(parts) < (3 if heading else 4):
@@ -850,6 +860,58 @@ def _blk(m):
     new = inner[:k + 1] + fixed if k >= 0 else fixed
     return f"<{tag}{attrs}>{new}</{tag}>"
 
+_KATA = re.compile(r"[ァ-ヶー]{3,}(?:[ぁ-ん一-龥]{1,3}(?![ぁ-ん一-龥]))?")
+_KSPLIT = {"ニューロダイバーシティ": "ニューロ|ダイバーシティ", "クリフトンストレングス": "クリフトン|ストレングス",
+           "ニューロダイバージェンス": "ニューロ|ダイバージェンス", "エクスプロレーション": "エクス|プロレーション"}
+_KWORDS = sorted(["コミュニケーション", "ワークショップ", "ストレングス", "ダイバーシティ", "ニューロ", "ファシリテーター",
+                  "ファシリテーション", "プロフェッショナル", "コーチング", "セッション", "プログラム", "マスタークラス",
+                  "クライアント", "コール", "ワーキング", "スピーキング", "パブリック", "サウンド", "ヒーリング", "ビジネス", "コンサルタント", "リーダーシップ", "エクスプロレーション", "デザイン", "カスタム", "トレーニング"], key=len, reverse=True)
+_PAREN = re.compile(r"([^\s>（）]{0,4})(（[^（）]{1,10}）)")
+_HYPH = re.compile(r"\b[A-Za-z]+-[A-Za-z]+®?")
+
+
+def _ja_glue_text(t):
+    t = _PAREN.sub(lambda m: f'<span class="nwb">{m.group(0)}</span>', t)
+    def kata(m):
+        full = m.group(0)
+        km = re.match(r"[ァ-ヶー]+", full)
+        w, suf = km.group(0), full[km.end():]
+        if w in _KSPLIT:
+            parts = _KSPLIT[w].split("|")
+        elif len(w) > 9:
+            segs, rest = [], w
+            while rest:
+                hit = next((k for k in _KWORDS if rest.startswith(k)), None)
+                if not hit:
+                    break
+                segs.append(hit)
+                rest = rest[len(hit):]
+            if not rest and len(segs) > 1:
+                parts = segs
+            else:
+                h = len(w) // 2
+                parts = [w[:h], w[h:]]
+        else:
+            parts = [w]
+        if suf and len(parts[-1]) + len(suf) <= 10:
+            parts[-1] += suf
+        elif suf:
+            parts.append(suf)
+        return "".join(f'<span class="nwb">{x}</span>' for x in parts)
+    t = _KATA.sub(kata, t)
+    t = _HYPH.sub(lambda m: f'<span class="nwb">{m.group(0)}</span>', t)
+    return t
+
+
+def _ja_glue(html):
+    def tx(m):
+        s = m.group(0)
+        if "nwb" in s or not s.strip():
+            return s
+        return _ja_glue_text(s)
+    out = re.sub(r"(?<=>)[^<>]+(?=<)", tx, html)
+    return out
+
 
 def typeset(html):
     i = html.find("<body")
@@ -860,6 +922,8 @@ def typeset(html):
     for n, part in enumerate(parts):
         if n % 2 == 0:
             parts[n] = _BLK.sub(_blk, part)
+            if 'lang="ja"' in head_[:400]:
+                parts[n] = _ja_glue(parts[n])
     return head_ + "".join(parts)
 
 
