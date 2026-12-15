@@ -150,7 +150,7 @@
     "what": "Executive coaching · Workshops · Strategy"
   },
   "intro": {
-    "h2": "[[Strategy]], with a little [[Play]].",
+    "h2": "[[Strategy]],\nwith a little [[Play]].",
     "p": "After 18+ years in some of the world’s highest-pressure corporate environments, I know the “unknown” can be uncomfortable, and that it is also where the biggest growth begins.\n\nAs your Moon Exploration Navigator, I combine strategic thinking, coaching, facilitation and creative methods like LEGO®, improv and breathwork to turn complex challenges into clear next moves.",
     "creds": [
       "Ex-Google · BCG · Sony",
@@ -1103,23 +1103,23 @@
         "k": "coaching",
         "e": "🌝",
         "who": "For you",
-        "t": "Coaching (1:1 or 1:2)",
+        "t": "Coaching",
         "d": "Think clearly about your career, leadership or relationship, and decide your next move.",
-        "f": "Online or in person · 60 to 90 min · 3 languages"
+        "f": "1:1 or 1:2 · online or in person · 60 to 90 min · 3 languages"
       },
       {
         "k": "workshops",
         "e": "🧱",
         "who": "For your team",
-        "t": "Workshops & team coaching",
+        "t": "Workshops",
         "d": "Hands-on sessions that improve communication, trust and teamwork, and keep working after the event ends.",
-        "f": "1.5 hours to 2 days · in person, virtual or hybrid"
+        "f": "Includes team coaching · 1.5 hours to 2 days · in person, virtual or hybrid"
       },
       {
         "k": "consulting",
         "e": "🚀",
         "who": "For your business",
-        "t": "Strategy consulting",
+        "t": "Consulting",
         "d": "Go-to-market, partnerships, change and global growth. A clear plan, with a “No BS” policy.",
         "f": "Project or advisory · Taiwan, Japan, Singapore and beyond"
       },
