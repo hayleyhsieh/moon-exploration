@@ -1571,7 +1571,9 @@ h1,h2,h3,figcaption,summary{text-wrap:balance}
 
 /* round 77: the whole hero (both buttons) fits above the fold on short laptop windows */
 @media(min-width:700px){
-  .hero-copy .cta-row{flex-direction:row !important;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 16px}
+  .hero-copy .cta-row{flex-direction:row !important;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px 16px}
+  .hero .hero-copy .cta-row .btn{align-self:flex-start !important}
+  .hero-copy .cta-row .btn-ghost{margin-top:6px !important;padding-top:13.5px !important;padding-bottom:13.5px !important}
 }
 @media(min-width:700px) and (max-height:860px){
   .hero-stage{padding-top:104px !important;padding-bottom:24px !important;gap:12px !important}
@@ -1604,3 +1606,27 @@ h1,h2,h3,figcaption,summary{text-wrap:balance}
   .hero-copy .lead{font-size:15px !important;line-height:1.5 !important}
 }
 
+
+/* round 79: DJ Ice Bath page. Wide reading column, smaller vinyl that stays beside the text while you read, readable CTA */
+.dj-meet .split{grid-template-columns:minmax(0,1fr) minmax(220px,300px);align-items:start;gap:clamp(28px,5vw,64px)}
+.dj-meet .vinyl{max-width:300px;width:100%;justify-self:center;position:sticky;top:104px}
+.dj-meet .djlogo{width:120px;height:120px;margin-bottom:12px}
+.dj-meet .split > div > p.big{max-width:none}
+body.page-dj .cta-band h2,body.page-dj .cta h2{color:#1d2030 !important;text-shadow:none !important}
+@media(max-width:900px){
+  .dj-meet .split{grid-template-columns:1fr}
+  .dj-meet .vinyl{position:static;max-width:240px}
+}
+
+/* round 80: DJ Ice Bath page. Same left alignment for all body text, social icons stay on one line, the vinyl video fades into the page */
+body.page-dj .narrow>.big{text-align:left}
+body.page-dj .dj-hero + .section .wrap.narrow{max-width:var(--maxw)}
+body.page-dj .dj-hero + .section .wrap.narrow>.big{max-width:44em}
+.big-soc{flex-wrap:nowrap !important;gap:clamp(6px,2vw,16px) !important}
+.big-soc .ic-link{width:clamp(46px,14.5vw,64px) !important;height:clamp(46px,14.5vw,64px) !important;flex:0 1 auto}
+.big-soc .ic-link svg{width:88% !important;height:88% !important}
+.vinyl video{
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 4%,#000 97%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 4%,#000 97%,transparent 100%);
+  mask-composite:intersect}

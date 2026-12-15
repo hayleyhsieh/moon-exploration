@@ -651,7 +651,7 @@ def build_lego(lang):
     c = L[lang]["lego"]
     ben = "".join(f'<div class="card reveal"><h3>{e(a)}</h3><p>{e(d)}</p></div>' for a, d in c["ben"])
     how = "".join(f'<div class="card reveal"><h3>{e(a)}</h3><p>{e(d)}</p></div>' for a, d in c["how"])
-    imgs = [("cb1.jpg", 1200, 1594), ("cb2.jpg", 1200, 1594), ("cb3.jpg", 1200, 1594), ("cb5.jpg", 1200, 1225)]
+    imgs = [("cb1.jpg", 1200, 1594), ("cb2.jpg", 1200, 1594), ("cb3.jpg", 1200, 1594), ("cb7.jpg", 975, 1289)]
     gal = "".join(f'<figure class="snap r{i%3} reveal"><img src="/assets/{f}" width="{w}" height="{h}" loading="lazy" alt="{ea(c["galAlt"][i])}"></figure>' for i, (f, w, h) in enumerate(imgs))
     made = [("made-letgo.jpg", 1080, 1350), ("made-banana.jpg", 1080, 1350), ("made-bridge.jpg", 1200, 1594), ("cb6.jpg", 1242, 1649)]
     madeg = "".join(f'<figure class="snap r{(i+1)%3} reveal"><img src="/assets/{f}" width="{w}" height="{h}" loading="lazy" alt="{ea(c["madeAlt"][i])}"></figure>' for i, (f, w, h) in enumerate(made))
