@@ -3,9 +3,9 @@
  "passwords": ["Get Unstuck", "How to Get Unstuck", "Unstuck", "解除卡關"],
  "videos": {"head": "EIPTOuD50f8", "breath": "fmLfFq90Rv8"},
  "zh-hant": {
-  "title": "How to Get Unstuck 解除卡關小手冊 | Hayley Hsieh",
+  "title": "Hayley 的解除卡關練功室 | Moon Exploration",
   "desc": "卡住的時候，先別急著更努力。跟著 3 個步驟，換個角度看看。",
-  "h1": "How to Get Unstuck\n解除卡關小手冊",
+  "h1": "Hayley 的\n解除卡關練功室",
   "lead": "卡住的時候，先別急著更努力。換個角度看看。",
   "langH": "選擇語言",
   "gateH": "輸入通關密語", "gateHint": "兩個英文字，在問卷送出後的畫面，或 Hayley 傳給你的訊息裡。", "gateBtn": "開始解除卡關", "gateNo": "還差一點！再看一次密語，大小寫和空格都沒關係。",
@@ -26,13 +26,13 @@
   "sumH": "我的解除卡關小抄", "sumEmpty": "你在上面填的內容，會整理在這裡。", "sumScore": "卡關指數", "sumVoice": "我的小聲音", "sumVoiceAct": "它出現時，我會", "full": "全螢幕播放", "copy": "複製我的小抄", "copied": "已複製 ✓", "clear": "清除重來", "clearAsk": "確定要清除全部嗎？再按一次",
   "quote": "人生，就像一場月球探險。踏出的每一小步，都是生命的一大步。",
   "followH": "覺得有幫助嗎？", "followP": "歡迎把這一頁和密語分享給也卡住的朋友。想看更多，來找我玩：",
-  "note": "這份小手冊是自我探索的工具，不能取代心理諮商或醫療。如果低落的感覺一直沒有好轉，請找你信任的人或專業人員聊聊。",
+  "note": "這間練功室是自我探索的工具，不能取代心理諮商或醫療。如果低落的感覺一直沒有好轉，請找你信任的人或專業人員聊聊。",
   "cta": "想找人聊聊你的下一步嗎？"
  },
  "en": {
-  "title": "How to Get Unstuck: a mini handbook | Hayley Hsieh",
+  "title": "Hayley’s Get Unstuck Gym | Moon Exploration",
   "desc": "Feeling stuck? Don't push harder just yet. Take 3 steps and look at it from a new angle.",
-  "h1": "How to Get Unstuck\nA mini handbook",
+  "h1": "Hayley’s\nGet Unstuck Gym",
   "lead": "Feeling stuck? Don’t push harder just yet. Try a new angle.",
   "langH": "Choose your language",
   "gateH": "Enter the passphrase", "gateHint": "Two words. You’ll find them on the survey’s thank-you page or in Hayley’s message to you.", "gateBtn": "Get me unstuck", "gateNo": "Almost! Check the passphrase again. Capitals and spaces don’t matter.",
@@ -53,13 +53,13 @@
   "sumH": "My get-unstuck notes", "sumEmpty": "What you fill in above will show up here.", "sumScore": "Stuck score", "sumVoice": "My little voice", "sumVoiceAct": "When it shows up, I will", "full": "Full screen", "copy": "Copy my notes", "copied": "Copied ✓", "clear": "Clear and start over", "clearAsk": "Clear everything? Press again",
   "quote": "Life is like a Moon Exploration. Every small step is a giant leap.",
   "followH": "Did this help?", "followP": "Feel free to share this page and the passphrase with a friend who’s stuck too. For more, come and find me here:",
-  "note": "This handbook is a self-reflection tool. It doesn’t replace counseling or medical care. If you keep feeling low, please talk to someone you trust or a professional.",
+  "note": "This gym is a self-reflection tool. It doesn’t replace counseling or medical care. If you keep feeling low, please talk to someone you trust or a professional.",
   "cta": "Want to talk through your next step?"
  },
  "ja": {
-  "title": "How to Get Unstuck：行き詰まりを抜けるミニハンドブック | Hayley Hsieh",
+  "title": "ヘイリーのモヤモヤ脱出ジム | Moon Exploration",
   "desc": "行き詰まったときは、がんばりすぎる前にひと休み。3つのステップで、見方を変えてみましょう。",
-  "h1": "How to Get Unstuck\n行き詰まりを抜ける\nミニハンドブック",
+  "h1": "ヘイリーの\nモヤモヤ脱出ジム",
   "lead": "行き詰まったときは、もっとがんばる前に、少し見方を変えてみましょう。",
   "langH": "言語を選ぶ",
   "gateH": "合言葉を入力してください", "gateHint": "英単語2つです。アンケート送信後の画面か、ヘイリーからのメッセージに書いてあります。", "gateBtn": "はじめる", "gateNo": "おしい！合言葉をもう一度確認してください。大文字・小文字やスペースは気にしなくて大丈夫です。",
@@ -80,7 +80,7 @@
   "sumH": "私の行き詰まり脱出メモ", "sumEmpty": "上に書いた内容が、ここにまとまります。", "sumScore": "行き詰まり度", "sumVoice": "心の中の小さな声", "sumVoiceAct": "その声が出てきたら、私は", "full": "全画面で見る", "copy": "メモをコピー", "copied": "コピーしました ✓", "clear": "消してやり直す", "clearAsk": "全部消しますか？もう一度押すと消えます",
   "quote": "人生は、月面探検のようなもの。小さな一歩が、大きな飛躍になる。",
   "followH": "お役に立ちましたか？", "followP": "行き詰まっている友だちに、このページと合言葉をぜひ教えてあげてください。もっと見たい方はこちらへ：",
-  "note": "このハンドブックは自己探求のためのツールで、カウンセリングや医療に代わるものではありません。つらい気持ちが続くときは、信頼できる人や専門家に相談してください。",
+  "note": "このジムは自己探求のためのツールで、カウンセリングや医療に代わるものではありません。つらい気持ちが続くときは、信頼できる人や専門家に相談してください。",
   "cta": "次の一歩について、話してみませんか？"
  }
 }
