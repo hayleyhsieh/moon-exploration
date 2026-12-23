@@ -792,6 +792,64 @@ def build_wechat(lang="en"):
     return page + header(lang, "wechat") + body + footer(lang)
 
 
+HB = json.loads((ROOT / "content/handbook.json").read_text("utf-8"))
+HB_SLUG = "unstuck-handbook"
+for _l in LANGS:
+    L[_l]["pages"][HB_SLUG] = {"title": HB[_l]["title"], "desc": HB[_l]["desc"]}
+
+
+def build_handbook(lang):
+    """Hidden, interactive handbook at /unstuck-handbook/. The passphrase is a playful gate, not real security."""
+    c = HB[lang]
+    v = HB["videos"]
+    norm = lambda s: re.sub(r"[\W_]+", "", s.lower())
+    pw = json.dumps([norm(p) for p in HB["passwords"]], ensure_ascii=False)
+    ul = lambda xs: '<ul class="ticks">' + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"
+
+    def field(k, q, ph, rows=2):
+        box = f'<textarea id="hb-{k}" data-k="{k}" rows="{rows}" placeholder="{ea(ph)}"></textarea>' if rows > 1 else f'<input id="hb-{k}" data-k="{k}" type="text" autocomplete="off" placeholder="{ea(ph)}">'
+        lab = e(q).replace("{name}", f'<span data-name>{e(c["voiceName"])}</span>')
+        return f'<div class="hb-field"><label for="hb-{k}">{lab}</label>{box}</div>'
+
+    def score(k, q):
+        return f'<div class="hb-score"><label for="hb-{k}">{e(q)} <output for="hb-{k}" id="hb-{k}-out"></output></label><input id="hb-{k}" data-k="{k}" type="range" min="0" max="10" step="1" value="5"><div class="hb-ends"><span>{e(c["scoreLo"])}</span><span>{e(c["scoreHi"])}</span></div></div>'
+
+    def step(n, k, inner):
+        return f'<section class="section hb-sec"><div class="wrap narrow"><p class="kicker">{e(c["step"].replace("{n}", str(n)))}</p><h2>{e(c[k + "H"])}</h2>{ul(c[k])}{inner}</div></section>'
+
+    def video(k, img, w, h):
+        return f'<figure class="vidfig"><a class="vid" href="https://www.youtube.com/shorts/{v[k]}" target="_blank" rel="noopener" data-yt="{v[k]}" aria-label="{ea(c["play"])}"><img src="/assets/{img}" width="{w}" height="{h}" loading="lazy" alt=""><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a></figure>'
+
+    langs = "".join(f'<a href="{path(x, HB_SLUG)}" lang="{ea(L[x]["htmlLang"])}" hreflang="{ea(L[x]["htmlLang"])}"{" aria-current=" + chr(34) + "true" + chr(34) if x == lang else ""}>{t}</a>' for x, t in (("zh-hant", "繁體中文"), ("en", "English"), ("ja", "日本語")))
+    lens = "".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in c["lens"])
+    voice = "".join(f'<li class="step"><span class="num" aria-hidden="true">{i}</span><div><h3>{e(c[f"v{i}H"])}</h3>{field(k, c[f"v{i}Q"], c[f"v{i}P"], r)}</div></li>' for i, k, r in ((1, "says", 2), (2, "name", 1), (3, "act", 2)))
+    breath = "".join(f"<li>{e(x)}</li>" for x in c["vBreathP"])
+    order = ["Instagram", "YouTube"]
+    soc = "".join(f'<a class="btn btn-ghost" href="{ea(s["url"])}" target="_blank" rel="noopener">{n} @hayleyhsieh</a>' for n in order for s in SITE["socials"] if s["name"] == n)
+    txt = {k: c[k] for k in ("s1Q", "s2Q", "s3Q", "whenQ", "whoQ", "sumH", "sumScore", "sumVoice", "sumVoiceAct", "voiceName", "copy", "copied", "clear", "clearAsk")}
+    data = json.dumps(txt, ensure_ascii=False).replace("<", "\\u003c")
+    hero = page_hero(c["h1"], c["lead"], "Moon Exploration").replace("</div></section>", f'<nav class="hb-langs" aria-label="{ea(c["langH"])}">{langs}</nav><form id="hb-gate" class="hb-gate" novalidate><label for="hb-pass">{e(c["gateH"])}</label><div class="hb-row"><input id="hb-pass" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hb-hint hb-no"><button class="btn btn-book" type="submit">{e(c["gateBtn"])}</button></div><p id="hb-hint">{e(c["gateHint"])}</p><p id="hb-no" role="alert" data-msg="{ea(c["gateNo"])}"></p></form></div></section>', 1)
+    body = f"""{hero}
+<div id="hb" hidden tabindex="-1">
+<section class="section hb-sec"><div class="wrap narrow"><p class="hb-privacy">{e(c["privacy"])}</p>{score("score1", c["score1"])}</div></section>
+{step(1, "s1", field("stuck", c["s1Q"], c["s1P"]))}
+{step(2, "s2", field("want", c["s2Q"], c["s2P"]) + f'<div class="hb-lens"><h3>{e(c["lensH"])}</h3><ol>{lens}</ol></div>')}
+<section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["vidH"])}</h2><div class="hb-vids"><div>{video("head", "lego-head-45.jpg", 1152, 1412)}<h3>{e(c["vHead"])}</h3><p>{e(c["vHeadP"])}</p></div><div>{video("breath", "breath-lego-box.jpg", 430, 767)}<h3>{e(c["vBreath"])}</h3><ol class="hb-breath">{breath}</ol><p>{e(c["vBreathN"])}</p></div></div></div></section>
+<section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["voiceH"])}</h2><p>{e(c["voiceP"])}</p><ol class="steps">{voice}</ol></div></section>
+{step(3, "s3", field("step", c["s3Q"], c["s3P"]) + '<div class="hb-two">' + field("when", c["whenQ"], c["whenP"], 1) + field("who", c["whoQ"], c["whoP"], 1) + "</div>" + score("score2", c["score2"]))}
+<section class="section hb-sec"><div class="wrap narrow"><div class="hb-sum"><h2>{e(c["sumH"])}</h2><p id="hb-empty">{e(c["sumEmpty"])}</p><dl id="hb-list"></dl><p class="hb-quote">{e(c["quote"])}</p></div><div class="cta-row"><button type="button" class="btn" id="hb-copy">{e(c["copy"])}</button><button type="button" class="btn btn-ghost" id="hb-clear">{e(c["clear"])}</button></div></div></section>
+<section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["followH"])}</h2><p>{e(c["followP"])}</p><div class="cta-row">{soc}</div><p class="hb-note">{e(c["note"])}</p></div></section>
+{cta(lang, c["cta"])}
+</div>
+<noscript><style>#hb[hidden]{{display:block!important}}#hb-gate{{display:none}}</style></noscript>
+<script type="application/json" id="hb-txt">{data}</script><script type="application/json" id="hb-pw">{pw}</script>"""
+    ver = _hl.md5(b"".join((ROOT / p).read_bytes() for p in ("static/css/handbook.css", "static/js/handbook.js"))).hexdigest()[:8]
+    page = re.sub(r'<link rel="(canonical|alternate)"[^>]*>', "", head(lang, HB_SLUG))
+    page = page.replace("</head>", f'<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/css/handbook.css?v={ver}"></head>', 1)
+    foot = footer(lang).replace("</body>", f'<script src="/js/handbook.js?v={ver}" defer></script></body>', 1)
+    return page + header(lang, HB_SLUG) + body + foot
+
+
 def path_abs(lang):
     return BASE + path(lang, "dj-ice-bath")
 
@@ -949,6 +1007,7 @@ def main():
     CUR[0] = ""
     for _l in LANGS:
         write(path(_l, "wechat") + "index.html", build_wechat(_l))
+        write(path(_l, HB_SLUG) + "index.html", build_handbook(_l))
     # search index per language
     for lang in LANGS:
         c = L[lang]

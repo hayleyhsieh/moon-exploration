@@ -55,3 +55,8 @@ Needs only Python 3: `python3 build.py` creates the `dist/` folder; `cd dist && 
 - **New pages:** Speaking, LEGO® Serious Play®, Client stories. Text lives in `content/*.json` under `speaking`, `lego`, `testipage`.
 - **Search box** is built automatically from your page text. No setup.
 - **Calm mode / larger text** buttons are in the footer and are remembered per visitor.
+
+## Hidden page: How to Get Unstuck handbook
+- Address: `/unstuck-handbook/` (English), `/zh-hant/unstuck-handbook/`, `/ja/unstuck-handbook/`. It isn't in the menu, search box, sitemap or Google.
+- Words, passphrases and video IDs: `content/handbook.json`. Capitals and spaces in the passphrase don't matter.
+- The passphrase is a fun gate, not real security, so don't put anything private on the page.
