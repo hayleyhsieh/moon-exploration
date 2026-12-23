@@ -43,3 +43,4 @@
 .hb-sum .hb-quote{margin:26px 0 0;padding-top:18px;border-top:1px solid rgba(40,30,10,.18);font-weight:700}
 @media(max-width:600px){.hb-two{grid-template-columns:1fr}.hb-row .btn{width:100%}}
 @media(max-width:560px){.hb-lens .grid2,.hb-vids{grid-template-columns:1fr}}
+.hb-gap{margin-top:22px}
