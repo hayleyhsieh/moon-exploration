@@ -817,12 +817,12 @@ def build_handbook(lang):
     def step(n, k, inner):
         return f'<section class="section hb-sec"><div class="wrap narrow"><p class="kicker">{e(c["step"].replace("{n}", str(n)))}</p><h2>{e(c[k + "H"])}</h2>{ul(c[k])}{inner}</div></section>'
 
-    def video(k, img, w, h):
-        return f'<figure class="vidfig"><a class="vid" href="https://www.youtube.com/shorts/{v[k]}" target="_blank" rel="noopener" data-yt="{v[k]}" aria-label="{ea(c["play"])}"><img src="/assets/{img}" width="{w}" height="{h}" loading="lazy" alt=""><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a></figure>'
+    def video(k, img, w, h, tilt):
+        return f'<figure class="snap r{tilt} vidfig"><a class="vid" href="https://www.youtube.com/shorts/{v[k]}" target="_blank" rel="noopener" data-yt="{v[k]}" aria-label="{ea(c["play"])}"><img src="/assets/{img}" width="{w}" height="{h}" loading="lazy" alt=""><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a></figure>'
 
     langs = "".join(f'<a href="{path(x, HB_SLUG)}" lang="{ea(L[x]["htmlLang"])}" hreflang="{ea(L[x]["htmlLang"])}"{" aria-current=" + chr(34) + "true" + chr(34) if x == lang else ""}>{t}</a>' for x, t in (("zh-hant", "繁體中文"), ("en", "English"), ("ja", "日本語")))
-    lens = "".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in c["lens"])
-    voice = "".join(f'<li class="step"><span class="num" aria-hidden="true">{i}</span><div><h3>{e(c[f"v{i}H"])}</h3>{field(k, c[f"v{i}Q"], c[f"v{i}P"], r)}</div></li>' for i, k, r in ((1, "says", 2), (2, "name", 1), (3, "act", 2)))
+    lens = "".join(f'<li class="card"><h3><span class="hb-n" aria-hidden="true">{i}</span><span>{e(a)}</span></h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(c["lens"], 1))
+    voice = "".join(f'<li class="card glow"><h3><span class="hb-n" aria-hidden="true">{i}</span><span>{e(c[f"v{i}H"])}</span></h3>{field(k, c[f"v{i}Q"], c[f"v{i}P"], r)}</li>' for i, k, r in ((1, "says", 2), (2, "name", 1), (3, "act", 2)))
     breath = "".join(f"<li>{e(x)}</li>" for x in c["vBreathP"])
     order = ["Instagram", "YouTube"]
     soc = "".join(f'<a class="btn btn-ghost" href="{ea(s["url"])}" target="_blank" rel="noopener">{n} @hayleyhsieh</a>' for n in order for s in SITE["socials"] if s["name"] == n)
@@ -833,11 +833,11 @@ def build_handbook(lang):
 <div id="hb" hidden tabindex="-1">
 <section class="section hb-sec"><div class="wrap narrow"><p class="hb-privacy">{e(c["privacy"])}</p>{score("score1", c["score1"])}</div></section>
 {step(1, "s1", field("stuck", c["s1Q"], c["s1P"]))}
-{step(2, "s2", field("want", c["s2Q"], c["s2P"]) + f'<div class="hb-lens"><h3>{e(c["lensH"])}</h3><ol>{lens}</ol></div>')}
-<section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["vidH"])}</h2><div class="hb-vids"><div>{video("head", "lego-head-45.jpg", 1152, 1412)}<h3>{e(c["vHead"])}</h3><p>{e(c["vHeadP"])}</p></div><div>{video("breath", "breath-lego-box.jpg", 430, 767)}<h3>{e(c["vBreath"])}</h3><ol class="hb-breath">{breath}</ol><p>{e(c["vBreathN"])}</p></div></div></div></section>
-<section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["voiceH"])}</h2><p>{e(c["voiceP"])}</p><ol class="steps">{voice}</ol></div></section>
+{step(2, "s2", field("want", c["s2Q"], c["s2P"]) + f'<div class="hb-lens"><h3>{e(c["lensH"])}</h3><ol class="grid2">{lens}</ol></div>')}
+<section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["vidH"])}</h2><div class="hb-vids"><div>{video("head", "lego-head-45.jpg", 1152, 1412, 0)}<h3>{e(c["vHead"])}</h3><p>{e(c["vHeadP"])}</p></div><div>{video("breath", "breath-lego-box.jpg", 430, 767, 1)}<h3>{e(c["vBreath"])}</h3><ol class="hb-breath">{breath}</ol><p>{e(c["vBreathN"])}</p></div></div></div></section>
+<section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["voiceH"])}</h2><p>{e(c["voiceP"])}</p><ol class="hb-voice">{voice}</ol></div></section>
 {step(3, "s3", field("step", c["s3Q"], c["s3P"]) + '<div class="hb-two">' + field("when", c["whenQ"], c["whenP"], 1) + field("who", c["whoQ"], c["whoP"], 1) + "</div>" + score("score2", c["score2"]))}
-<section class="section hb-sec"><div class="wrap narrow"><div class="hb-sum"><h2>{e(c["sumH"])}</h2><p id="hb-empty">{e(c["sumEmpty"])}</p><dl id="hb-list"></dl><p class="hb-quote">{e(c["quote"])}</p></div><div class="cta-row"><button type="button" class="btn" id="hb-copy">{e(c["copy"])}</button><button type="button" class="btn btn-ghost" id="hb-clear">{e(c["clear"])}</button></div></div></section>
+<section class="section hb-sec"><div class="wrap narrow"><div class="card glow hb-sum"><h2>{e(c["sumH"])}</h2><p id="hb-empty">{e(c["sumEmpty"])}</p><dl id="hb-list"></dl><p class="hb-quote">{e(c["quote"])}</p></div><div class="cta-row"><button type="button" class="btn" id="hb-copy">{e(c["copy"])}</button><button type="button" class="btn btn-ghost" id="hb-clear">{e(c["clear"])}</button></div></div></section>
 <section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["followH"])}</h2><p>{e(c["followP"])}</p><div class="cta-row">{soc}</div><p class="hb-note">{e(c["note"])}</p></div></section>
 {cta(lang, c["cta"])}
 </div>
