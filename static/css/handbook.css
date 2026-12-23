@@ -35,6 +35,8 @@
 .hb-voice .hb-field label{font-weight:500}
 .hb-vids{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:32px}
 .hb-vids .vidfig{margin:0 0 22px;transform:none}
+.hb-vids .vidfig iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:2px}
+.hb-full{display:block;width:100%;min-height:44px;margin-top:10px;border:0;border-radius:10px;background:#1d2030;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .hb-vids .vid img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .hb-breath{margin:0 0 .8em;padding-left:1.4em}
 .hb-sum dl{margin:0}

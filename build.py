@@ -826,7 +826,7 @@ def build_handbook(lang):
     breath = "".join(f"<li>{e(x)}</li>" for x in c["vBreathP"])
     order = ["Instagram", "YouTube"]
     soc = "".join(f'<a class="btn btn-ghost" href="{ea(s["url"])}" target="_blank" rel="noopener">{n} @hayleyhsieh</a>' for n in order for s in SITE["socials"] if s["name"] == n)
-    txt = {k: c[k] for k in ("s1Q", "s2Q", "s3Q", "whenQ", "whoQ", "sumH", "sumScore", "sumVoice", "sumVoiceAct", "voiceName", "copy", "copied", "clear", "clearAsk")}
+    txt = {k: c[k] for k in ("s1Q", "s2Q", "s3Q", "whenQ", "whoQ", "sumH", "sumScore", "sumVoice", "sumVoiceAct", "voiceName", "full", "copy", "copied", "clear", "clearAsk")}
     data = json.dumps(txt, ensure_ascii=False).replace("<", "\\u003c")
     hero = page_hero(c["h1"], c["lead"], "Moon Exploration").replace("</div></section>", f'<nav class="hb-langs" aria-label="{ea(c["langH"])}">{langs}</nav><form id="hb-gate" class="hb-gate" novalidate><label for="hb-pass">{e(c["gateH"])}</label><div class="hb-row"><input id="hb-pass" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hb-hint hb-no"><button class="btn btn-book" type="submit">{e(c["gateBtn"])}</button></div><p id="hb-hint">{e(c["gateHint"])}</p><p id="hb-no" role="alert" data-msg="{ea(c["gateNo"])}"></p></form></div></section>', 1)
     body = f"""{hero}

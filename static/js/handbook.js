@@ -66,5 +66,17 @@
     armed = 0; b.textContent = T.clear; data = {}; set(KEY, null);
     fields.forEach(function (f) { f.value = f.type === 'range' ? 5 : ''; }); draw(); $('hb').scrollIntoView();
   });
+  // site.js swaps the photo for the YouTube player on click. Give each player its own full-screen button,
+  // because the Shorts player often hides YouTube's. iPhones can't do this for a player, so no button there.
+  [].forEach.call(document.querySelectorAll('.hb-vids .vidfig'), function (fig) {
+    new MutationObserver(function (m, ob) {
+      var f = fig.querySelector('iframe'); if (!f) return;
+      ob.disconnect(); f.allow += '; fullscreen';
+      if (!document.fullscreenEnabled || !f.requestFullscreen) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'hb-full'; b.textContent = T.full;
+      b.addEventListener('click', function () { f.requestFullscreen().catch(function () { b.remove(); }); });
+      fig.appendChild(b);
+    }).observe(fig, { childList: true });
+  });
   draw();
 })();
