@@ -1771,3 +1771,29 @@ html[lang^=zh] .ws-h2{text-indent:-.5em}
 :lang(ja) :is(p,li,dd,blockquote,figcaption,td,.lead,.big,.muted){word-break:normal !important;line-break:strict}
 :lang(ja) :is(p,li,dd,blockquote,figcaption,td,.lead,.big,.muted,.ticks li){text-wrap:wrap !important}
 :lang(ja) .nw{white-space:nowrap !important}
+
+/* Round: event promo video + pick-card Read more */
+.event .ev-video{margin:18px 0 0;width:min(240px,100%);display:flex;flex-direction:column;gap:10px}
+.event .ev-video .snap{padding:8px 8px 8px;transform:rotate(-1.5deg)}
+.event .ev-video iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:2px;background:#14151c}
+.event .ev-video figcaption{font-size:.8125rem;color:#5b5c6e;line-height:1.5}
+.pick .more{display:inline-block;margin-top:1em}
+@media(max-width:600px){.event .ev-video{margin-left:auto;margin-right:auto}}
+
+/* Round: event cards on phones. Date becomes a compact tag, text uses the full card width */
+@media(max-width:600px){
+  .event{grid-template-columns:1fr !important;gap:12px !important;padding:20px 18px !important}
+  .event .date{justify-self:start;display:inline-flex !important;align-items:baseline;gap:8px;padding:6px 16px !important;border-radius:999px !important}
+  .event .date span,.event .date b{display:inline !important;font-size:1rem !important;line-height:1.2 !important;letter-spacing:.06em}
+  .event h3{font-size:1.25rem;line-height:1.3}
+}
+
+/* Round: clearer workshop pick cards + public-workshop card */
+.pick .pick-tools{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:.2em 0 0}
+.pick .pick-tools b{font-size:.8125rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a4d00}
+:lang(zh-Hant) .pick .pick-tools b,:lang(ja) .pick .pick-tools b{font-size:.875rem;letter-spacing:.04em;text-transform:none}
+.nw-dates{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:1.1em 0 1.3em;padding:0}
+.nw-dates li{background:#f8da8d;color:#34364a;font-weight:700;font-size:.9375rem;line-height:1.3;padding:7px 16px;border-radius:999px;white-space:nowrap}
+.pick .pick-tools{display:block !important}
+.pick .pick-tools b{display:block;margin-bottom:2px}
+@media(max-width:600px){.nw-dates{gap:8px}.nw-dates li{font-size:.875rem;padding:6px 12px}}

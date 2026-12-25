@@ -714,8 +714,8 @@
       "d": "Practical masterclasses on storytelling, public speaking, stage presence and authentic delivery, plus fully customized corporate programs for your organization or offsite objectives. Available globally, in person and virtual, in English, Japanese and Mandarin."
     },
     "newH": "Meet the New You in 2027",
-    "newP": "A creative new-year workshop that blends LEGO®, improv, breathwork and visioning to build your 2027. Pilots in Taipei and Singapore.",
-    "newCta": "See dates",
+    "newP": "A 3-hour new-year workshop. Instead of setting goals, you build your 2027 with LEGO®, improv, breathwork and singing bowls.",
+    "newCta": "More details",
     "bespokeH": "Bespoke, not off the shelf",
     "bespoke": "I focus on impactful team coaching and workshops that create change over time, not standard corporate training.",
     "cta": "Plan a team session",
@@ -726,20 +726,22 @@
     "toolsH": "The tools behind the work",
     "toolsP": "Every session draws from my toolkit. Go deeper on any of them:",
     "toolsLsp": "LEGO® Serious Play®",
-    "newK": "New workshop",
+    "newK": "Public workshop",
     "bespoke2": "Not sure what’s best for your team? Let’s chat. Just like LEGO®, everything is customizable.",
     "pickH": "Pick by what you need",
     "pickP": "Each session starts from an outcome. The tools (LEGO®, improv, breathwork, singing bowls, strengths) sit underneath. Details and formats are in the menu below.",
     "pickWho": "Good for",
-    "pickOut": "What it means",
+    "pickOut": "You get",
     "pickWhen": "Best when",
+    "pickMore": "Read more",
     "pick": [
       {
         "e": "🌙",
         "t": "Build your Year",
-        "sub": "Meet the New You",
+        "sub": "New-year workshop",
+        "more": true,
         "who": "ERGs, open sessions, New Year kickoffs",
-        "out": "People look back, let go and set a clear direction for the year ahead.",
+        "out": "Look back, let go and set a clear direction for the year.",
         "when": "January or February, or any reset moment"
       },
       {
@@ -747,7 +749,7 @@
         "t": "Build your Team Vision",
         "sub": "LEGO® Serious Play®",
         "who": "Leadership teams, offsites, reorganisations",
-        "out": "A shared picture of priorities and direction that everyone helped build.",
+        "out": "A shared picture of priorities that everyone helped build.",
         "when": "Planning season, a new team, a change of direction"
       },
       {
@@ -763,7 +765,7 @@
         "t": "Build on your Strengths",
         "sub": "CliftonStrengths® · Enneagram",
         "who": "Teams, new managers, onboarding",
-        "out": "A shared language for how each person contributes and works under pressure.",
+        "out": "A shared language for how each person works and contributes.",
         "when": "Onboarding, team building, leadership programmes"
       },
       {
@@ -783,7 +785,11 @@
         "when": "Heavy seasons, after a hard quarter, wellbeing weeks"
       }
     ],
-    "tcLink": "Want to go deeper on a specific team challenge over time? That’s team coaching →"
+    "tcLink": "Want to go deeper on a specific team challenge over time? That’s team coaching →",
+    "newDates": [
+      "Taipei · 3 Jan",
+      "Singapore · 16 Jan"
+    ]
   },
   "consulting": {
     "h1": "Strategy for what’s next. With a “No BS” policy.",
@@ -835,6 +841,7 @@
     "followH": "Follow the journey",
     "followP": "New workshops, behind-the-scenes and Moon Exploration videos land here first.",
     "reg": "Details & registration",
+    "promo": "Promo video (in Mandarin)",
     "online": "Online",
     "note": "I’m in Taiwan until early January. Creators, universities and companies who’d like to work together are welcome to message me. Thank you for the podcast and school talk invitations 🥹",
     "map": "Map",

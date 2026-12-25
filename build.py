@@ -323,7 +323,13 @@ def fmt_date(d, lang):
     return f"{dt.year}年{dt.month}月{dt.day}日", f"{dt.month}月", str(dt.day)
 
 
-def event_card(ev, lang, c):
+def _evnb(h):
+    for t in ("遇見新的你", "台北西門町", "（台北・西門町）", "（新年發發發）", "（新年發發）"):
+        h = h.replace(t, f'<span class="nwb">{t}</span>')
+    return h
+
+
+def event_card(ev, lang, c, video=False):
     full, mon, day = fmt_date(ev["date"], lang)
     link = f'<a class="more" href="{ea(ev["link"])}" target="_blank" rel="noopener">{e(c["next"]["register"])} →</a>' if ev.get("link") else ""
     if ev.get("status"):
@@ -331,7 +337,12 @@ def event_card(ev, lang, c):
     if ev.get("map"):
         link += f'<a class="more" href="{ea(ev["map"])}" target="_blank" rel="noopener">{e(c["events"]["map"])} →</a>'
     link = f'<div class="ev-actions">{link}</div>'
-    return f"""<article class="event" data-date="{ev['date']}"><div class="date" aria-hidden="true"><span>{mon}</span><b>{day}</b></div><div><h3>{e(ev['title'][lang])}</h3><p class="meta"><time datetime="{ev['date']}">{e(full)}</time> · {e(ev['time'])} · {e(ev['place'][lang])}</p><p>{e(ev['desc'][lang])}</p>{link}</div></article>"""
+    vid = ""
+    if video and ev.get("video"):
+        cap = c["events"]["promo"]
+        vid = f'<figure class="ev-video"><div class="snap r1"><iframe src="https://www.youtube-nocookie.com/embed/{ev["video"]}?rel=0&amp;playsinline=1" title="{ea(ev["title"][lang])} – {ea(cap)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{e(cap)}</figcaption></figure>'
+    ida = f' id="{ev["id"]}"' if ev.get("id") else ""
+    return f"""<article class="event"{ida} data-date="{ev['date']}"><div class="date" aria-hidden="true"><span>{mon}</span><b>{day}</b></div><div><h3>{_evnb(e(ev['title'][lang]))}</h3><p class="meta"><time datetime="{ev['date']}">{e(full)}</time> · {e(ev['time'])} · {_evnb(e(ev['place'][lang]))}</p><p>{_evnb(e(ev['desc'][lang]))}</p>{link}{vid}</div></article>"""
 
 
 # ---------- pages ----------
@@ -523,10 +534,10 @@ def build_workshops(lang):
     for it in c["items"]:
         li = f'<ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in it["l"])}</ul>' if it.get("l") else ""
         items += f'<article class="card tilt reveal"><h3 class="ws-t"><span class="ic" aria-hidden="true">{it["e"]}</span><span class="ic-tx">{e(it["t"])}</span></h3><p class="meta">{e(it["m"])}</p><p>{e(it["d"])}</p>{li}</article>'
-    pick = "".join(f'<article class="card tilt reveal pick"><h3 class="ws-t"><span class="ic" aria-hidden="true">{p["e"]}</span><span class="ic-tx">{e(p["t"])}</span></h3><p class="meta">{e(p["sub"])}</p><dl class="pick-dl"><dt>{e(c["pickWho"])}</dt><dd>{e(p["who"])}</dd><dt>{e(c["pickOut"])}</dt><dd>{e(p["out"])}</dd><dt>{e(c["pickWhen"])}</dt><dd>{e(p["when"])}</dd></dl></article>' for p in c["pick"])
+    pick = "".join(f'<article class="card tilt reveal pick"><h3 class="ws-t"><span class="ic" aria-hidden="true">{p["e"]}</span><span class="ic-tx">{e(p["t"])}</span></h3><p class="meta">{e(p["sub"])}</p><dl class="pick-dl"><dt>{e(c["pickWho"])}</dt><dd>{e(p["who"])}</dd><dt>{e(c["pickOut"])}</dt><dd>{e(p["out"])}</dd><dt>{e(c["pickWhen"])}</dt><dd>{e(p["when"])}</dd></dl>{(chr(60)+"a class=more href="+chr(34)+path(lang,"events")+"#meet-the-new-you"+chr(34)+">"+e(c["pickMore"])+" →"+chr(60)+"/a>") if p.get("more") else ""}</article>' for p in c["pick"])
     body = f"""{page_hero(c['h1'], c['lead'], L[lang]['nav']['workshops'])}
 <section class="section" id="pick"><div class="wrap"><h2 class="reveal">{e(c['pickH'])}</h2><p class="muted reveal">{e(c['pickP'])}</p><div class="grid3">{pick}</div></div></section>
-<section class="section"><div class="wrap"><div class="card glow flag reveal"><div><p class="kicker">{e(c['flagK'])}</p><h2>⤴️ {e(c['flagH'])}</h2><p class="big">{e(c['flagP'])}</p><a class="btn" href="{path(lang,'unstuck')}">{e(c['flagCta'])} →</a></div></div><div class="card glow flag reveal" style="margin-top:34px"><div><p class="kicker">{e(c['newK'])}</p><h2>✨ {e(c['newH'])}</h2><p class="big">{e(c['newP'])}</p><a class="btn" href="{path(lang,'events')}">{e(c['newCta'])} →</a></div></div></div></section>
+<section class="section"><div class="wrap"><div class="card glow flag reveal"><div><p class="kicker">{e(c['flagK'])}</p><h2>⤴️ {e(c['flagH'])}</h2><p class="big">{e(c['flagP'])}</p><a class="btn" href="{path(lang,'unstuck')}">{e(c['flagCta'])} →</a></div></div><div class="card glow flag reveal" style="margin-top:34px"><div><p class="kicker">{e(c['newK'])}</p><h2>✨ {e(c['newH'])}</h2><p class="big">{e(c['newP']).replace('目標は立てず、','<span class="nwb">目標は立てず、</span>').replace('つくります。','<span class="nwb">つくります。</span>')}</p><ul class="nw-dates" aria-label="{ea(c['newK'])}">{"".join("<li>" + e(x) + "</li>" for x in c["newDates"])}</ul><a class="btn" href="{path(lang,'events')}#meet-the-new-you">{e(c['newCta'])} →</a></div></div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['menuH'])}</h2><div class="grid3">{items}</div></div></section>
 <section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['bespokeH'])}</h2><p class="big reveal">{e(c['bespoke'])}</p><p class="big reveal">{e(c['also']['d'])}</p><p class="big reveal">{e(c['bespoke2'])}</p><p class="big reveal"><a class="more" href="{path(lang,'coaching')}#teams">{e(c['tcLink'])}</a></p></div><figure class="snap r2 reveal"><img src="/assets/workshop-google.jpg" width="1000" height="1250" loading="lazy" alt="Hayley with a room full of people building at a LEGO workshop"></figure></div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['toolsH'])}</h2><p class="muted reveal">{e(c['toolsP'])}</p><div class="tools-grid reveal"><a class="tool-tile t1" href="{path(lang,'lego')}">{e(c['toolsLsp'])}</a><a class="tool-tile t2" href="{path(lang,'strengths')}">{e(L[lang]['nav']['strengths']).replace('CliftonStrengths','Clifton\u00adStrengths')}</a><a class="tool-tile t3" href="{path(lang,'enneagram')}">{e(L[lang]['nav']['enneagram'])}</a><a class="tool-tile t4" href="{path(lang,'improv')}">{e(L[lang]['nav']['improv'])}</a><a class="tool-tile t5" href="{path(lang,'breathwork')}">{e(L[lang]['nav']['breathwork'])}</a><a class="tool-tile t6" href="{path(lang,'unstuck')}">{e(' '.join(L[lang]['nav']['unstuck'].split(' ')[:2]))}</a></div></div></section>
@@ -551,8 +562,8 @@ def build_events(lang):
     ev = c["events"]
     up = upcoming(lang)
     past = [x for x in EVENTS if x["date"] < TODAY][::-1]
-    uphtml = "".join(event_card(x, lang, c) for x in up) or f'<p class="muted">{e(ev["none"])}</p>'
-    pasthtml = f'<h2>{e(ev["past"])}</h2><div class="events past">{"".join(event_card(x, lang, c) for x in past)}</div>' if past else ""
+    uphtml = "".join(event_card(x, lang, c, True) for x in up) or f'<p class="muted">{e(ev["none"])}</p>'
+    pasthtml = f'<h2>{e(ev["past"])}</h2><div class="events past">{"".join(event_card(x, lang, c, True) for x in past)}</div>' if past else ""
     soc = "".join(icon_link(s["name"], s["url"]) for n_ in ["LinkedIn", "Instagram", "Threads", "YouTube", "TikTok", "DJ Ice Bath"] for s in SITE["socials"] if s["name"] == n_ and s["url"])
     body = f"""{page_hero(ev['h1'], ev['lead'], L[lang]['nav']['events'])}
 <section class="section"><div class="wrap narrow"><h2>{e(ev['upcoming'])}</h2><div class="events">{uphtml}</div><aside class="hay-note reveal"><p class="hn-h"><span aria-hidden="true">💌</span> {e(ev['noteH'])}</p><p class="hn-b">{e(ev['note'])}</p></aside>{pasthtml}</div></section>
