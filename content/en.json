@@ -447,14 +447,14 @@
         ]
       }
     ],
-    "cta": "Time to write your own chapter 😉",
+    "cta": "Ready to explore your Moon? 😉",
     "factsK": "Meet Hayley Hsieh",
-    "endCap": "I’m Hayley. Your Moon Exploration Navigator.",
+    "endCap": "I’m your Moon Exploration Navigator. 🧭",
     "illoAlt": "Cartoon illustration of little Hayley holding a flag on the moon",
     "phaseL": "Moon {n} of 5",
     "tabWhy": "Why Moon Exploration",
     "moonsH": "My five moons",
-    "endCap2": "Let’s explore together :)"
+    "endCap2": ""
   },
   "coaching": {
     "h1": "Get unstuck. Move forward. Grow.",
@@ -957,16 +957,22 @@
     "k": "The story behind the name",
     "h": "Why “Moon Exploration”?",
     "p": [
-      "Two years ago, in my Co-Active Training Institute coaching course, the whole class took turns coaching me, one classmate after another. Then one of them froze. He had no questions left to ask.",
-      "Our trainer said just one thing:",
-      "I joked about finding aliens and doing the E.T. finger touch, then looked back at Earth from way up there, and the thing I’d been so stuck on suddenly looked small. “I don’t think it bothers me that much anymore.”",
-      "Sometimes you don’t need more analysis or answers. You just need a different viewpoint. I found my “moon” in my very first Moon Exploration, and it made me decide to help other people find theirs."
+      "Two years ago, I was in the “Balance” module of my Co-Active Training Institute coaching course, the part where we practise bringing in different perspectives, as random as possible.",
+      "I was the one being coached that day. The whole class took turns coaching me, one after another. By the time it got tricky, my next classmate got up there and completely froze. He couldn’t think of a single question left to ask me.",
+      "Our trainer just said one thing:",
+      "That was my first time going to the “moon.”",
+      "I joked that I wanted to find aliens and do the famous E.T. finger touch, then looked back at Earth from way up there. The thing I’d been so stuck on suddenly looked small. I told my class: “I don’t think it bothers me that much anymore.”",
+      "Sometimes you don’t need more analysis or answers. You just need a different viewpoint. I found my “moon” in my very first Moon Exploration. It was honestly unforgettable, and it made me decide to help other people find their own “moon,” too."
     ],
     "quote": "Take Hayley to the moon.",
     "cta": "Read the full story on LinkedIn",
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7529472631998447617",
     "short": "Moon Exploration began with one sentence in a coaching class. From way up there, the thing I was stuck on suddenly looked small. That new viewpoint is what I help people find.",
-    "more": "Read the full story"
+    "more": "Read the full story",
+    "ask": "What does your “Moon Exploration” look like?",
+    "moonsCta": "See my five moons",
+    "photoAlt": "Hayley looking surprised in front of a photo of the moon’s surface",
+    "photoCap": "I’ve been to the moon 🧑‍🚀"
   },
   "strengths": {
     "h1": "Everyone has superpowers. Do you know yours?",
@@ -1139,7 +1145,7 @@
         "f": "30 to 90 min · English, 中文 or 日本語"
       }
     ],
-    "cred": "18+ years at Sony, BCG and Google · ICF ACC coach · 1,000+ people coached or trained",
+    "cred": "18+ years at Sony, BCG and Google · ICF ACC coach · 1,000+ people coached & trained",
     "cta": "Book a free 30-min call",
     "more": "Learn more",
     "langs": "I can provide my services in English, 中文 or 日本語 upon request."

@@ -1797,3 +1797,29 @@ html[lang^=zh] .ws-h2{text-indent:-.5em}
 .pick .pick-tools{display:block !important}
 .pick .pick-tools b{display:block;margin-bottom:2px}
 @media(max-width:600px){.nw-dates{gap:8px}.nw-dates li{font-size:.875rem;padding:6px 12px}}
+
+/* Round: services block. Two-by-two bricks (shorter lines, easier to read) and a centred call-to-action */
+@media(min-width:901px){
+  .glance-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:38px 28px !important}
+  .glance-list .glance-row{display:flex !important;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 26px 20px !important;min-height:190px}
+  .glance-list .glance-row .g-main{grid-column:auto}
+  .glance-list .glance-row .g-go{grid-column:auto;margin-top:auto !important;padding-top:6px}
+}
+.glance .glance-cred,.glance .glance-langs{text-align:center}
+.glance .glance-cred{margin-top:2em}
+.glance .btn-book{display:flex !important;width:fit-content;margin:8px auto 0 !important}
+:lang(ja) .glance-row .g-main span{word-break:auto-phrase !important;text-wrap:wrap !important;max-width:none !important}
+.glance-row .g-main .nwb{white-space:nowrap !important}
+/* Round: moon photo teaser */
+.why-snap{max-width:280px;margin:0 auto}
+.why-snap figcaption{text-align:center;font-weight:700;font-size:.95rem;margin-top:12px;color:#34364a}
+.why-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:center;margin:.4em 0}
+.why-home-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:center;max-width:1000px;margin:0 auto}
+.why-ask{font-weight:700;font-size:1.1rem;margin:1.6em 0 0;color:#34364a}
+@media(max-width:820px){.why-grid,.why-home-grid{grid-template-columns:1fr;gap:28px}.why-snap{max-width:240px}.why-home-grid .why-snap{order:-1}}
+.why-grid .big{max-width:none !important;text-wrap:pretty}
+.why-grid .nw{white-space:normal !important}
+@media(min-width:821px){.why-grid{grid-template-columns:minmax(0,1fr) 240px;gap:28px}.why-grid .why-snap{max-width:240px}}
+.bricks>.brick h3.ic-t{font-size:1.28rem !important;line-height:1.25}
+.bricks>.brick h3.ic-t .ic{font-size:1.2em}
+.why-ask{font-weight:700 !important;font-size:1.1rem !important;margin:1.6em 0 0 !important}
