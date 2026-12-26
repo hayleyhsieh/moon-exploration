@@ -380,27 +380,27 @@
       {
         "k": "First Moon",
         "t": "A nerdy anime kid from Taiwan lands in Japan",
-        "p": "Growing up in a middle-class family in Taiwan, hard work was the key to opportunity. As a total anime nerd, I stubbornly taught myself Japanese by transcribing and singing anime songs from TV. That curiosity and a bit of stubbornness became my lifelong fuel. It led me to major in Japanese, win a national Japanese speech contest that took me to Japan, and earn a full scholarship for my Master’s there."
+        "p": "Growing up in a middle-class family in Taiwan, hard work was the key to opportunity. As a total anime nerd, I stubbornly taught myself Japanese by transcribing and singing anime songs from TV. That curiosity and a bit of stubbornness became my lifelong fuel. It led me to major in Japanese, win a national Japanese speech contest that took me to Japan, and earn a full scholarship for my Master’s there.\n\nThe night before my scholarship application was due, I woke up at 2am with one question in my head: “Is this really what you want?” (それでいいの？) I tore up my statement about becoming a Japanese teacher and rewrote it around business. That was the start of learning to listen to my own inner voice."
       },
       {
         "k": "Second Moon",
         "t": "A foreign saleswoman in Japan",
-        "p": "Landing a job at Sony was surreal, until I found out I was the first non-Japanese woman in sales, posted to Osaka for two years. I was the constant “special one”. My Tokyo Japanese didn’t cut it, so I learned the Osaka dialect. Prejudice was real, but stubbornness and positivity helped me turn the region’s worst camera sales into the top. That’s where I learned commitment, adaptability and delivering results in the unknown."
+        "p": "After finishing my Master’s, I landed a job at Sony. It felt surreal, until I found out I was the first non-Japanese woman in sales, posted to Osaka for two years. The job was physical: I carried TVs, hauled hydrogen tanks and kept a screwdriver in my bag, then dressed up to negotiate store displays.\n\nMy Tokyo Japanese didn’t cut it, so I learned the Osaka dialect. Prejudice against foreigners and women was real, but stubbornness and positivity helped me turn the region’s worst camera sales into the top. That’s where I learned commitment, adaptability and delivering results in the unknown."
       },
       {
         "k": "Third Moon",
         "t": "Sleepless nights in management consulting",
-        "p": "Joining BCG felt like entering a high-gravity environment. The pressure to constantly prove myself as a “perfect Japanese consultant” made me lose sight of myself. “Chameleon syndrome” hit hard, and I felt my identity fading. It taught me to protect my well-being and hold healthy boundaries, a principle that now shapes my coaching."
+        "p": "Joining BCG felt like entering a high-gravity environment. Every new project turned my world upside down: a different industry, different clients, different challenges. I learned a huge amount, fast.\n\nBut the sleepless nights were real. Colleagues even competed over who slept the least. The pressure to constantly prove myself as a “perfect Japanese consultant” made me lose sight of myself and sacrifice my health. “Chameleon syndrome” hit hard, and I felt my identity fading.\n\nI learned the hard way that I have to protect my well-being and hold healthy boundaries, a principle that now shapes how I work and how I coach."
       },
       {
         "k": "Fourth Moon",
         "t": "Unlimited “Google Search” in real life",
-        "p": "Joining Google led me from Tokyo to Singapore, my third home. Working there felt like having an unlimited Google Search in real life: you take the initiative, lead diverse projects and keep learning. Its culture of learning ignited my passion for empowering others. I ran LEGO® Communication Workshops, became a certified LEGO® Serious Play® facilitator, and became an internal coach, an award-winning one, with a 4.91/5 average rating."
+        "p": "Working at Google felt like having an unlimited Google Search in real life: you take the initiative, lead diverse projects and keep learning. Google offered countless learning opportunities, including a transfer from Tokyo to Singapore, where I explored a new country and found my third home.\n\nAlongside my core job, I found my true passion through internal exploration. I became an award-winning internal career coach, ran LEGO® workshops and became a certified LEGO® Serious Play® facilitator. These experiences showed me how much I love helping people grow, so I kept training to become a better coach.\n\nBut I got stuck. From 2024 to 2026 alone, I applied for 189 internal roles globally, wanting to grow my career within Google. I got 6 interviews, the feedback was great, yet the answer was always “someone else is a better fit.”"
       },
       {
         "k": "Fifth Moon",
         "t": "From Explorer to Navigator",
-        "p": "After 18+ years across Sony, BCG and Google, I’ve learned that growth rarely follows a straight line. In 2026 a wrist surgery left me one-handed for months, and in that forced pause I turned to sound and rhythm to process what words couldn’t hold. That’s how DJ Ice Bath, my music project and reset button, was born. Today I combine business strategy, coaching, facilitation and people development to help individuals and organizations find their next growth path. I don’t hand you a predetermined map. I help you explore, make sense of what you find, and create a path that is uniquely yours."
+        "p": "In 2026, a wrist surgery left me one-handed for months. In that forced pause, I turned to sound and rhythm to process what words couldn’t hold, and [dj]DJ Ice Bath[/dj], my music project and reset button, was born.\n\nThen, to my surprise, after 12 years at Google, I was laid off. It stung. But, interestingly, the “golden handcuffs” came off. I realized I already knew what I wanted to do, but I had been waiting for permission.\n\nSo I finally decided to become a CEO: CEO of my life and CEO of my own company. After the surgery and the layoff, I know what it feels like when life changes on you, and I want to help others navigate their own changes and challenges. I’m your Navigator, helping you find your “moon”: your next move.\n\n> Going through a layoff or a big transition yourself? [coach]I’m here for you.[/coach] 🤗"
       }
     ],
     "factsH": "Who is Hayley Hsieh?",
@@ -454,7 +454,9 @@
     "phaseL": "Moon {n} of 5",
     "tabWhy": "Why Moon Exploration",
     "moonsH": "My five moons",
-    "endCap2": ""
+    "endCap2": "",
+    "layoffVid": "From Layoff to CEO (video)",
+    "layoffVidT": "From Layoff to CEO"
   },
   "coaching": {
     "h1": "Get unstuck. Move forward. Grow.",

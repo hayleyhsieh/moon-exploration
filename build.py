@@ -442,13 +442,27 @@ LITTLE_HAYLEY = """<svg class="little-hayley" viewBox="0 0 240 290" role="img" a
 </svg>"""
 
 
+def _moonp(txt, lang):
+    out = []
+    for x in txt.split("\n\n"):
+        cls = ""
+        if x.startswith("> "):
+            x, cls = x[2:], ' class="moon-note"'
+        h = e(x)
+        h = h.replace("[dj]", f'<a class="nwb" href="{path(lang, "dj-ice-bath")}">').replace("[/dj]", "</a>")
+        h = h.replace("[coach]", f'<a href="{SITE["booking"]}" target="_blank" rel="noopener">').replace("[/coach]", "</a>")
+        out.append(f"<p{cls}>{h}</p>")
+    return "".join(out)
+
+
 def build_story(lang):
     c = L[lang]["story"]
     photos = [("moon1-little.jpg", 900, 675), ("moon2-sony.jpg", 1000, 750), ("moon3-bcg.jpg", 1000, 629), ("moon4-google.jpg", 800, 1000), ("moon5-bali.jpg", 800, 1422)]
-    moons = "".join(f'<article class="moon-card reveal" data-i="{i}"><figure class="snap r{i%3}"><img src="/assets/{photos[i][0]}" width="{photos[i][1]}" height="{photos[i][2]}" loading="lazy" alt="{ea(m["t"])}"></figure><div><p class="kicker mk">{moon_phase_svg(i, 26)}<span>{e(m["k"])}</span></p><h2>{e(m["t"])}</h2><p>{e(m["p"])}</p></div></article>' for i, m in enumerate(c["moons"]))
+    moons = "".join(f'<article class="moon-card reveal" data-i="{i}"><figure class="snap r{i%3}"><img src="/assets/{photos[i][0]}" width="{photos[i][1]}" height="{photos[i][2]}" loading="lazy" alt="{ea(m["t"])}"></figure><div><p class="kicker mk">{moon_phase_svg(i, 26)}<span>{e(m["k"])}</span></p><h2>{e(m["t"])}</h2>{_moonp(m["p"], lang)}</div></article>' for i, m in enumerate(c["moons"]))
     w = L[lang]["why"]
     pol = f'<figure class="snap r1 reveal why-snap"><img src="/assets/hayley-moon.jpg" width="720" height="900" loading="lazy" alt="{ea(w["photoAlt"])}"><figcaption>{e(w["photoCap"])}</figcaption></figure>'
     whysec = f"""<section class="section why" id="why"><div class="wrap narrow"><p class="kicker reveal">{e(w['k'])}</p><h2 class="reveal">{e(w['h'])}</h2><p class="big reveal">{e(w['p'][0])}</p><p class="big reveal">{e(w['p'][1])}</p><p class="big reveal">{e(w['p'][2])}</p><blockquote class="moon-quote reveal">“{e(w['quote'])}” 🌕</blockquote><div class="why-grid"><div><p class="big reveal">{e(w['p'][3])}</p><p class="big reveal">{e(w['p'][4])}</p></div>{pol}</div><p class="big reveal">{e(w['p'][5])}</p><p class="why-ask reveal">{e(w['ask'])}</p></div></section>"""
+    lv = f'<figure class="layoff-video reveal"><div class="snap r1"><iframe src="https://www.youtube-nocookie.com/embed/lRbYHyjn808?rel=0&amp;playsinline=1" title="{ea(c["layoffVidT"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{e(c["layoffVid"])}</figcaption></figure>'
     jump = f'<nav class="jump" aria-label="{ea(c["h1"])}"><a href="#who">{e(L[lang]["nav"]["storyWho"])}</a><a href="#why">{e(c["tabWhy"])}</a><a href="#moons">{e(c["moonsH"])}</a></nav>'
     endpic = f'<section class="section"><div class="wrap narrow end-photo"><figure class="snap r1 reveal"><img src="/assets/hayley.jpg" width="450" height="600" loading="lazy" alt="{ea(L[lang]["meet"]["alt"])}"><figcaption>{e(c["endCap"])}{('<br><span class="cap2">'+e(c["endCap2"])+"</span>") if c["endCap2"] else ""}</figcaption></figure></div></section>'
     facts = "".join(f'<div class="fact fact-open reveal"><h3>{e(f["h"])}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in f["l"])}</ul></div>' for i, f in enumerate(c["facts"]))
@@ -456,7 +470,7 @@ def build_story(lang):
 {jump}
 <section class="section" id="who"><div class="wrap narrow"><p class="kicker reveal">{e(c['factsK'])}</p><h2 class="reveal">{e(c['factsH'])}</h2>{facts}</div></section>
 {whysec}
-<section class="section" id="moons"><div class="wrap timeline-wrap"><h2 class="reveal moons-h">{e(c['moonsH'])}</h2><div class="timeline">{moons}</div></div></section>
+<section class="section" id="moons"><div class="wrap timeline-wrap"><h2 class="reveal moons-h">{e(c['moonsH'])}</h2><div class="timeline">{moons}</div>{lv}</div></section>
 {endpic}
 {cta(lang, c['cta'])}"""
     return body, None
