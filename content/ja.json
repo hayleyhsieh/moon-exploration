@@ -456,7 +456,9 @@
     "moonsH": "私の5つの月",
     "endCap2": "",
     "layoffVid": "レイオフからCEOへ（動画）",
-    "layoffVidT": "レイオフからCEOへ"
+    "layoffVidT": "レイオフからCEOへ",
+    "recVid": "片手でのリカバリー（動画）",
+    "recVidT": "片手でのリカバリー"
   },
   "coaching": {
     "h1": "行き詰まりから抜け出し、前へ。そして成長を。",
@@ -941,7 +943,8 @@
     ],
     "sign": "Stay cool. Breathe. 🧊😎🤟🏻",
     "vinylAlt": "DJ Ice Bath の落書きがラベルになった、回るレコード",
-    "avatarAlt": "DJ Ice Bath：アヒルと一緒にアイスバスでくつろぐヘイリーの手描きイラスト"
+    "avatarAlt": "DJ Ice Bath：アヒルと一緒にアイスバスでくつろぐヘイリーの手描きイラスト",
+    "shortT": "DJ Ice Bathの動画"
   },
   "teaser": {
     "h2": "そう、サウンドトラックもあります。",

@@ -463,6 +463,8 @@ def build_story(lang):
     pol = f'<figure class="snap r1 reveal why-snap"><img src="/assets/hayley-moon.jpg" width="720" height="900" loading="lazy" alt="{ea(w["photoAlt"])}"><figcaption>{e(w["photoCap"])}</figcaption></figure>'
     whysec = f"""<section class="section why" id="why"><div class="wrap narrow"><p class="kicker reveal">{e(w['k'])}</p><h2 class="reveal">{e(w['h'])}</h2><p class="big reveal">{e(w['p'][0])}</p><p class="big reveal">{e(w['p'][1])}</p><p class="big reveal">{e(w['p'][2])}</p><blockquote class="moon-quote reveal">“{e(w['quote'])}” 🌕</blockquote><div class="why-grid"><div><p class="big reveal">{e(w['p'][3])}</p><p class="big reveal">{e(w['p'][4])}</p></div>{pol}</div><p class="big reveal">{e(w['p'][5])}</p><p class="why-ask reveal">{e(w['ask'])}</p></div></section>"""
     lv = f'<figure class="layoff-video reveal"><div class="snap r1"><iframe src="https://www.youtube-nocookie.com/embed/lRbYHyjn808?rel=0&amp;playsinline=1" title="{ea(c["layoffVidT"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{e(c["layoffVid"])}</figcaption></figure>'
+    rv = f'<figure class="layoff-video rec-video reveal"><div class="snap r2"><iframe src="https://www.youtube-nocookie.com/embed/WCRbHDUCxYI?rel=0&amp;playsinline=1" title="{ea(c["recVidT"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{e(c["recVid"])}</figcaption></figure>'
+    vpair = f'<div class="video-pair">{rv}{lv}</div>'
     jump = f'<nav class="jump" aria-label="{ea(c["h1"])}"><a href="#who">{e(L[lang]["nav"]["storyWho"])}</a><a href="#why">{e(c["tabWhy"])}</a><a href="#moons">{e(c["moonsH"])}</a></nav>'
     endpic = f'<section class="section"><div class="wrap narrow end-photo"><figure class="snap r1 reveal"><img src="/assets/hayley.jpg" width="450" height="600" loading="lazy" alt="{ea(L[lang]["meet"]["alt"])}"><figcaption>{e(c["endCap"])}{('<br><span class="cap2">'+e(c["endCap2"])+"</span>") if c["endCap2"] else ""}</figcaption></figure></div></section>'
     facts = "".join(f'<div class="fact fact-open reveal"><h3>{e(f["h"])}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in f["l"])}</ul></div>' for i, f in enumerate(c["facts"]))
@@ -470,7 +472,7 @@ def build_story(lang):
 {jump}
 <section class="section" id="who"><div class="wrap narrow"><p class="kicker reveal">{e(c['factsK'])}</p><h2 class="reveal">{e(c['factsH'])}</h2>{facts}</div></section>
 {whysec}
-<section class="section" id="moons"><div class="wrap timeline-wrap"><h2 class="reveal moons-h">{e(c['moonsH'])}</h2><div class="timeline">{moons}</div>{lv}</div></section>
+<section class="section" id="moons"><div class="wrap timeline-wrap"><h2 class="reveal moons-h">{e(c['moonsH'])}</h2><div class="timeline">{moons}</div>{vpair}</div></section>
 {endpic}
 {cta(lang, c['cta'])}"""
     return body, None
@@ -628,10 +630,11 @@ def build_dj(lang):
     meet = "".join(f'<p class="big reveal">{e(x)}</p>' for x in c["c"])
     body = f"""<section class="page-hero dj-hero"><div class="wrap dj-top"><p class="kicker">Moon Exploration × DJ Ice Bath</p><h1>{e(c['h1'])}</h1><p class="lead">{e(c['lead'])}</p><figure class="snap r0 dj-big"><img src="/assets/dj-alpaca.jpg" width="1600" height="900" alt="{ea(c['photoAlt'])}"></figure><div class="cta-row dj-btns"><a class="btn btn-coral" href="{ea(MUSIC['playlist'])}" target="_blank" rel="noopener">{e(c['yt'])}</a>{follow}<a class="btn btn-ghost" href="{L[lang]['liLinks']['dj']}" target="_blank" rel="noopener">{e(L[lang]['liStory'])} →</a></div></div></section>
 <section class="section"><div class="wrap narrow"><p class="big reveal">{e(c['p1'])}</p><p class="big reveal">{e(c['p2'])}</p></div></section>
-<section class="section dj-meet"><div class="wrap split"><div><img class="djlogo reveal" src="/assets/dj-avatar.png" width="200" height="200" alt="{ea(c['avatarAlt'])}"><h2 class="reveal">{e(c['meetH'])}</h2>{meet}<p class="big reveal dj-sign">{e(c['sign'])}</p></div>{vinyl}</div></section>
+<section class="section dj-meet"><div class="wrap split"><div><img class="djlogo reveal" src="/assets/dj-avatar.png" width="200" height="200" alt="{ea(c['avatarAlt'])}"><h2 class="reveal">{e(c['meetH'])}</h2>{meet}<p class="big reveal dj-sign">{e(c['sign'])}</p></div><figure class="dj-short reveal"><div class="snap r1"><iframe src="https://www.youtube-nocookie.com/embed/GK_ZzOM1jPM?rel=0&amp;playsinline=1" title="{ea(c['shortT'])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></figure></div></section>
 <section class="section"><div class="wrap narrow listen reveal"><h2>{listenH}</h2><div class="soc big-soc">{plat}</div></div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['albumsH'])}</h2><div class="albums">{albs}</div></div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['singlesH'])}</h2><div class="albums singles">{sing}</div></div></section>
+{('<section class="section dj-vinyl-end"><div class="wrap narrow">'+vinyl+'</div></section>') if vinyl else ''}
 <section class="section"><div class="wrap narrow"><p class="reveal"><a class="more" href="{path(lang,'workshops')}">{e(c['cross'])}</a></p></div></section>
 {cta(lang, c['cta'])}"""
     rec = lambda t: {"@type": "MusicRecording", "name": t["title"], "url": t["url"], "byArtist": {"@id": f"{BASE}/#djicebath"}}

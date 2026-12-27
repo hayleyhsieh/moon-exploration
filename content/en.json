@@ -9,8 +9,8 @@
     "tagline": "Strategy + play, for people and businesses ready for their next move"
   },
   "nav": {
-    "story": "My story",
-    "services": "My services",
+    "story": "My Story",
+    "services": "My Services",
     "coaching": "Coaching",
     "workshops": "Workshops",
     "consulting": "Consulting",
@@ -28,7 +28,7 @@
     "tools": "LEGO® · CliftonStrengths · Enneagram · Improv · Breathwork & Sound",
     "speaking": "Speaking",
     "lego": "LEGO® Serious Play® & Coaching",
-    "testimonials": "Client stories",
+    "testimonials": "Client Stories",
     "search": "Search",
     "searchH": "Search this site",
     "searchPh": "Try “team workshop”, “ADHD”, “couples”…",
@@ -39,7 +39,7 @@
     "kicker_home": "Moon Exploration",
     "breathwork": "Breathwork & Sound",
     "improv": "Improv",
-    "storyWho": "About me",
+    "storyWho": "About Me",
     "bookShort": "Book a call",
     "ctaDefault": "Ready when you are 🌙",
     "ctaFaq": "Still wondering? Ask me anything 💬",
@@ -368,13 +368,13 @@
     "legal": "© 2026 Moon Exploration Pte. Ltd. (UEN: 202643536H). All rights reserved. Designed with love by Hayley.",
     "lego": "LEGO® and LEGO® SERIOUS PLAY® are trademarks of the LEGO® Group, which does not sponsor, authorize or endorse this site.",
     "langs": "Language",
-    "gA": "My services",
-    "gB": "Tools & methods",
+    "gA": "My Services",
+    "gB": "Tools & Methods",
     "gC": "More",
     "barBook": "Book a free Exploration Call"
   },
   "story": {
-    "h1": "My story",
+    "h1": "My Story",
     "lead": "Who I am, why Moon Exploration exists, and how I got here, one moon at a time.",
     "moons": [
       {
@@ -453,10 +453,12 @@
     "illoAlt": "Cartoon illustration of little Hayley holding a flag on the moon",
     "phaseL": "Moon {n} of 5",
     "tabWhy": "Why Moon Exploration",
-    "moonsH": "My five moons",
+    "moonsH": "My Five Moons",
     "endCap2": "",
     "layoffVid": "From Layoff to CEO (video)",
-    "layoffVidT": "From Layoff to CEO"
+    "layoffVidT": "From Layoff to CEO",
+    "recVid": "One-handed recovery (video)",
+    "recVidT": "One-handed recovery"
   },
   "coaching": {
     "h1": "Get unstuck. Move forward. Grow.",
@@ -941,7 +943,8 @@
     ],
     "sign": "Stay cool. Breathe. 🧊😎🤟🏻",
     "vinylAlt": "A spinning vinyl record with the DJ Ice Bath doodle on its label",
-    "avatarAlt": "DJ Ice Bath: a hand-drawn cartoon of Hayley relaxing in an ice bath with a rubber duck"
+    "avatarAlt": "DJ Ice Bath: a hand-drawn cartoon of Hayley relaxing in an ice bath with a rubber duck",
+    "shortT": "DJ Ice Bath video"
   },
   "teaser": {
     "h2": "And yes, there’s a soundtrack.",
@@ -1111,7 +1114,7 @@
   "tagline": "Strategy + Play, for people and businesses ready for their next move",
   "glance": {
     "k": "In 10 seconds",
-    "h": "My services",
+    "h": "My Services",
     "sub": "Pick the line that sounds like you. Each one opens a clear page.",
     "rows": [
       {

@@ -1829,3 +1829,15 @@ html[lang^=zh] .ws-h2{text-indent:-.5em}
 .layoff-video .snap{padding:8px;transform:rotate(1.5deg)}
 .layoff-video iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:2px;background:#14151c}
 .layoff-video figcaption{font-weight:700;font-size:.95rem;color:#34364a}
+
+/* round: DJ Ice Bath short video (right) + vinyl at the end of the page */
+.dj-meet .dj-short{margin:0;width:min(280px,100%);justify-self:center;position:sticky;top:104px}
+.dj-short .snap{padding:8px;transform:rotate(1.5deg)}
+.dj-short iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:2px;background:#14151c}
+.dj-vinyl-end .vinyl{margin:0 auto;max-width:300px}
+@media (max-width:900px){.dj-meet .dj-short{position:static;width:min(260px,100%);margin-top:28px}}
+
+/* round: two videos side by side (recovery first, then layoff) */
+.video-pair{display:flex;flex-wrap:wrap;gap:36px 32px;justify-content:center;align-items:center;margin:44px auto 0}
+.video-pair .layoff-video{margin:0}
+.video-pair{align-items:flex-start;gap:40px 36px}
