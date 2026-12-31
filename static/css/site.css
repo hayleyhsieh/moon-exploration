@@ -1841,3 +1841,30 @@ html[lang^=zh] .ws-h2{text-indent:-.5em}
 .video-pair{display:flex;flex-wrap:wrap;gap:36px 32px;justify-content:center;align-items:center;margin:44px auto 0}
 .video-pair .layoff-video{margin:0}
 .video-pair{align-items:flex-start;gap:40px 36px}
+
+.section.tight{padding-top:8px;padding-bottom:8px}
+.bridge{text-align:center;margin:0}
+.bridge{margin:44px 0 -18px}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gym-lock{display:flex;gap:22px;align-items:flex-start;padding:26px 28px;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,#252638 0%,#14151c 60%);color:#f5f3ee;border:2px solid #3a3b52;box-shadow:0 0 0 3px rgba(240,179,71,.0),0 18px 40px rgba(20,21,28,.35);position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.gym-lock::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);pointer-events:none}
+.gym-lock .gl-ico{font-size:2.6rem;line-height:1;filter:drop-shadow(0 0 12px rgba(240,179,71,.55));flex:none;animation:glFloat 3s ease-in-out infinite}
+.gym-lock .gl-k{font-family:'Press Start 2P',var(--font);font-size:.62rem;letter-spacing:.06em;line-height:1.6;color:var(--gold-soft);text-transform:uppercase;margin:0 0 .9em}
+.gym-lock h3{margin:0 0 .3em;font-size:1.35rem;color:#fff}
+.gym-lock p{margin:0;color:rgba(245,243,238,.82);font-size:.95rem}
+.gym-lock .gl-hint{margin-top:.7em;color:var(--gold-soft);font-weight:700}
+.gl-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.gl-row input{flex:1 1 200px;min-width:0;padding:13px 16px;border-radius:10px;border:2px solid #4a4b66;background:#0e0f15;color:#fff;font:inherit;font-size:1rem;letter-spacing:.04em}
+.gl-row input::placeholder{color:rgba(245,243,238,.45)}
+.gl-row input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,179,71,.25)}
+.gl-row .btn{margin-top:0;flex:none}
+.gym-lock .gl-msg{min-height:1.4em;margin-top:12px;font-weight:700;color:#ffd25e}
+.gym-lock noscript a{color:var(--gold-soft)}
+.gym-lock.open{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,179,71,.35),0 0 40px rgba(240,179,71,.35)}
+.gym-lock.open .gl-k{color:#fff}
+.gym-lock.shake{animation:glShake .4s}
+@keyframes glShake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes glFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.gym-lock .gl-ico,.gym-lock.shake{animation:none}}
+@media (max-width:560px){.gym-lock{flex-direction:column;gap:12px;padding:22px 20px}}
