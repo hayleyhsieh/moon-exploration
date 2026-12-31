@@ -57,6 +57,7 @@ Needs only Python 3: `python3 build.py` creates the `dist/` folder; `cd dist && 
 - **Calm mode / larger text** buttons are in the footer and are remembered per visitor.
 
 ## Hidden page: Hayley's Get Unstuck Gym (Hayley 的解除卡關練功室)
-- Address: `/unstuck-handbook/` (English), `/zh-hant/unstuck-handbook/`, `/ja/unstuck-handbook/`. It isn't in the menu, search box, sitemap or Google.
+- Address: `/unstuck-gym/` (English), `/zh-hant/unstuck-gym/`, `/ja/unstuck-gym/`. It isn't in the menu, search box, sitemap or Google.
+- The old `/unstuck-handbook/` addresses are in the student surveys and redirect here. Keep those redirects.
 - Words, passphrases and video IDs: `content/handbook.json`. Capitals and spaces in the passphrase don't matter.
 - The passphrase is a fun gate, not real security, so don't put anything private on the page.

@@ -1,4 +1,4 @@
-/* /unstuck-handbook/: passphrase, fill-in answers and summary. Answers stay in this browser (localStorage). */
+/* /unstuck-gym/: passphrase, fill-in answers and summary. Answers stay in this browser (localStorage). */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
