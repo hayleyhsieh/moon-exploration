@@ -843,13 +843,14 @@ def build_wechat(lang="en"):
 
 
 HB = json.loads((ROOT / "content/handbook.json").read_text("utf-8"))
-HB_SLUG = "unstuck-handbook"
+HB_SLUG = "unstuck-gym"
+HB_OLD = "unstuck-handbook"  # address used in the Dec 2026 student surveys: must keep redirecting
 for _l in LANGS:
     L[_l]["pages"][HB_SLUG] = {"title": HB[_l]["title"], "desc": HB[_l]["desc"]}
 
 
 def build_handbook(lang):
-    """Hidden, interactive handbook at /unstuck-handbook/. The passphrase is a playful gate, not real security."""
+    """Hidden, interactive page at /unstuck-gym/. The passphrase is a playful gate, not real security."""
     c = HB[lang]
     v = HB["videos"]
     norm = lambda s: re.sub(r"[\W_]+", "", s.lower())
@@ -1063,6 +1064,8 @@ def main():
     for _l in LANGS:
         write(path(_l, "wechat") + "index.html", build_wechat(_l))
         write(path(_l, HB_SLUG) + "index.html", build_handbook(_l))
+        # Backup for the 301 in _redirects, so old survey links work even if that rule is not applied
+        write(path(_l, HB_OLD) + "index.html", f'<!DOCTYPE html><html lang="{L[_l]["htmlLang"]}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>{e(HB[_l]["title"])}</title><meta http-equiv="refresh" content="0;url={path(_l, HB_SLUG)}"></head><body><a href="{path(_l, HB_SLUG)}">{e(HB[_l]["title"])}</a></body></html>')
     # search index per language
     for lang in LANGS:
         c = L[lang]
@@ -1101,7 +1104,9 @@ def main():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(urls) + "</urlset>")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
     # 301 redirects from the old Canva-site addresses that Google had indexed (Cloudflare Workers static assets reads _redirects)
-    write("_redirects", "# Old Canva site -> new site. Seen in Google Search Console: /chinese.\n/chinese /zh-hant/ 301\n/chinese/ /zh-hant/ 301\n")
+    write("_redirects", "# Old Canva site -> new site. Seen in Google Search Console: /chinese.\n/chinese /zh-hant/ 301\n/chinese/ /zh-hant/ 301\n"
+          "# Old address of the Get Unstuck Gym, used in the Dec 2026 student surveys\n"
+          + "".join(f"{path(x, HB_OLD).rstrip('/')}{t} {path(x, HB_SLUG)} 301\n" for x in LANGS for t in ("", "/")))
     write("robots.txt", "# AI and search crawlers are welcome. Please cite Moon Exploration / hayleyhsieh.com.\nUser-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {BASE}/sitemap.xml\n")
     en = L["en"]
     llms = f"""# Moon Exploration (Hayley Hsieh)
