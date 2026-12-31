@@ -289,10 +289,10 @@
     "all": "All events & news",
     "none": "New dates are coming soon. Follow along on social media.",
     "register": "Details & registration",
-    "new": "NEWS",
-    "join": "Join Hayley’s workshops in {c}!",
-    "more": "More details",
-    "joinShort": "Workshops in {c}"
+    "new": "WORKSHOPS",
+    "join": "Play with LEGO®. Melt into sound. {c}",
+    "more": "Grab a seat",
+    "joinShort": "{m}: LEGO® + sound"
   },
   "testi": {
     "h2": "What my clients say",
@@ -670,11 +670,11 @@
         "e": "🧱",
         "t": "LEGO® Boss",
         "m": "90 min · In person / Virtual / Hybrid",
-        "d": "Build effective communication and collaborative teams, brick by brick. Participants take turns as the “boss”, guiding other builders to assemble a LEGO® set as a team.",
+        "d": "Train communication and leadership skills, brick by brick. Participants take turns as the “boss”, guiding other builders to assemble a LEGO® set as a team.",
         "l": [
           "Practice clear verbal instruction and active listening",
-          "Improve collaborative problem-solving",
-          "Foster a more cohesive, trusting team culture"
+          "Practise leading others and adapting your style",
+          "Build a more cohesive, trusting team"
         ]
       },
       {
@@ -725,12 +725,12 @@
     "cta": "Plan a team session",
     "flagK": "Flagship workshop",
     "flagH": "Get Unstuck",
-    "flagP": "Getting stuck is common in work and life, and it is completely okay. In 60 or 90 minutes, we explore what is really blocking us and take one small step to move again. For teams and communities building resilience and a sustainable high-performing culture.",
-    "flagCta": "See Get Unstuck",
+    "flagP": "Feeling stuck is normal. In 60 or 90 minutes, we find what is really holding you back and take one small step to move again. For teams and communities building resilience.",
+    "flagCta": "See workshop details",
     "toolsH": "The tools behind the work",
     "toolsP": "Every session draws from my toolkit. Go deeper on any of them:",
     "toolsLsp": "LEGO® Serious Play®",
-    "newK": "Public workshop",
+    "newK": "Public workshop · Build your Year",
     "bespoke2": "Not sure what’s best for your team? Let’s chat. Just like LEGO®, everything is customizable.",
     "pickH": "Pick by what you need",
     "pickP": "Each session starts from an outcome. The tools (LEGO®, improv, breathwork, singing bowls, strengths) sit underneath. Details and formats are in the menu below.",
@@ -758,10 +758,10 @@
       },
       {
         "e": "🧱",
-        "t": "Build Communication & Trust",
+        "t": "Build Communication & Leadership",
         "sub": "LEGO® Boss",
         "who": "Teams that need to work better together",
-        "out": "Clearer instructions, better listening, more trust.",
+        "out": "Clearer instructions, better listening, and the confidence to lead.",
         "when": "A new team, cross-team projects, remote-to-office shifts"
       },
       {
@@ -793,7 +793,9 @@
     "newDates": [
       "Taipei · 3 Jan",
       "Singapore · 16 Jan"
-    ]
+    ],
+    "pickDates": "See dates",
+    "menuP": "Every session starts from the outcome you want. Tap one to see what we do."
   },
   "consulting": {
     "h1": "Strategy for what’s next. With a “No BS” policy.",
@@ -1076,7 +1078,7 @@
   },
   "unstuck": {
     "h1": "Get unstuck.",
-    "lead": "Find a way forward that works for you. Loved by 1000+ global attendees.",
+    "lead": "A 60 or 90-minute workshop, or 1:1 coaching, to find what is holding you back and take one small step. Loved by 1,000+ attendees.",
     "faceStuck": "I’m feeling stuck.",
     "faceTry": "Try these with Coach Hayley.",
     "opts": [
@@ -1116,14 +1118,15 @@
     "gymH": "Hayley’s Get Unstuck Gym",
     "gymP": "Short exercises you can try by yourself, any time.",
     "gymCta": "Unlock",
-    "bridgeH": "Want company on the way?",
+    "bridgeH": "Rather start on your own?",
     "apprH": "There’s no one right way to get unstuck.",
     "apprP": "As a coach, I offer different tools to help you find clarity. Not every tool fits everyone, and that’s ok. Feeling stuck doesn’t mean you’re not trying hard enough; sometimes the approach just doesn’t suit you. There’s no single “right” way to think, work, learn or move forward.",
     "gymHint": "Passphrase: Two words. (Hint: which page are you on?)",
     "gymPh": "Type the passphrase",
     "gymNo": "Almost! Check the name of this page again.",
     "gymYes": "Unlocked! Opening the door…",
-    "gymKOpen": "Secret room · Unlocked"
+    "gymKOpen": "Secret room · Unlocked",
+    "wsCta": "Plan a Get Unstuck session"
   },
   "tagline": "Strategy + Play, for people and businesses ready for their next move",
   "glance": {
@@ -1208,14 +1211,15 @@
   },
   "speaking": {
     "h1": "Talks that spark real change",
-    "lead": "I help audiences get practical ideas on human potential, leadership and handling change at work. I draw on nearly two decades at Sony, BCG and Google. Every keynote or custom session is built to start real conversations, not just fill a slot.",
+    "lead": "I help audiences get practical ideas on human potential, leadership and handling change at work. I draw on nearly two decades at Sony, BCG and Google. Every keynote or custom session is built to start real conversations, not just fill a slot. I also speak at universities and student events.",
     "topicsH": "Topics (examples)",
     "topics": [
       "How to be more human and grow in the AI world",
       "Leadership in the Age of AI",
       "Coaching culture",
       "Human skills for the future",
-      "Career & growth",
+      "Build your career: what I wish I knew at 22",
+      "Build your creativity: open your mind with LEGO® bricks",
       "Life is like a Moon Exploration",
       "How to Get Unstuck",
       "Designing your life",
@@ -1236,15 +1240,61 @@
       "Executive retreats",
       "Sales kickoffs",
       "Innovation days",
-      "Learning & development programs",
+      "L&D programs",
       "Manager development",
       "Women’s leadership events",
-      "AI and future-of-work conferences"
+      "AI & future-of-work events",
+      "University career talks",
+      "Alumni & student events"
     ],
     "formatH": "How it works",
     "formatP": "In person or online, anywhere in the world. English, 中文 (Mandarin) or 日本語. A keynote can stand alone, or be paired with a workshop so the ideas turn into action.",
-    "ctaH": "Booking a conference, offsite or company event?",
-    "ctaP": "Tell me the audience, the date and what you want people to feel or do afterwards."
+    "ctaH": "Planning a talk or event?",
+    "ctaP": "Conferences, offsites, company or campus events: tell me the audience, the date and what you want people to feel or do afterwards.",
+    "watchH": "Watch me speak",
+    "watchP": "A talk and student Q&A at National Taiwan University, with the Department of Japanese Language and Literature.",
+    "cap1": "Talk at NTU, Department of Japanese Language and Literature",
+    "cap2": "Q&A with the students",
+    "topicGroups": [
+      [
+        "AI & leadership",
+        [
+          "How to be more human and grow in the AI world",
+          "Leadership in the Age of AI",
+          "Coaching culture",
+          "Human skills for the future",
+          "Cross-cultural leadership"
+        ]
+      ],
+      [
+        "Career & life",
+        [
+          "Build your career: what I wish I knew at 22",
+          "Life is like a Moon Exploration",
+          "How to Get Unstuck",
+          "Designing your life",
+          "Find your “Moon” (vision and mission)"
+        ]
+      ],
+      [
+        "Communication & influence",
+        [
+          "Communication",
+          "High-impact storytelling",
+          "Influence: make people want to work with you",
+          "Feedback & difficult conversations"
+        ]
+      ],
+      [
+        "Creativity & play",
+        [
+          "Build your creativity: open your mind with LEGO® bricks",
+          "Innovation",
+          "The power of “Play”",
+          "Creative problem solving"
+        ]
+      ]
+    ]
   },
   "lego": {
     "h1": "LEGO® Serious Play® & LEGO® Coaching",

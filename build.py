@@ -394,7 +394,7 @@ def build_home(lang):
         _cities = list(dict.fromkeys(x["city"][lang] for x in _up))
         _sep = {"en": " and ", "zh-hant": "與", "ja": "と"}[lang]
         _cl = (", ".join(_cities[:-1]) + _sep + _cities[-1]) if len(_cities) > 1 else _cities[0]
-        annc = f'<div class="annc"><div class="wrap"><a class="annc-one" href="{path(lang, "events")}"><span class="ao-k">{e(c["next"]["new"])}</span><span class="ao-t"><span class="ao-l">{e(c["next"]["join"].format(c=_cl))}</span><span class="ao-s">{e(c["next"]["joinShort"].format(c=_cl.replace(" and ", " & ")))}</span></span><span class="ao-go"><span class="ao-more">{e(c["next"]["more"])} </span>→</span></a></div></div>'
+        annc = f'<div class="annc"><div class="wrap"><a class="annc-one" href="{path(lang, "events")}"><span class="ao-k">{e(c["next"]["new"])}</span><span class="ao-t"><span class="ao-l">{e(c["next"]["join"].format(c=_cl))}</span><span class="ao-s">{e(c["next"]["joinShort"].format(c=_cl.replace(" and ", " & "), m={"en": datetime.date.fromisoformat(_up[0]["date"]).strftime("%b"), "zh-hant": f"{datetime.date.fromisoformat(_up[0]['date']).month}月", "ja": f"{datetime.date.fromisoformat(_up[0]['date']).month}月"}[lang]))}</span></span><span class="ao-go"><span class="ao-more">{e(c["next"]["more"])} </span>→</span></a></div></div>'
     body = f"""{hero}
 {annc}
 <section class="section iam" id="iam"><div class="wrap split"><div class="iam-left"><figure class="snap r1 reveal"><img src="/assets/hayley.jpg" width="900" height="1125" alt="{ea(c['meet']['alt'])}"></figure><div class="namecard reveal"><p class="nc-name">{e(c['iam']['k'].split(' /')[0])}</p><p class="nc-native">{e(c['iam']['k'].split(' /',1)[1].strip() if ' /' in c['iam']['k'] else '')}</p><p class="nc-title">{'<span class="nc-sep"> · </span>'.join(f'<span class="nc-t">{e(x)}</span>' for x in c['iam']['t'].split(' · '))}</p></div></div><div><h2 class="reveal">{e(c['intro']['h2']).replace(chr(10), '<br>')}</h2>{''.join(f'<p class="big reveal">{e(x)}</p>' for x in c['intro']['p'].split(chr(10)*2))}<ul class="pills reveal">{creds}</ul><div class="badges reveal"><img src="/assets/badge-acc.png" width="100" height="100" alt="{ea(c['iam']['alt1'])}" loading="lazy"><img src="/assets/badge-gallup.png" width="100" height="100" alt="{ea(c['iam']['alt2'])}" loading="lazy"></div><p class="reveal"><a class="btn btn-ghost" href="{p('story')}">{e(c['iam']['more'])} →</a></p></div></div></section>
@@ -545,19 +545,33 @@ def build_coaching(lang):
     return body, None
 
 
+def _flag_title(t):
+    m = re.match(r"^(Get Unstuck)\s+(.+)$", t)
+    return f'<span class="nwb">{e(m[1])}</span><br>{e(m[2])}' if m else e(t)
+
+
 def build_workshops(lang):
     c = L[lang]["workshops"]
     items = ""
     for it in c["items"]:
         li = f'<ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in it["l"])}</ul>' if it.get("l") else ""
         items += f'<article class="card tilt reveal"><h3 class="ws-t"><span class="ic" aria-hidden="true">{it["e"]}</span><span class="ic-tx">{e(it["t"])}</span></h3><p class="meta">{e(it["m"])}</p><p>{e(it["d"])}</p>{li}</article>'
-    pick = "".join(f'<article class="card tilt reveal pick"><h3 class="ws-t"><span class="ic" aria-hidden="true">{p["e"]}</span><span class="ic-tx">{e(p["t"])}</span></h3><p class="meta">{e(p["sub"])}</p><dl class="pick-dl"><dt>{e(c["pickWho"])}</dt><dd>{e(p["who"])}</dd><dt>{e(c["pickOut"])}</dt><dd>{e(p["out"])}</dd><dt>{e(c["pickWhen"])}</dt><dd>{e(p["when"])}</dd></dl>{(chr(60)+"a class=more href="+chr(34)+path(lang,"events")+"#meet-the-new-you"+chr(34)+">"+e(c["pickMore"])+" →"+chr(60)+"/a>") if p.get("more") else ""}</article>' for p in c["pick"])
+    pick = "".join(f'<article class="card tilt reveal pick"><h3 class="ws-t"><span class="ic" aria-hidden="true">{p["e"]}</span><span class="ic-tx">{e(p["t"])}</span></h3><p class="meta">{e(p["sub"])}</p><dl class="pick-dl"><dt>{e(c["pickWho"])}</dt><dd>{e(p["who"])}</dd><dt>{e(c["pickOut"])}</dt><dd>{e(p["out"])}</dd><dt>{e(c["pickWhen"])}</dt><dd>{e(p["when"])}</dd></dl>{(chr(60)+"a class=more href="+chr(34)+"#new-you"+chr(34)+">"+e(c["pickDates"])+" ↑"+chr(60)+"/a>") if p.get("more") else ""}</article>' for p in c["pick"])
+    P, I = c["pick"], c["items"]
+    _map = [(1, [1]), (2, [0]), (3, [2, 3]), (4, [4]), (5, [5])]
+    wsm = ""
+    for pi, ii in _map:
+        p = P[pi]; it = I[ii[0]]
+        body_p = "".join(f"<p>{e(I[k]['d'])}</p>" for k in ii)
+        bl = f'<ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in it["l"])}</ul>' if it.get("l") else ""
+        wsm += (f'<details class="wsm reveal"><summary><span class="ic" aria-hidden="true">{p["e"]}</span><b class="wsm-t">{e(p["t"])}</b>'
+                f'<span class="wsm-sub">{e(p["sub"])}</span><span class="wsm-out">{e(p["out"])}</span><span class="wsm-chev" aria-hidden="true"></span></summary>'
+                f'<div class="wsm-body">{body_p}{bl}<dl class="pick-dl"><dt>{e(c["pickWho"])}</dt><dd>{e(p["who"])}</dd><dt>{e(c["pickWhen"])}</dt><dd>{e(p["when"])}</dd></dl>'
+                f'<p class="meta">{e(it["m"])}</p></div></details>')
     body = f"""{page_hero(c['h1'], c['lead'], L[lang]['nav']['workshops'])}
-<section class="section" id="pick"><div class="wrap"><h2 class="reveal">{e(c['pickH'])}</h2><p class="muted reveal">{e(c['pickP'])}</p><div class="grid3">{pick}</div></div></section>
-<section class="section"><div class="wrap"><div class="card glow flag reveal"><div><p class="kicker">{e(c['flagK'])}</p><h2>⤴️ {e(c['flagH'])}</h2><p class="big">{e(c['flagP'])}</p><a class="btn" href="{path(lang,'unstuck')}">{e(c['flagCta'])} →</a></div></div><div class="card glow flag reveal" style="margin-top:34px"><div><p class="kicker">{e(c['newK'])}</p><h2>✨ {e(c['newH'])}</h2><p class="big">{e(c['newP']).replace('目標は立てず、','<span class="nwb">目標は立てず、</span>').replace('つくります。','<span class="nwb">つくります。</span>')}</p><ul class="nw-dates" aria-label="{ea(c['newK'])}">{"".join("<li>" + e(x) + "</li>" for x in c["newDates"])}</ul><a class="btn" href="{path(lang,'events')}#meet-the-new-you">{e(c['newCta'])} →</a></div></div></div></section>
-<section class="section"><div class="wrap"><h2 class="reveal">{e(c['menuH'])}</h2><div class="grid3">{items}</div></div></section>
+<section class="section"><div class="wrap"><div class="card glow flag reveal"><div><p class="kicker">{e(c['flagK'])}</p><h2>⤴️ {_flag_title(c['flagH'])}</h2><p class="big">{e(c['flagP'])}</p><a class="btn" href="{path(lang,'unstuck')}#workshop">{e(c['flagCta'])} →</a></div></div><div class="card glow flag reveal" id="new-you" style="margin-top:34px"><div><p class="kicker">{e(c['newK'])}</p><h2>✨ {e(c['newH'])}</h2><p class="big">{e(c['newP']).replace('目標は立てず、','<span class="nwb">目標は立てず、</span>').replace('つくります。','<span class="nwb">つくります。</span>')}</p><ul class="nw-dates" aria-label="{ea(c['newK'])}">{"".join("<li>" + e(x) + "</li>" for x in c["newDates"])}</ul><a class="btn" href="{path(lang,'events')}#meet-the-new-you">{e(c['newCta'])} →</a></div></div></div></section>
+<section class="section" id="pick"><div class="wrap"><h2 class="reveal">{e(c['menuH'])}</h2><p class="muted reveal">{e(c['menuP'])}</p><div class="wsm-list">{wsm}</div></div></section>
 <section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['bespokeH'])}</h2><p class="big reveal">{e(c['bespoke'])}</p><p class="big reveal">{e(c['also']['d'])}</p><p class="big reveal">{e(c['bespoke2'])}</p><p class="big reveal"><a class="more" href="{path(lang,'coaching')}#teams">{e(c['tcLink'])}</a></p></div><figure class="snap r2 reveal"><img src="/assets/workshop-google.jpg" width="1000" height="1250" loading="lazy" alt="Hayley with a room full of people building at a LEGO workshop"></figure></div></section>
-<section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['toolsH'])}</h2><p class="muted reveal">{e(c['toolsP'])}</p><div class="tools-grid reveal"><a class="tool-tile t1" href="{path(lang,'unstuck')}">{e(' '.join(L[lang]['nav']['unstuck'].split(' ')[:2]))}</a><a class="tool-tile t2" href="{path(lang,'lego')}">{e(c['toolsLsp'])}</a><a class="tool-tile t3" href="{path(lang,'strengths')}">{e(L[lang]['nav']['strengths']).replace('CliftonStrengths','Clifton\u00adStrengths')}</a><a class="tool-tile t4" href="{path(lang,'enneagram')}">{e(L[lang]['nav']['enneagram'])}</a><a class="tool-tile t5" href="{path(lang,'improv')}">{e(L[lang]['nav']['improv'])}</a><a class="tool-tile t6" href="{path(lang,'breathwork')}">{e(L[lang]['nav']['breathwork'])}</a></div></div></section>
 {cta(lang, c['cta'])}"""
     return body, None
 
@@ -700,11 +714,11 @@ def build_unstuck(lang):
 <section class="section"><div class="wrap split"><figure class="snap r1 reveal"><img src="/assets/lego-separator.jpg" width="640" height="720" loading="lazy" alt="{ea(c['holdH'])}"></figure><div><h2 class="reveal">{e(c['holdH'])}</h2><p class="muted reveal">{e(c['holdCap'])}</p><div class="qa reveal"><p><b>Q1: {e(c['qa'][0][0])}</b><br>A1: {e(c['qa'][0][1])} <a href="https://www.lego.com/en-us/service/help-topics/article/lego-classic-brick-separator" target="_blank" rel="noopener">[{e(c['src'])}]</a></p><p><b>Q2: {e(c['qa'][1][0])}</b><br>A2: {e(c['qa'][1][1])}</p></div></div></div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['apprH'])}</h2><p class="big reveal">{e(c['apprP'])}</p></div></section>
 <section class="section"><div class="wrap split"><figure class="snap r1 reveal"><img src="/assets/unstuck-you-also-you.jpg" width="750" height="678" loading="lazy" alt="Two LEGO figures labelled You and Also you, one stuck and one helping"></figure><div><h2 class="reveal">{e(c['ownH'])}</h2><p class="big reveal">{e(c['ownP'])}</p></div></div></section>
+<section class="section" id="workshop"><div class="wrap split"><div class="card glow reveal"><h2 class="ws-h2">{e(c['wsH']).replace('” Workshop','”<br>Workshop').replace(chr(10), '<br>')}</h2><p class="meta">{e(c['meta']).replace('In-person','In\u2011person')}</p><h3>{e(c['wsOver'])}</h3><p>{e(c['wsP']).replace(chr(10), '<br>')}</p><h3>{e(c['objH'])}</h3><ul class="ticks">{obj}</ul><a class="btn" href="{SITE["booking"]}" target="_blank" rel="noopener">{e(c["wsCta"])} →</a></div><figure class="snap r2 reveal"><img src="/assets/lego-head-45.jpg" width="1152" height="1412" loading="lazy" alt="Hayley holding a big LEGO head and inviting the room to try"></figure></div></section>
 <section class="section tight"><div class="wrap narrow"><form class="gym-lock reveal" id="gym-lock" novalidate data-pw='{gym_pw}' data-go="{path(lang, HB_SLUG)}"><div class="gl-ico" aria-hidden="true">🔒</div><div class="gl-body"><p class="gl-k" data-open="{ea(c['gymKOpen'])}">{e(c['gymK'])}</p><h3>{e(c['gymH'])}</h3><p>{e(c['gymP'])}</p><p class="gl-hint">{e(c['gymHint'])}</p><div class="gl-row"><label class="sr-only" for="gym-pass">{e(c['gymPh'])}</label><input id="gym-pass" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{ea(c['gymPh'])}"><button class="btn btn-small" type="submit">{e(c['gymCta'])}</button></div><p class="gl-msg" id="gym-msg" role="status" aria-live="polite" data-no="{ea(c['gymNo'])}" data-yes="{ea(c['gymYes'])}"></p><noscript><a href="{path(lang, HB_SLUG)}">{e(c['gymH'])} →</a></noscript></div></form></div></section>
 <script>(function(){{var f=document.getElementById('gym-lock');if(!f)return;var PW=JSON.parse(f.dataset.pw),i=document.getElementById('gym-pass'),m=document.getElementById('gym-msg');function n(s){{return s.normalize('NFKC').toLowerCase().replace(/[\\s\\p{{P}}\\p{{S}}]+/gu,'')}}f.addEventListener('submit',function(ev){{ev.preventDefault();if(PW.indexOf(n(i.value))>-1){{try{{localStorage.setItem('unstuck-handbook-open','1')}}catch(e){{}}f.classList.add('open');f.querySelector('.gl-ico').textContent='🔓';var k=f.querySelector('.gl-k');k.textContent=k.dataset.open;m.textContent=m.dataset.yes;setTimeout(function(){{location.href=f.dataset.go}},900)}}else{{f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');m.textContent='';setTimeout(function(){{m.textContent=m.dataset.no}},30);i.focus()}}}})}})();</script>
-<section class="section tight"><div class="wrap narrow"><h2 class="bridge reveal">{e(c['bridgeH'])}</h2></div></section>
-<section class="section"><div class="wrap split"><div class="card glow reveal"><h2 class="ws-h2">{e(c['wsH']).replace('” Workshop','”<br>Workshop').replace(chr(10), '<br>')}</h2><p class="meta">{e(c['meta']).replace('In-person','In\u2011person')}</p><h3>{e(c['wsOver'])}</h3><p>{e(c['wsP']).replace(chr(10), '<br>')}</p><h3>{e(c['objH'])}</h3><ul class="ticks">{obj}</ul></div><figure class="snap r2 reveal"><img src="/assets/lego-head-45.jpg" width="1152" height="1412" loading="lazy" alt="Hayley holding a big LEGO head and inviting the room to try"></figure></div></section>
-{cta(lang, c['cta'])}"""
+{cta(lang, c['cta'])}
+"""
     return body, None
 
 
@@ -720,10 +734,12 @@ def tcard(t):
 def build_speaking(lang):
     c = L[lang]["speaking"]
     tp = "".join(f"<li>{e(x)}</li>" for x in c["topics"])
-    pf = "".join(f"<li>{e(x)}</li>" for x in c["perfect"])
+    pf = "".join(f'<li class="raw">{e(x)}</li>' for x in c["perfect"])
+    tg = "".join(f"<div class='tg'><h3>{e(gh)}</h3><ul>{''.join(f'<li class="raw">{e(x)}</li>' for x in gi)}</ul></div>" for gh, gi in c["topicGroups"])
     body = f"""{page_hero(c['h1'], c['lead'], L[lang]['nav']['speaking'])}
 <section class="section"><div class="wrap"><figure class="snap r0 reveal wide-fig"><img src="/assets/speak-room.jpg" width="1400" height="790" loading="lazy" alt="Hayley presenting to a hybrid audience in a Singapore auditorium"></figure></div></section>
-<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['topicsH'])}</h2><ul class="chips reveal">{tp}</ul></div><figure class="snap r1 reveal"><img src="/assets/speak-saboteurs.jpg" width="975" height="1300" loading="lazy" alt="Hayley speaking and holding a LEGO skull head"></figure></div></section>
+<section class="section"><div class="wrap split"><div><h2 class="reveal">{e(c['topicsH'])}</h2><div class="tgroups reveal">{tg}</div></div><figure class="snap r1 reveal"><img src="/assets/speak-saboteurs.jpg" width="975" height="1300" loading="lazy" alt="Hayley speaking and holding a LEGO skull head"></figure></div></section>
+<section class="section yt-sec yt-wide"><div class="wrap"><h2 class="reveal">{e(c['watchH'])}</h2><p class="big reveal yt-lead">{e(c['watchP'])}</p><div class="yt-pair">{"".join(f'<figure class="yt-item reveal"><div class="snap r{k}"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;playsinline=1" title="{ea(c[kk])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{e(c[kk])}</figcaption></figure>' for k, (vid, kk) in enumerate([("J7Ijv8EMPao", "cap1"), ("t_ZqFxorHY0", "cap2")]))}</div></div></section>
 <section class="section"><div class="wrap grid2"><div class="card reveal"><h2>{e(c['perfectH'])}</h2><ul class="ticks">{pf}</ul></div><div class="card reveal"><h2>{e(c['formatH'])}</h2><p>{e(c['formatP'])}</p></div></div></section>
 {cta(lang, c['ctaH'], c['ctaP'])}"""
     ld = [{"@type": "Service", "name": "Keynote speaking", "provider": {"@id": f"{BASE}/#hayley"}, "serviceType": "Keynote speaker and corporate talks", "description": c["lead"], "areaServed": "Worldwide", "availableLanguage": ["en", "zh-Hant", "ja"]}]
@@ -748,7 +764,7 @@ def build_lego(lang):
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['howH'])}</h2><div class="grid2">{how}</div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['galH'])}</h2><div class="gallery">{gal}</div></div></section>
 <section class="section"><div class="wrap"><h2 class="reveal">{e(c['madeH'])}</h2><div class="gallery gal-made">{madeg}</div></div></section>
-<section class="section yt-sec"><div class="wrap"><h2 class="reveal">{e(c['watchH'])}</h2><p class="big reveal yt-lead">{e(c['watchP'])}</p><div class="yt-pair">{"".join(f'<figure class="yt-item reveal"><div class="snap r{k}"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;playsinline=1" title="{ea(cap)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{e(cap)}</figcaption></figure>' for k, (vid, cap) in enumerate([(v, c[kk]) for v, kk in YT_VIDEOS if v]))}</div><p class="yt-cta reveal"><a class="btn-yt" href="https://www.youtube.com/playlist?list=PLbOM0XrhG_Gg" target="_blank" rel="noopener"><svg class="yt-ic" viewBox="0 0 28 20" width="34" height="24" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>{e(c['watchOpen'])}</span></a></p></div></section>
+<section class="section yt-sec yt-wide"><div class="wrap"><h2 class="reveal">{e(c['watchH'])}</h2><p class="big reveal yt-lead">{e(c['watchP'])}</p><div class="yt-pair">{"".join(f'<figure class="yt-item reveal"><div class="snap r{k}"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;playsinline=1" title="{ea(cap)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{e(cap)}</figcaption></figure>' for k, (vid, cap) in enumerate([(v, c[kk]) for v, kk in YT_VIDEOS if v]))}</div><p class="yt-cta reveal"><a class="btn-yt" href="https://www.youtube.com/playlist?list=PLbOM0XrhG_Gg" target="_blank" rel="noopener"><svg class="yt-ic" viewBox="0 0 28 20" width="34" height="24" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>{e(c['watchOpen'])}</span></a></p></div></section>
 <section class="section"><div class="wrap narrow"><h2 class="reveal">{e(c['moreH'])}</h2><p class="big reveal">{e(c['moreP'])}</p><div class="cta-row cta-eq"><a class="btn" href="{path(lang,'workshops')}">{e(c['moreCta'])}</a><a class="btn btn-ghost" href="{path(lang,'coaching')}">{e(c['cta2'])}</a></div></div></section>
 {cta(lang, c['ctaH'], c['ctaP'])}"""
     return body, None
@@ -827,14 +843,13 @@ def build_wechat(lang="en"):
 
 
 HB = json.loads((ROOT / "content/handbook.json").read_text("utf-8"))
-HB_SLUG = "unstuck-gym"
-HB_OLD = "unstuck-handbook"  # address used in the Dec 2026 student surveys: must keep redirecting
+HB_SLUG = "unstuck-handbook"
 for _l in LANGS:
     L[_l]["pages"][HB_SLUG] = {"title": HB[_l]["title"], "desc": HB[_l]["desc"]}
 
 
 def build_handbook(lang):
-    """Hidden, interactive page at /unstuck-gym/. The passphrase is a playful gate, not real security."""
+    """Hidden, interactive handbook at /unstuck-handbook/. The passphrase is a playful gate, not real security."""
     c = HB[lang]
     v = HB["videos"]
     norm = lambda s: re.sub(r"[\W_]+", "", s.lower())
@@ -859,21 +874,23 @@ def build_handbook(lang):
     lens = "".join(f'<li class="card"><h3><span class="hb-n" aria-hidden="true">{i}</span><span>{e(a)}</span></h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(c["lens"], 1))
     voice = "".join(f'<li class="card glow"><h3><span class="hb-n" aria-hidden="true">{i}</span><span>{e(c[f"v{i}H"])}</span></h3>{field(k, c[f"v{i}Q"], c[f"v{i}P"], r)}</li>' for i, k, r in ((1, "says", 2), (2, "name", 1), (3, "act", 2)))
     breath = "".join(f"<li>{e(x)}</li>" for x in c["vBreathP"])
-    order = ["Instagram", "YouTube"]
-    soc = "".join(f'<a class="btn btn-ghost" href="{ea(s["url"])}" target="_blank" rel="noopener">{n} @hayleyhsieh</a>' for n in order for s in SITE["socials"] if s["name"] == n)
+    pdf_url = f"/assets/get-unstuck-notebook-{lang}.pdf"
+    pdf_btn = f'<a class="btn btn-ghost" href="{pdf_url}" download>{e(c["pdfBtn"])}</a>'
+    socicons = "".join(icon_link(s["name"], s["url"]) for n_ in ["LinkedIn", "Instagram", "Threads", "YouTube", "TikTok"] for s in SITE["socials"] if s["name"] == n_ and s["url"])
     txt = {k: c[k] for k in ("s1Q", "s2Q", "s3Q", "whenQ", "whoQ", "sumH", "sumScore", "sumVoice", "sumVoiceAct", "voiceName", "full", "copy", "copied", "clear", "clearAsk")}
     data = json.dumps(txt, ensure_ascii=False).replace("<", "\\u003c")
-    hero = page_hero(c["h1"], c["lead"], "Moon Exploration").replace("</div></section>", f'<nav class="hb-langs" aria-label="{ea(c["langH"])}">{langs}</nav><form id="hb-gate" class="hb-gate" novalidate><label for="hb-pass">{e(c["gateH"])}</label><div class="hb-row"><input id="hb-pass" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hb-hint hb-no"><button class="btn btn-book" type="submit">{e(c["gateBtn"])}</button></div><p id="hb-hint">{e(c["gateHint"])}</p><p id="hb-no" role="alert" data-msg="{ea(c["gateNo"])}"></p></form></div></section>', 1)
+    hero = page_hero(c["h1"], c["lead"], "Moon Exploration").replace("</div></section>", f'<form id="hb-gate" class="hb-gate" novalidate><label for="hb-pass">{e(c["gateH"])}</label><div class="hb-row"><input id="hb-pass" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hb-hint hb-no"><button class="btn btn-book" type="submit">{e(c["gateBtn"])}</button></div><p id="hb-hint">{e(c["gateHint"])}</p><p id="hb-no" role="alert" data-msg="{ea(c["gateNo"])}"></p></form></div></section>', 1)
     body = f"""{hero}
 <div id="hb" hidden tabindex="-1">
-<section class="section hb-sec"><div class="wrap narrow"><p class="hb-privacy">{e(c["privacy"])}</p>{score("score1", c["score1"])}</div></section>
+<section class="section hb-sec"><div class="wrap narrow"><p class="hb-privacy">{e(c["privacy"])}</p><div class="hb-pdf">{pdf_btn}<small>{e(c["pdfNote"])}</small></div>{score("score1", c["score1"])}</div></section>
 {step(1, "s1", field("stuck", c["s1Q"], c["s1P"]))}
 {step(2, "s2", field("want", c["s2Q"], c["s2P"]) + f'<div class="hb-lens"><h3>{e(c["lensH"])}</h3><ol class="grid2">{lens}</ol></div>')}
 <section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["vidH"])}</h2><div class="hb-vids"><div>{video("head", "lego-head-45.jpg", 1152, 1412, 0)}<h3>{e(c["vHead"])}</h3><p>{e(c["vHeadP"])}</p></div><div>{video("breath", "breath-lego-box.jpg", 430, 767, 1)}<h3>{e(c["vBreath"])}</h3><ol class="hb-breath">{breath}</ol><p>{e(c["vBreathN"])}</p></div></div></div></section>
 <section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["voiceH"])}</h2>{ul(c["voiceEx"])}<p class="hb-gap">{e(c["voiceP"])}</p><ol class="hb-voice">{voice}</ol><p class="hb-gap">{e(c["voiceMore"])}</p></div></section>
 {step(3, "s3", field("step", c["s3Q"], c["s3P"]) + '<div class="hb-two">' + field("when", c["whenQ"], c["whenP"], 1) + field("who", c["whoQ"], c["whoP"], 1) + "</div>" + score("score2", c["score2"]))}
 <section class="section hb-sec"><div class="wrap narrow"><div class="card glow hb-sum"><h2>{e(c["sumH"])}</h2><p id="hb-empty">{e(c["sumEmpty"])}</p><dl id="hb-list"></dl><p class="hb-quote">{e(c["quote"])}</p></div><div class="cta-row"><button type="button" class="btn" id="hb-copy">{e(c["copy"])}</button><button type="button" class="btn btn-ghost" id="hb-clear">{e(c["clear"])}</button></div></div></section>
-<section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["followH"])}</h2><p>{e(c["followP"])}</p><div class="cta-row">{soc}</div><p class="hb-note">{e(c["note"])}</p></div></section>
+<section class="section hb-sec"><div class="wrap narrow"><h2>{e(c["followH"])}</h2><p>{e(c["followP"])}</p><div class="cta-row"><button type="button" class="btn" id="hb-share" data-url="{ea(BASE + path(lang, 'unstuck'))}" data-title="{ea(c['h1'].replace(chr(10), ' '))}" data-text="{ea(c['shareTxt'])}" data-done="{ea(c['shareDone'])}">{e(c['shareBtn'])}</button><span id="hb-share-msg" class="hb-note" role="status" aria-live="polite"></span></div><p class="hb-note">{e(c["note"])}</p></div></section>
+<script>(function(){{var b=document.getElementById('hb-share');if(!b)return;var m=document.getElementById('hb-share-msg');b.addEventListener('click',function(){{var d={{title:b.dataset.title,text:b.dataset.text,url:b.dataset.url}};if(navigator.share){{navigator.share(d).catch(function(){{}});return}}var t=d.text+' '+d.url;function ok(){{m.textContent=b.dataset.done}}if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(t).then(ok,ok)}}else{{ok()}}}})}})();</script>
 {cta(lang, c["cta"])}
 </div>
 <noscript><style>#hb[hidden]{{display:block!important}}#hb-gate{{display:none}}</style></noscript>
@@ -901,6 +918,7 @@ _SENT_CJK = re.compile(r"(?<=[，、。！？；：])")
 
 
 def _tail_fix(tail, heading=False):
+    return tail
     t = tail.rstrip()
     trail = tail[len(t):]
     core = re.sub(r"[\s.,;:!?。！？」』）)”\"']+$", "", t)
@@ -929,6 +947,8 @@ def _tail_fix(tail, heading=False):
 
 def _blk(m):
     tag, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
+    if 'class="raw"' in attrs:
+        return m.group(0)
     if re.search(r"<(p|ul|ol|div|section|li|h\d|table)\b", inner):
         return f"<{tag}{attrs}>{_BLK.sub(_blk, inner)}</{tag}>"
     if tag in ("h1", "h2") and "<" not in inner and "&" not in inner:
@@ -1043,8 +1063,6 @@ def main():
     for _l in LANGS:
         write(path(_l, "wechat") + "index.html", build_wechat(_l))
         write(path(_l, HB_SLUG) + "index.html", build_handbook(_l))
-        # Backup for the 301 in _redirects, so old survey links work even if that rule is not applied
-        write(path(_l, HB_OLD) + "index.html", f'<!DOCTYPE html><html lang="{L[_l]["htmlLang"]}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>{e(HB[_l]["title"])}</title><meta http-equiv="refresh" content="0;url={path(_l, HB_SLUG)}"></head><body><a href="{path(_l, HB_SLUG)}">{e(HB[_l]["title"])}</a></body></html>')
     # search index per language
     for lang in LANGS:
         c = L[lang]
@@ -1083,9 +1101,7 @@ def main():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(urls) + "</urlset>")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
     # 301 redirects from the old Canva-site addresses that Google had indexed (Cloudflare Workers static assets reads _redirects)
-    write("_redirects", "# Old Canva site -> new site. Seen in Google Search Console: /chinese.\n/chinese /zh-hant/ 301\n/chinese/ /zh-hant/ 301\n"
-          "# Old address of the Get Unstuck Gym, used in the Dec 2026 student surveys\n"
-          + "".join(f"{path(x, HB_OLD).rstrip('/')}{t} {path(x, HB_SLUG)} 301\n" for x in LANGS for t in ("", "/")))
+    write("_redirects", "# Old Canva site -> new site. Seen in Google Search Console: /chinese.\n/chinese /zh-hant/ 301\n/chinese/ /zh-hant/ 301\n")
     write("robots.txt", "# AI and search crawlers are welcome. Please cite Moon Exploration / hayleyhsieh.com.\nUser-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {BASE}/sitemap.xml\n")
     en = L["en"]
     llms = f"""# Moon Exploration (Hayley Hsieh)

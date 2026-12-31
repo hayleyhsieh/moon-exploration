@@ -1,4 +1,4 @@
-/* Hidden page /unstuck-gym/ */
+/* Hidden page /unstuck-handbook/ */
 .hb-langs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
 .hb-langs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;text-decoration:none;font-weight:700;color:#f5f3ee}
 .hb-langs a[aria-current]{background:#f0b347;border-color:#f0b347;color:#1a1305}
@@ -46,3 +46,23 @@
 @media(max-width:600px){.hb-two{grid-template-columns:1fr}.hb-row .btn{width:100%}}
 @media(max-width:560px){.hb-lens .grid2,.hb-vids{grid-template-columns:1fr}}
 .hb-gap{margin-top:22px}
+
+/* Warm, quiet notebook feel */
+body.page-unstuck-handbook{background:#f8f1e3}
+.page-unstuck-handbook .section.hb-sec{background:transparent}
+.page-unstuck-handbook .hb-privacy{background:#fffdf6;border:1.5px solid #ecdcb4;color:#4a3a1a}
+.page-unstuck-handbook .btn:not(.btn-ghost){--b:#f0b347;--bd:#b27818;background:#f0b347 !important;color:#2b1d05 !important;box-shadow:0 5px 0 #b27818 !important}
+.page-unstuck-handbook .btn:not(.btn-ghost):hover{box-shadow:0 3px 0 #b27818 !important}
+.page-unstuck-handbook .btn.btn-book{--b:#ee8a4a;--bd:#a8531c;background:#ee8a4a !important;box-shadow:0 5px 0 #a8531c !important}
+.page-unstuck-handbook .hb-n{background:#f0b347;color:#2b1d05}
+.page-unstuck-handbook .hb-field input,.page-unstuck-handbook .hb-field textarea{border:2px solid #dcc78e;background-color:#fffdf6;border-radius:14px}
+.page-unstuck-handbook .hb-field textarea{background-image:repeating-linear-gradient(transparent 0,transparent 31px,#efe3c3 31px,#efe3c3 32px);background-attachment:local;line-height:32px;padding-top:6px}
+.page-unstuck-handbook .hb-field input:focus,.page-unstuck-handbook .hb-field textarea:focus{border-color:#e8703a;outline:3px solid rgba(240,179,71,.35)}
+.page-unstuck-handbook .hb-soc a,.page-unstuck-handbook .soc a{background:#fffdf6 !important;color:#5a3f0a !important;border:1.5px solid #e2cf9a !important;box-shadow:none !important}
+.page-unstuck-handbook .hb-soc a:hover{background:#f0b347 !important;color:#2b1d05 !important}
+.page-unstuck-handbook .hb-sec .card{background:#fffdf6}
+.page-unstuck-handbook .hb-sum{background:linear-gradient(180deg,#fff6dc,#fffdf6)}
+.hb-pdf{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.hb-pdf small{font-size:.95rem;color:#5b4a28}
+.page-unstuck-handbook .btn-ghost{background:#fffdf6 !important;color:#5a3f0a !important;border:2px solid #e2cf9a !important;box-shadow:none !important}
+.page-unstuck-handbook .btn-ghost:hover{background:#f0b347 !important;border-color:#b27818 !important;color:#2b1d05 !important;transform:none}
