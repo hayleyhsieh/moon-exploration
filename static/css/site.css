@@ -1931,3 +1931,6 @@ h1{text-wrap:balance}
 .nw{white-space:normal !important}
 .hb-soc{margin:22px 0 6px}
 #hb-share-msg{margin:0 0 0 12px;align-self:center}
+
+/* calm CTA: no blinking/bobbing glow on the LEGO booking buttons */
+.btn.btn-book,.btn.btn-book:not(.hdr-book):not(.nav-book),.btn.btn-book.hdr-book,.btn.btn-book.nav-book{animation:none !important;filter:none}

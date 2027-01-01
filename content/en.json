@@ -289,10 +289,10 @@
     "all": "All events & news",
     "none": "New dates are coming soon. Follow along on social media.",
     "register": "Details & registration",
-    "new": "WORKSHOPS",
-    "join": "Play with LEGO®. Melt into sound. {c}",
-    "more": "Grab a seat",
-    "joinShort": "{m}: LEGO® + sound"
+    "new": "NEWS",
+    "join": "Happy New Year! Try my New Year workshop in Taipei and Singapore.",
+    "more": "See dates",
+    "joinShort": "New Year workshops: Taipei & SG"
   },
   "testi": {
     "h2": "What my clients say",
