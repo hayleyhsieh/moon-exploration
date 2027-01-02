@@ -1934,3 +1934,11 @@ h1{text-wrap:balance}
 
 /* calm CTA: no blinking/bobbing glow on the LEGO booking buttons */
 .btn.btn-book,.btn.btn-book:not(.hdr-book):not(.nav-book),.btn.btn-book.hdr-book,.btn.btn-book.nav-book{animation:none !important;filter:none}
+
+/* LEGO coaching page: vertical 9:16 Shorts, 4-up on desktop, swipe row on phones */
+.yt-shorts .yt-item{width:min(250px,100%)}
+.yt-shorts .yt-item iframe{aspect-ratio:9/16}
+@media (max-width:820px){
+ .yt-shorts .yt-pair{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:14px 22px 22px;margin:22px -22px 0;-webkit-overflow-scrolling:touch}
+ .yt-shorts .yt-item{flex:0 0 72%;width:72%;scroll-snap-align:center}
+}
